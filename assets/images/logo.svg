@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48" role="img" aria-label="Biểu trưng Nắng Vùng Cao">
+  <!-- Khung hình học góc vuông sắc nét dùng trên nền tối -->
+  <rect x="2" y="2" width="44" height="44" fill="none" stroke="#FFFFFF" stroke-width="2.5"/>
+  <!-- Mặt trời nắng ấm vùng cao -->
+  <circle cx="33" cy="14" r="6" fill="#C2410C"/>
+  <!-- Các đường nét kiến trúc núi đôi & mái trường trắng -->
+  <polyline points="6,38 17,21 28,38" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="miter"/>
+  <polyline points="20,38 30,24 42,38" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linejoin="miter"/>
+  <!-- Mái trường & khung cửa sáng -->
+  <polygon points="14,34 24,26 34,34 34,42 14,42" fill="#0F172A" stroke="#FFFFFF" stroke-width="2.2"/>
+  <rect x="22" y="34" width="4" height="8" fill="#C2410C"/>
+</svg>

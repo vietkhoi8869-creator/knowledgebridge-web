@@ -1,0 +1,14 @@
+
+---
+
+## 2. Cách chạy Antigravity theo 4 chặng để code gọn và dễ kiểm soát
+
+Đừng ra lệnh cho Antigravity viết cả 14 trang trong một lượt (rất dễ vỡ CSS, lặp code và loãng ngữ cảnh). Hãy đi tuần tự theo 4 chặng dưới đây:
+
+1. **Chặng 1 — Lập kế hoạch & Sinh Design System (chưa viết code HTML/JS):**
+   Mở cuộc hội thoại mới trong Antigravity (tại workspace `D:\Projects\Frontend\web_kthp`) và gửi nguyên câu lệnh sau:
+   ```text
+   /plan Đọc kỹ toàn bộ file docs/requirements.md.
+   1. Sử dụng skill ui-ux-pro-max và design-system (TUYỆT ĐỐI KHÔNG dùng ui-styling hay Tailwind/React) để đề xuất hệ thống thiết kế cho "Nắng Vùng Cao": bảng màu tối đa 5 màu (chủ đạo xanh lam - trắng + màu nhấn CTA), cặp font không chân hỗ trợ tiếng Việt (Be Vietnam Pro), thang spacing và kiến trúc token 3 lớp cho css/variables.css.
+   2. Lập bản kế hoạch triển khai chi tiết chia theo từng chặng (Chặng A: CSS nền + Logo/Placeholder SVG + Trang chủ index.html chuẩn 3 mốc Responsive; Chặng B: nhóm trang nội dung & tài nguyên about/projects/project-detail/finance/news; Chặng C: nhóm trang nhiệm vụ & tài khoản volunteer/partner/donate/contact/login/account/thank-you/sitemap).
+   Chỉ xuất kế hoạch và bảng token để tôi duyệt, chưa tạo hay sửa file code nào.

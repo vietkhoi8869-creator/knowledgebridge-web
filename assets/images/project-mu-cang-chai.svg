@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Ảnh giữ chỗ Điểm trường Tiểu học Dế Xu Phình - Yên Bái (640x360, tỷ lệ 16:9)">
+  <defs>
+    <linearGradient id="p2Sky" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="58%" stop-color="#1D4ED8" stop-opacity="0.78"/>
+      <stop offset="100%" stop-color="#C2410C" stop-opacity="0.45"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="#0F172A"/>
+  <rect width="640" height="316" fill="url(#p2Sky)"/>
+
+  <circle cx="148" cy="92" r="34" fill="#EFF6FF" fill-opacity="0.22"/>
+  <!-- Đường nét ruộng bậc thang Mù Cang Chải -->
+  <polygon points="0,232 190,145 370,218 535,148 640,192 640,316 0,316" fill="#0F172A" fill-opacity="0.54"/>
+  <polygon points="0,272 240,208 465,256 640,214 640,316 0,316" fill="#0F172A" fill-opacity="0.86"/>
+
+  <!-- Điểm trường bên trái -->
+  <polygon points="86,198 148,164 210,198" fill="#0F172A" stroke="#EFF6FF" stroke-opacity="0.5" stroke-width="1.5"/>
+  <rect x="98" y="198" width="100" height="46" fill="#0F172A" stroke="#EFF6FF" stroke-opacity="0.4" stroke-width="1.2"/>
+  <rect x="120" y="212" width="18" height="18" fill="#C2410C"/>
+  <rect x="156" y="212" width="18" height="18" fill="#EFF6FF" fill-opacity="0.75"/>
+
+  <!-- Khung ngắm chủ thể bên phải & hướng nhìn sang trái -->
+  <g opacity="0.68">
+    <polyline points="402,116 402,98 420,98" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <polyline points="574,98 592,98 592,116" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <polyline points="402,228 402,246 420,246" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <polyline points="574,246 592,246 592,228" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+    <line x1="386" y1="174" x2="252" y2="174" stroke="#EFF6FF" stroke-width="1.4"/>
+    <polygon points="242,174 254,169 254,179" fill="#EFF6FF"/>
+    <text x="318" y="164" text-anchor="middle" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#EFF6FF">← LOOKING ROOM</text>
+  </g>
+
+  <rect y="316" width="640" height="44" fill="#0F172A"/>
+  <line x1="0" y1="316" x2="640" y2="316" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="16" y="335" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">MÙ CANG CHẢI, YÊN BÁI • 640 × 360 PX (16:9)</text>
+  <text x="16" y="351" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#EFF6FF">Looking room: Cô trò đặt lệch phải, ánh mắt hướng sang trái vào tâm khung</text>
+</svg>

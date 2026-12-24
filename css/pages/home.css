@@ -1,0 +1,215 @@
+/* ==========================================================================
+   HOMEPAGE EDITORIAL STYLES — index.html
+   Full-bleed Hero + Gradient Scrim + Nội dung góc dưới trái (trọn 1366x768)
+   ========================================================================== */
+
+/* 1. HERO FULL-BLEED TRÀN VIỀN ĐÈ DƯỚI HEADER TRONG SUỐT */
+.hero {
+  position: relative;
+  width: 100%;
+  min-height: var(--hero-min-height);
+  display: flex;
+  align-items: flex-end;
+  padding-top: 10rem;
+  padding-bottom: var(--space-12);
+  background-color: var(--color-bg-inverse);
+  color: var(--color-text-inverse);
+  overflow: hidden;
+}
+
+.hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.hero__bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center right;
+}
+
+/* Lớp phủ tối Gradient Scrim từ trái (0.88) sang phải (0.22) + đỉnh trên đỡ chữ Header */
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--hero-scrim-top), var(--hero-scrim-horizontal);
+}
+
+.hero__inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero__content {
+  max-width: 47rem; /* ~752px đặt lệch góc dưới trái */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.hero__kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+  color: var(--color-text-inverse);
+}
+
+.hero__kicker::before {
+  content: "";
+  display: inline-block;
+  width: 2.25rem;
+  height: 3px;
+  background-color: var(--color-cta);
+}
+
+.hero__title {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--leading-display);
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  color: var(--color-text-inverse);
+}
+
+.hero__lead {
+  font-size: var(--font-size-lg);
+  line-height: 1.55;
+  color: var(--color-text-inverse);
+  max-width: 56ch;
+}
+
+.hero__actions {
+  margin-top: var(--space-2);
+}
+
+/* Tablet 768px - 1023px: Tăng khoảng đệm trên để nhường chỗ Header 2 hàng */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero {
+    min-height: 580px;
+    padding-top: 13.5rem;
+    padding-bottom: var(--space-10);
+  }
+
+  .hero__title {
+    font-size: var(--font-size-3xl);
+  }
+}
+
+/* Mobile < 768px (390px): Header đã nằm riêng phía trên nên Hero gọn sắc nét */
+@media (max-width: 767px) {
+  .hero {
+    min-height: 440px;
+    padding-top: var(--space-10);
+    padding-bottom: var(--space-8);
+  }
+
+  .hero__title {
+    font-size: 1.75rem; /* 28px IN HOA vừa vặn trên 390px */
+  }
+
+  .hero__lead {
+    font-size: var(--font-size-base);
+  }
+
+  .hero__actions {
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    width: calc(100% - 5px);
+  }
+}
+
+/* 2. KHỐI SỐ LIỆU TÁC ĐỘNG — PHÂN CẤP ĐƯỜNG KẺ MẢNH DỨT KHOÁT & CỠ CHỮ LỚN */
+.impact-item {
+  padding-top: var(--space-5);
+  border-top: 3px solid var(--color-border-strong);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.impact-item--accent {
+  border-top-color: var(--color-cta);
+}
+
+.impact-item__number {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-5xl);
+  font-weight: var(--font-weight-bold);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--color-text-primary);
+}
+
+.impact-item__label {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wide);
+  color: var(--color-text-primary);
+}
+
+.impact-item__desc {
+  font-size: var(--font-size-sm);
+}
+
+/* 3. KHỐI ĐỒNG HÀNH ĐÔI — GÓC VUÔNG VIỀN ĐẬM EDITORIAL */
+.companion-box {
+  background-color: var(--color-bg-surface);
+  border: 1.5px solid var(--color-border-strong);
+  border-top-width: 6px;
+  border-radius: var(--radius-none);
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-4);
+}
+
+.companion-box--cta {
+  border-top-color: var(--color-cta);
+  background-color: var(--color-bg-surface);
+}
+
+.companion-box--brand {
+  border-top-color: var(--color-brand);
+}
+
+.companion-box__kicker {
+  font-family: var(--font-heading);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--tracking-wider);
+}
+
+.companion-box .btn-group {
+  margin-top: auto;
+  padding-top: var(--space-3);
+}
+
+@media (max-width: 767px) {
+  .companion-box {
+    padding: var(--space-6);
+  }
+
+  .companion-box .btn-group {
+    width: 100%;
+  }
+
+  .companion-box .btn {
+    width: calc(100% - 5px);
+  }
+}
