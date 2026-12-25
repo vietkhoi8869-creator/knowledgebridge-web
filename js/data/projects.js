@@ -1,5 +1,5 @@
 /* ==========================================================================
-   DỮ LIỆU CÔNG TRÌNH ĐIỂM TRƯỜNG — NẮNG VÙNG CAO
+   DỮ LIỆU CÔNG TRÌNH ĐIỂM TRƯỜNG — KNOWLEDGEBRIDGE
    Nạp qua <script defer> (window.NVC) để chạy mượt trên cả file:// và server
    ========================================================================== */
 
@@ -12,7 +12,7 @@
     LAST_SUBMISSION: "nvc_last_submission"
   };
 
-  /* 6 dự án điểm trường (3 SVG đầu tạo ở Chặng A; 3 SVG sau bổ sung ở Chặng B) */
+  /* 6 dự án điểm trường kèm donorsCount & đủ 6 ảnh SVG riêng biệt */
   NVC.projects = [
     {
       id: "lung-cu-ha-giang",
@@ -20,16 +20,19 @@
       title: "Điểm trường Mầm non Bản Lô Lô Chải",
       province: "Hà Giang",
       district: "Xã Lũng Cú, Huyện Đồng Văn",
+      shortLocation: "Lũng Cú, Hà Giang",
       region: "dong-bac",
       regionLabel: "Đông Bắc",
       status: "dang-gay-quy",
       statusLabel: "Đang gây quỹ",
+      urgentLabel: "Cần hoàn tất sớm",
       featured: true,
       urgent: true,
       image: "assets/images/project-lung-cu.svg",
-      imageAlt: "Ảnh giữ chỗ Điểm trường Mầm non Bản Lô Lô Chải, Hà Giang",
+      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Mầm non Bản Lô Lô Chải, Hà Giang",
       raised: 285000000,
       target: 350000000,
+      donorsCount: 142,
       students: 64,
       classrooms: 2,
       deadline: "30/06/2026",
@@ -56,21 +59,24 @@
       title: "Điểm trường Tiểu học Dế Xu Phình",
       province: "Yên Bái",
       district: "Xã Dế Xu Phình, Huyện Mù Cang Chải",
+      shortLocation: "Mù Cang Chải, Yên Bái",
       region: "tay-bac",
       regionLabel: "Tây Bắc",
       status: "dang-gay-quy",
       statusLabel: "Đang gây quỹ",
+      urgentLabel: "",
       featured: true,
       urgent: false,
       image: "assets/images/project-mu-cang-chai.svg",
-      imageAlt: "Ảnh giữ chỗ Điểm trường Tiểu học Dế Xu Phình, Yên Bái",
+      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Tiểu học Dế Xu Phình, Yên Bái",
       raised: 198000000,
       target: 320000000,
+      donorsCount: 96,
       students: 78,
       classrooms: 2,
       deadline: "15/07/2026",
       summary:
-        "Thay thế phòng học vách gỗ tạm trên sườn đồi bằng 2 lớp học bê tông cốt thép và sân chơi lát gạch cho 78 học sinh.",
+        "Thay thế phòng học vách gỗ tạm trên sườn đồi bằng 2 lớp học bê tông cốt thép và sân chơi cho 78 học sinh.",
       story: [
         "Học sinh bản Dế Xu Phình phải đi bộ hơn 4km đường dốc đất để tới điểm trường ghép bằng ván gỗ thông cũ, nền đất ẩm ướt vào mùa mưa.",
         "Dự án hướng tới hoàn thiện trước năm học mới để 78 học sinh lớp 1 và lớp 2 có phòng học đủ ánh sáng, ấm áp và an toàn trong mùa mưa lũ."
@@ -92,24 +98,27 @@
       title: "Điểm trường Bản Huổi Thanh",
       province: "Điện Biên",
       district: "Xã Nậm Khăn, Huyện Nậm Pồ",
+      shortLocation: "Nậm Pồ, Điện Biên",
       region: "tay-bac",
       regionLabel: "Tây Bắc",
       status: "dang-gay-quy",
       statusLabel: "Đang gây quỹ",
+      urgentLabel: "Sắp cán đích",
       featured: true,
       urgent: true,
       image: "assets/images/project-nam-po.svg",
-      imageAlt: "Ảnh giữ chỗ Điểm trường Bản Huổi Thanh, Điện Biên",
+      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Bản Huổi Thanh, Điện Biên",
       raised: 342000000,
       target: 400000000,
+      donorsCount: 184,
       students: 92,
       classrooms: 3,
       deadline: "05/06/2026",
       summary:
-        "Chỉ còn thiếu 58 triệu đồng để cán đích kinh phí khởi công 3 phòng học mới và phòng công vụ giáo viên cắm bản.",
+        "Xây mới 3 phòng học mái cách nhiệt và phòng công vụ giáo viên cắm bản thay thế dãy lớp tre nứa dựng từ năm 2014.",
       story: [
-        "Bản Huổi Thanh nằm cách trung tâm xã hơn 18km đường rừng. Ba lớp ghép hiện học chung trong dãy nhà tre nứa dựng từ năm 2014.",
-        "Nhờ sự chung tay của cộng đồng, dự án đã đạt 85% ngân sách và sẵn sàng đổ móng ngay khi hoàn tất phần kinh phí còn lại."
+        "Bản Huổi Thanh nằm cách trung tâm xã hơn 18km đường rừng. Ba lớp ghép hiện học chung trong dãy nhà tre nứa đã xuống cấp nặng sau hơn một thập kỷ.",
+        "Dự án đang ở chặng nước rút cuối cùng để sẵn sàng đổ móng khởi công trước mùa mưa Tây Bắc cho 92 học sinh và thầy cô cắm bản."
       ],
       items: [
         { name: "Xây dựng 3 phòng học kiên cố mái tôn xốp cách nhiệt", cost: 290000000 },
@@ -128,21 +137,24 @@
       title: "Điểm trường Bản Pha Luông",
       province: "Sơn La",
       district: "Xã Chiềng Sơn, Thị xã Mộc Châu",
+      shortLocation: "Mộc Châu, Sơn La",
       region: "tay-bac",
       regionLabel: "Tây Bắc",
       status: "dang-thi-cong",
       statusLabel: "Đang thi công",
+      urgentLabel: "",
       featured: false,
       urgent: false,
       image: "assets/images/project-moc-chau.svg",
-      imageAlt: "Ảnh giữ chỗ Điểm trường Bản Pha Luông, Sơn La",
+      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Bản Pha Luông, Sơn La",
       raised: 380000000,
       target: 380000000,
+      donorsCount: 215,
       students: 70,
       classrooms: 2,
       deadline: "Đang lợp mái (Tiến độ 70%)",
       summary:
-        "Đã hoàn thành 100% gây quỹ, hiện đội thi công đang hoàn thiện phần mái và lắp đặt cửa sổ chống gió lạnh.",
+        "Đã hoàn tất gây quỹ, đội thi công đang lợp mái chống lạnh và lắp cửa sổ lấy sáng cho 70 học sinh vùng biên.",
       story: [
         "Công trình khởi công từ đầu tháng 11 với sự hỗ trợ vận chuyển vật liệu của bà con trong bản và đồn biên phòng Pha Luông.",
         "Dự kiến lễ bàn giao lớp học mới sẽ diễn ra vào tháng tới kèm thư viện sách thiếu nhi 500 đầu sách."
@@ -162,21 +174,24 @@
       title: "Điểm trường Mầm non Phăng Sô Lin",
       province: "Lai Châu",
       district: "Xã Phăng Sô Lin, Huyện Sìn Hồ",
+      shortLocation: "Sìn Hồ, Lai Châu",
       region: "tay-bac",
       regionLabel: "Tây Bắc",
       status: "dang-thi-cong",
       statusLabel: "Đang thi công",
+      urgentLabel: "",
       featured: false,
       urgent: false,
       image: "assets/images/project-sin-ho.svg",
-      imageAlt: "Ảnh giữ chỗ Điểm trường Mầm non Phăng Sô Lin, Lai Châu",
+      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Mầm non Phăng Sô Lin, Lai Châu",
       raised: 310000000,
       target: 310000000,
+      donorsCount: 163,
       students: 55,
       classrooms: 2,
       deadline: "Đang xây tường (Tiến độ 45%)",
       summary:
-        "Hai phòng học mầm non và sân chơi an toàn trên cao nguyên Sìn Hồ đang được gấp rút thi công phần thô.",
+        "Hai phòng học mầm non giữ nhiệt và sân chơi an toàn trên cao nguyên Sìn Hồ đang được thi công phần thô.",
       story: [
         "Sìn Hồ là một trong những vùng có mùa đông lạnh nhất Tây Bắc. Điểm trường mới được thiết kế cửa kính hai lớp lấy sáng tự nhiên nhưng vẫn giữ ấm.",
         "Mọi hóa đơn mua vật liệu và biên bản nghiệm thu từng giai đoạn đều được cập nhật tại mục Tài chính."
@@ -195,21 +210,24 @@
       title: "Điểm trường Bản Khuổi Khon",
       province: "Cao Bằng",
       district: "Xã Kim Cúc, Huyện Bảo Lạc",
+      shortLocation: "Bảo Lạc, Cao Bằng",
       region: "dong-bac",
       regionLabel: "Đông Bắc",
       status: "hoan-thanh",
-      statusLabel: "Đã khánh thành",
+      statusLabel: "Đã hoàn thành",
+      urgentLabel: "",
       featured: false,
       urgent: false,
       image: "assets/images/project-bao-lac.svg",
-      imageAlt: "Ảnh giữ chỗ Điểm trường Bản Khuổi Khon, Cao Bằng",
+      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Bản Khuổi Khon, Cao Bằng",
       raised: 295000000,
       target: 295000000,
+      donorsCount: 178,
       students: 60,
       classrooms: 2,
       deadline: "Đã bàn giao 05/09/2026",
       summary:
-        "Điểm trường thứ 18 của Nắng Vùng Cao đã khánh thành đúng dịp khai giảng, đón 60 học sinh dân tộc Lô Lô Đen.",
+        "Điểm trường thứ 18 đã khánh thành và bàn giao đúng dịp năm học mới, đón 60 học sinh dân tộc Lô Lô Đen.",
       story: [
         "Sau 75 ngày thi công vượt địa hình đèo dốc, điểm trường Khuổi Khon đã chính thức đi vào hoạt động với 2 phòng học khang trang.",
         "Báo cáo quyết toán kiểm toán độc lập của công trình đã được công bố đầy đủ trong mục Báo cáo tài chính."
@@ -238,23 +256,40 @@
     }
   };
 
-  /* Tính tổng tiền thực tế của dự án (gốc + các khoản người dùng vừa quyên góp trên trình duyệt) */
+  /* Tính tổng tiền, % tiến độ, số lượt ủng hộ & nhãn trạng thái động (không bị vênh khi có quyên góp mới) */
   NVC.getProjectProgress = function (project) {
-    const extra = NVC.getStoredDonations()
-      .filter(function (d) {
-        return d && d.projectId === project.id;
-      })
-      .reduce(function (sum, d) {
-        return sum + (Number(d.amount) || 0);
-      }, 0);
+    const projectDonations = NVC.getStoredDonations().filter(function (d) {
+      return d && d.projectId === project.id;
+    });
+    const extraAmount = projectDonations.reduce(function (sum, d) {
+      return sum + (Number(d.amount) || 0);
+    }, 0);
 
-    const raised = project.raised + extra;
+    const raised = project.raised + extraAmount;
+    const donorsCount = (Number(project.donorsCount) || 0) + projectDonations.length;
     const rawPercent = project.target > 0 ? Math.round((raised / project.target) * 100) : 100;
+    const isReached = raised >= project.target;
+
+    let badgeLabel = project.statusLabel;
+    let isUrgentBadge = false;
+    if (project.status === "dang-gay-quy") {
+      if (isReached) {
+        badgeLabel = "Đã đủ kinh phí";
+      } else if (project.urgent) {
+        badgeLabel = project.urgentLabel || "Sắp cán đích";
+        isUrgentBadge = true;
+      }
+    }
+
     return {
       raised: raised,
       target: project.target,
+      remaining: Math.max(0, project.target - raised),
+      donorsCount: donorsCount,
       percent: Math.min(100, rawPercent),
-      rawPercent: rawPercent
+      rawPercent: rawPercent,
+      badgeLabel: badgeLabel,
+      isUrgentBadge: isUrgentBadge
     };
   };
 })();

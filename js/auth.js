@@ -1,6 +1,6 @@
 /* ==========================================================================
-   MÔ PHỎNG ĐĂNG NHẬP NGƯỜI DÙNG CUỐI — NẮNG VÙNG CAO
-   Tự động cập nhật nút "Đăng nhập" trên Utility Bar thành tên tài khoản
+   MÔ PHỎNG ĐĂNG NHẬP NGƯỜI DÙNG CUỐI — KNOWLEDGEBRIDGE
+   Lưu phiên người dùng vào localStorage (chạy ổn định qua file://)
    ========================================================================== */
 
 (function () {
@@ -9,10 +9,10 @@
 
   NVC.DEMO_USER = {
     name: "Nguyễn Minh Anh",
-    email: "minhanh.nvc@gmail.com",
+    email: "minhanh@knowledgebridge.org.vn",
     phone: "0912 345 678",
     city: "Hà Nội",
-    memberCode: "NVC-TV-0412",
+    memberCode: "KB-TV-0412",
     joinedAt: "15/03/2025",
     followedProjects: ["lung-cu-ha-giang", "nam-po-dien-bien"]
   };

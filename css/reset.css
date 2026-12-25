@@ -67,15 +67,16 @@ table {
   width: 100%;
 }
 
-/* Tránh thanh sticky navbar che tiêu đề khi nhảy neo (#anchor) */
+/* Tránh thanh sticky header che tiêu đề khi nhảy neo (#anchor) */
 section[id],
 article[id],
 div[id] {
-  scroll-margin-top: var(--scroll-offset, 5.5rem);
+  scroll-margin-top: var(--scroll-offset, 5.75rem);
 }
 
+/* Tiêu điểm bàn phím cho nút và liên kết */
 :focus-visible {
-  outline: var(--focus-ring-width, 3px) solid var(--color-focus-ring);
+  outline: var(--focus-ring-width, 2px) solid var(--color-focus-ring);
   outline-offset: var(--focus-ring-offset, 2px);
 }
 

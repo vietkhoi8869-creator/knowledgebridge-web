@@ -1,6 +1,7 @@
 /* ==========================================================================
-   SHARED UI & FORM INTERACTIONS — NẮNG VÙNG CAO
-   Bao gồm: Dropdown, Mobile menu, Tìm kiếm, Back-to-top, Validation lỗi "Lỗi:"
+   SHARED UI & FORM INTERACTIONS — KNOWLEDGEBRIDGE (EMERALD & WARM CREAM)
+   Bao gồm: Dropdown thẻ bo tròn (Chuột + Cảm ứng), Tìm kiếm, Back-to-top,
+            Đồng bộ tiến độ thẻ công trình & Validation lỗi kèm icon SVG + "Lỗi:"
    ========================================================================== */
 
 (function () {
@@ -27,11 +28,22 @@
     return root + "/" + String(relativeFromRoot).replace(/^\.?\//, "");
   };
 
-  /* 1. Điều khiển Mobile Menu & Horizontal Dropdown (Hỗ trợ bàn phím Escape + Touch) */
+  /* 1. Điều khiển Mobile Menu & Dropdown thẻ trắng bo tròn (Chuột + Cảm ứng) */
   function initNavigation() {
     const navbar = document.querySelector(".main-navbar");
     const toggleBtn = document.querySelector(".nav-toggle");
     const subItems = document.querySelectorAll(".nav-item--has-sub");
+    let lastPointerType = "";
+
+    function closeAllSubmenus(exceptItem) {
+      subItems.forEach(function (other) {
+        if (other !== exceptItem) {
+          other.classList.remove("is-open");
+          const link = other.querySelector(":scope > .nav-link");
+          if (link) link.setAttribute("aria-expanded", "false");
+        }
+      });
+    }
 
     if (navbar && toggleBtn) {
       toggleBtn.addEventListener("click", function () {
@@ -41,6 +53,9 @@
         if (label) {
           label.textContent = isOpen ? "Đóng" : "Menu";
         }
+        if (!isOpen) {
+          closeAllSubmenus(null);
+        }
       });
     }
 
@@ -48,25 +63,42 @@
       const parentLink = item.querySelector(":scope > .nav-link");
       if (!parentLink) return;
 
-      /* Hỗ trợ màn hình cảm ứng Tablet (>= 768px): chạm lần 1 mở menu phụ, chạm lần 2 chuyển trang */
+      item.addEventListener("pointerdown", function (event) {
+        lastPointerType = event.pointerType || "";
+      });
+
+      item.addEventListener("mouseenter", function () {
+        if (window.innerWidth >= 1024 && lastPointerType !== "touch") {
+          parentLink.setAttribute("aria-expanded", "true");
+        }
+      });
+
+      item.addEventListener("mouseleave", function () {
+        if (!item.classList.contains("is-open")) {
+          parentLink.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      /* Trên Mobile (<768px), Tablet (<1024px) hoặc cảm ứng: chạm lần 1 mở menu con, không nhảy trang */
       parentLink.addEventListener("click", function (event) {
-        const isTabletOrDesktop = window.matchMedia("(min-width: 768px)").matches;
-        const isTouch = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
-        if (isTabletOrDesktop && isTouch && !item.classList.contains("is-open")) {
+        const isTouchOrCompact =
+          window.innerWidth < 1024 ||
+          lastPointerType === "touch" ||
+          lastPointerType === "pen" ||
+          window.matchMedia("(hover: none)").matches;
+
+        if (isTouchOrCompact && !item.classList.contains("is-open")) {
           event.preventDefault();
-          subItems.forEach(function (other) {
-            other.classList.remove("is-open");
-          });
+          closeAllSubmenus(item);
           item.classList.add("is-open");
+          parentLink.setAttribute("aria-expanded", "true");
         }
       });
     });
 
     document.addEventListener("click", function (event) {
       if (!event.target.closest(".nav-item--has-sub")) {
-        subItems.forEach(function (item) {
-          item.classList.remove("is-open");
-        });
+        closeAllSubmenus(null);
       }
     });
 
@@ -77,7 +109,10 @@
         if (item.contains(document.activeElement) || item.classList.contains("is-open")) {
           item.classList.remove("is-open");
           const link = item.querySelector(":scope > .nav-link");
-          if (link) link.blur();
+          if (link) {
+            link.setAttribute("aria-expanded", "false");
+            link.blur();
+          }
         }
       });
 
@@ -86,6 +121,7 @@
         toggleBtn.setAttribute("aria-expanded", "false");
         const label = toggleBtn.querySelector("[data-menu-label]");
         if (label) label.textContent = "Menu";
+        closeAllSubmenus(null);
         toggleBtn.focus();
       }
     });
@@ -124,12 +160,73 @@
     toggleVisibility();
   }
 
-  /* 4. Cập nhật số liệu quyên góp thực tế trên thẻ công trình Trang chủ (nếu có giao dịch mới) */
-  function hydrateFeaturedProjectCards() {
+  /* 4. Render thẻ công trình chuẩn WhyDonate (Dùng lại ở pages/projects.html Chặng B) */
+  NVC.renderProjectCard = function (project) {
+    const progress = NVC.getProjectProgress(project);
+    const detailUrl = NVC.resolvePath(
+      "pages/project-detail.html?id=" + encodeURIComponent(project.id)
+    );
+    const imgUrl = NVC.resolvePath(project.image);
+    const locationPill = project.shortLocation || project.province;
+    const subtitleText =
+      project.district + " • " + project.students + " học sinh thụ hưởng";
+
+    return (
+      '<article class="card" data-project-card="' +
+      NVC.escapeHtml(project.id) +
+      '">' +
+      '<div class="card__media">' +
+      '<span class="card__pill">' +
+      NVC.escapeHtml(locationPill) +
+      "</span>" +
+      '<img src="' +
+      NVC.escapeHtml(imgUrl) +
+      '" alt="' +
+      NVC.escapeHtml(project.imageAlt || project.title) +
+      '" width="640" height="360">' +
+      "</div>" +
+      '<div class="card__body">' +
+      '<h3 class="card__title"><a href="' +
+      NVC.escapeHtml(detailUrl) +
+      '">' +
+      NVC.escapeHtml(project.title) +
+      "</a></h3>" +
+      '<p class="card__subtitle">' +
+      NVC.escapeHtml(subtitleText) +
+      "</p>" +
+      '<div class="card__progress-wrap">' +
+      '<div class="progress__track" role="progressbar" aria-label="Tiến độ gây quỹ ' +
+      NVC.escapeHtml(project.title) +
+      '" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' +
+      progress.percent +
+      '" data-progress-bar>' +
+      '<div class="progress__fill" style="width: ' +
+      progress.percent +
+      '%;" data-progress-fill></div>' +
+      "</div>" +
+      '<div class="card__stats tabular-nums">' +
+      '<div class="card__raised-col">' +
+      '<span class="card__raised-amount" data-progress-raised>' +
+      NVC.escapeHtml(NVC.formatCurrency(progress.raised)) +
+      "</span>" +
+      '<span class="card__target-note">trên mục tiêu ' +
+      NVC.escapeHtml(NVC.formatCurrency(progress.target)) +
+      "</span>" +
+      "</div>" +
+      '<span class="card__donors-count"><span data-progress-donors>' +
+      progress.donorsCount.toLocaleString("vi-VN") +
+      "</span> lượt ủng hộ</span>" +
+      "</div>" +
+      "</div>" +
+      "</div>" +
+      "</article>"
+    );
+  };
+
+  /* Đồng bộ số tiền đã góp, % và lượt ủng hộ mới từ localStorage trên các thẻ tĩnh */
+  function hydrateProjectCards() {
     if (!Array.isArray(NVC.projects) || typeof NVC.getProjectProgress !== "function") return;
     const cards = document.querySelectorAll("[data-project-card]");
-    if (!cards.length) return;
-
     cards.forEach(function (card) {
       const id = card.getAttribute("data-project-card");
       const project = NVC.projects.find(function (p) {
@@ -141,11 +238,13 @@
       const fillEl = card.querySelector("[data-progress-fill]");
       const barEl = card.querySelector("[data-progress-bar]");
       const raisedEl = card.querySelector("[data-progress-raised]");
+      const donorsEl = card.querySelector("[data-progress-donors]");
       const percentEl = card.querySelector("[data-progress-percent]");
 
       if (fillEl) fillEl.style.width = progress.percent + "%";
       if (barEl) barEl.setAttribute("aria-valuenow", String(progress.percent));
       if (raisedEl) raisedEl.textContent = NVC.formatCurrency(progress.raised);
+      if (donorsEl) donorsEl.textContent = progress.donorsCount.toLocaleString("vi-VN");
       if (percentEl) percentEl.textContent = progress.rawPercent + "%";
     });
   }
@@ -209,6 +308,10 @@
       field.addEventListener("input", function () {
         if (field.getAttribute("aria-invalid") === "true") {
           validateSingle(fieldName);
+        }
+        const summaryEl = form.querySelector(".form-error-summary");
+        if (summaryEl && !form.querySelector(".field-error")) {
+          summaryEl.remove();
         }
       });
     });
@@ -280,9 +383,7 @@
     } catch (e) {
       /* bỏ qua nếu trình duyệt khóa storage */
     }
-    NVC.saveLastSubmission(
-      Object.assign({ type: "donate" }, record)
-    );
+    NVC.saveLastSubmission(Object.assign({ type: "donate" }, record));
     return record;
   };
 
@@ -297,11 +398,10 @@
     }
   };
 
-  /* Đồng bộ chiều cao Header & chuyển Header trong suốt -> nền đặc #0F172A khi cuộn qua Hero */
+  /* 7. Đồng bộ chiều cao Header sticky & thêm bóng đổ nhẹ khi cuộn trang */
   function initHeaderScrollAndMetrics() {
     const header = document.querySelector(".site-header");
     const navbar = document.querySelector(".main-navbar");
-    const hero = document.querySelector(".hero");
     const rootStyle = document.documentElement.style;
 
     function syncMetrics() {
@@ -310,34 +410,15 @@
       }
     }
 
-    function syncScrollState() {
-      if (!header || !header.classList.contains("site-header--hero")) return;
-      const isDesktopOrTablet = window.matchMedia("(min-width: 768px)").matches;
-      if (!isDesktopOrTablet) {
-        header.classList.remove("is-scrolled");
-        return;
-      }
-      const threshold = hero
-        ? Math.max(80, hero.offsetHeight - header.offsetHeight)
-        : 80;
-      if (window.scrollY >= threshold) {
-        header.classList.add("is-scrolled");
-      } else {
-        header.classList.remove("is-scrolled");
-      }
+    function syncScrollShadow() {
+      if (!header) return;
+      header.classList.toggle("is-scrolled", window.scrollY > 10);
     }
 
     syncMetrics();
-    syncScrollState();
-    window.addEventListener(
-      "resize",
-      function () {
-        syncMetrics();
-        syncScrollState();
-      },
-      { passive: true }
-    );
-    window.addEventListener("scroll", syncScrollState, { passive: true });
+    syncScrollShadow();
+    window.addEventListener("resize", syncMetrics, { passive: true });
+    window.addEventListener("scroll", syncScrollShadow, { passive: true });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
@@ -345,6 +426,6 @@
     initNavigation();
     initUtilitySearch();
     initBackToTop();
-    hydrateFeaturedProjectCards();
+    hydrateProjectCards();
   });
 })();

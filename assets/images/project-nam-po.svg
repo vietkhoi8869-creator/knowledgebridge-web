@@ -1,39 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Ảnh giữ chỗ Điểm trường Bản Huổi Thanh - Điện Biên (640x360, tỷ lệ 16:9)">
-  <defs>
-    <linearGradient id="p3Sky" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0F172A"/>
-      <stop offset="50%" stop-color="#1D4ED8" stop-opacity="0.74"/>
-      <stop offset="100%" stop-color="#C2410C" stop-opacity="0.58"/>
-    </linearGradient>
-  </defs>
-  <rect width="640" height="360" fill="#0F172A"/>
-  <rect width="640" height="316" fill="url(#p3Sky)"/>
-
-  <circle cx="520" cy="102" r="42" fill="#C2410C" fill-opacity="0.34"/>
-  <polygon points="0,242 165,168 330,224 510,136 640,196 640,316 0,316" fill="#0F172A" fill-opacity="0.56"/>
-  <polygon points="0,282 195,226 420,264 640,210 640,316 0,316" fill="#0F172A" fill-opacity="0.88"/>
-
-  <!-- Khung công trình 3 phòng học đang chuẩn bị khởi công bên phải -->
-  <rect x="420" y="182" width="132" height="60" fill="#0F172A" stroke="#EFF6FF" stroke-opacity="0.5" stroke-width="1.5"/>
-  <line x1="464" y1="182" x2="464" y2="242" stroke="#EFF6FF" stroke-opacity="0.35" stroke-width="1.2"/>
-  <line x1="508" y1="182" x2="508" y2="242" stroke="#EFF6FF" stroke-opacity="0.35" stroke-width="1.2"/>
-  <rect x="434" y="198" width="16" height="16" fill="#C2410C"/>
-  <rect x="478" y="198" width="16" height="16" fill="#C2410C"/>
-  <rect x="522" y="198" width="16" height="16" fill="#C2410C"/>
-
-  <!-- Khung ngắm chủ thể bên trái & hướng nhìn sang phải -->
-  <g opacity="0.68">
-    <polyline points="48,116 48,98 66,98" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-    <polyline points="222,98 240,98 240,116" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-    <polyline points="48,228 48,246 66,246" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-    <polyline points="222,246 240,246 240,228" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
-    <line x1="254" y1="174" x2="386" y2="174" stroke="#EFF6FF" stroke-width="1.4"/>
-    <polygon points="396,174 384,169 384,179" fill="#EFF6FF"/>
-    <text x="320" y="164" text-anchor="middle" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif" font-size="10" font-weight="700" letter-spacing="1" fill="#EFF6FF">LOOKING ROOM →</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Bản Huổi Thanh, Điện Biên">
+  <rect width="640" height="360" fill="#F8F6F0"/>
+  <g transform="translate(300 144)" fill="none" stroke="#16241D" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 11h5l2.5-4h15L30 11h5a2.5 2.5 0 0 1 2.5 2.5v18A2.5 2.5 0 0 1 35 34H5a2.5 2.5 0 0 1-2.5-2.5v-18A2.5 2.5 0 0 1 5 11z"/>
+    <circle cx="20" cy="22.5" r="5.5"/>
   </g>
-
-  <rect y="316" width="640" height="44" fill="#0F172A"/>
-  <line x1="0" y1="316" x2="640" y2="316" stroke="#C2410C" stroke-width="2"/>
-  <text x="16" y="335" font-family="Be Vietnam Pro, Segoe UI, Arial, sans-serif" font-size="11" font-weight="700" fill="#FFFFFF">NẬM PỒ, ĐIỆN BIÊN • 640 × 360 PX (16:9)</text>
-  <text x="16" y="351" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="10.5" fill="#EFF6FF">Looking room: Tình nguyện viên bên trái, hướng nhìn sang phải về khu lớp mới</text>
+  <text x="320" y="206" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#16241D" fill-opacity="0.64">640×360 (16:9) • Điểm trường Huổi Thanh, Điện Biên (looking room →)</text>
 </svg>

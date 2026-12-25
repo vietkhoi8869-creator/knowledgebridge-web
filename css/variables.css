@@ -1,7 +1,6 @@
 /* ==========================================================================
-   NẮNG VÙNG CAO — DESIGN TOKENS (3-LAYER ARCHITECTURE • EDITORIAL SYSTEM)
-   Ràng buộc: Tối đa 5 màu gốc | Tối đa 2 font Sans-serif | Tối đa 3 màu chữ
-   Phong cách: Editorial Nonprofit (Góc vuông sắc nét 0-2px, Bóng lệch cứng)
+   NẮNG VÙNG CAO — DESIGN TOKENS (3-LAYER ARCHITECTURE • EMERALD & WARM CREAM)
+   Ràng buộc: Đúng 5 màu gốc | Cặp 2 font Lora + Inter | 0 HEX cứng ngoài tệp này
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -9,58 +8,54 @@
    -------------------------------------------------------------------------- */
 :root {
   /* 1. Bảng 5 màu nguyên thủy duy nhất */
-  --color-blue-700:  #1D4ED8; /* Màu 1: Xanh lam chủ đạo (Hue 224, Lightness 48%) */
-  --color-white:     #FFFFFF; /* Màu 2: Trắng tinh khiết (Lightness 100%) */
-  --color-blue-50:   #EFF6FF; /* Màu 3: Lam băng sáng làm nền phụ (Hue 214, Lightness 97%) */
-  --color-amber-700: #C2410C; /* Màu 4: Cam nắng ấm nhấn CTA & thanh top 5px (Hue 17, Lightness 40%) */
-  --color-slate-900: #0F172A; /* Màu 5: Than đá đậm chữ chính, Header đặc & Footer (Hue 222, Lightness 11%) */
+  --color-emerald-700: #167E4D; /* Màu 1: Xanh lục bảo — Logo, CTA độc quyền, tiến độ, số tiền góp, link, hover Header */
+  --color-forest-900:  #0E3B26; /* Màu 2: Xanh rừng sâu — Trust Strip, Footer, viền nhấn lỗi biểu mẫu */
+  --color-white:       #FFFFFF; /* Màu 3: Trắng tinh khiết — Header, Hero, Quy trình 3 bước, thẻ, nút Đầu trang, chữ trên #0E3B26 */
+  --color-cream-50:    #F8F6F0; /* Màu 4: Kem ấm — Nền Công trình, khung placeholder, hộp báo lỗi, nền trang tìm kiếm */
+  --color-ink-900:     #16241D; /* Màu 5: Đen ánh rêu — Chữ chính trên nền sáng */
 
-  /* Độ trong suốt dẫn xuất từ đúng 5 màu gốc (không phát sinh màu thứ 6) */
-  --alpha-slate-08:  rgba(15, 23, 42, 0.08);
-  --alpha-slate-16:  rgba(15, 23, 42, 0.16);  /* Đường kẻ mảnh chia khối nền sáng */
-  --alpha-slate-22:  rgba(15, 23, 42, 0.22);  /* Đỉnh phải của Hero gradient scrim */
-  --alpha-slate-48:  rgba(15, 23, 42, 0.48);  /* Viền ô nhập liệu nền sáng (tương phản >= 3:1) */
-  --alpha-slate-58:  rgba(15, 23, 42, 0.58);  /* Vùng giữa của Hero gradient scrim */
-  --alpha-slate-72:  rgba(15, 23, 42, 0.72);  /* Đỉnh trên của Hero scrim đỡ chữ Header trắng */
-  --alpha-slate-88:  rgba(15, 23, 42, 0.88);  /* Đỉnh trái của Hero gradient scrim đỡ H1 trắng */
+  /* Độ trong suốt dẫn xuất từ đúng 5 màu gốc (không phát sinh mã màu thứ 6) */
+  --alpha-ink-06:      rgba(22, 36, 29, 0.06);  /* Bóng đổ thẻ nhẹ */
+  --alpha-ink-10:      rgba(22, 36, 29, 0.10);  /* Bóng đổ Header khi cuộn & nút Đầu trang */
+  --alpha-ink-14:      rgba(22, 36, 29, 0.14);  /* Đường kẻ, viền thẻ, track tiến độ & bóng Dropdown */
+  --alpha-ink-42:      rgba(22, 36, 29, 0.42);  /* Viền ô input mặc định đạt tương phản UI >= 3:1 */
+  --alpha-ink-68:      rgba(22, 36, 29, 0.68);  /* Chữ phụ trên nền sáng */
 
-  --alpha-white-14:  rgba(255, 255, 255, 0.14); /* Nền kính mờ ô tìm kiếm trên Header tối */
-  --alpha-white-22:  rgba(255, 255, 255, 0.22); /* Đường kẻ phân vùng trong Header/Footer tối */
-  --alpha-white-48:  rgba(255, 255, 255, 0.48); /* Viền trắng mảnh ô tìm kiếm trên Header tối */
-  --alpha-white-82:  rgba(255, 255, 255, 0.82); /* Placeholder trắng rõ nét trên nền kính mờ */
+  --alpha-emerald-10:  rgba(22, 126, 77, 0.10); /* Nền viên thuốc xanh nhạt khi hover Header */
+  --alpha-emerald-22:  rgba(22, 126, 77, 0.22); /* Vòng outline :focus của ô input */
 
-  --alpha-blue-08:   rgba(29, 78, 216, 0.08);
-  --alpha-amber-08:  rgba(194, 65, 12, 0.08);
+  --alpha-white-08:    rgba(255, 255, 255, 0.08); /* Nền icon tròn nhẹ trên nền #0E3B26 */
+  --alpha-white-16:    rgba(255, 255, 255, 0.16); /* Đường kẻ mảnh trên nền #0E3B26 */
+  --alpha-white-78:    rgba(255, 255, 255, 0.78); /* Chữ phụ trên nền tối #0E3B26 */
 
-  /* 2. Cặp 2 Font không chân hỗ trợ tiếng Việt */
-  --font-sans-heading: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-sans-body:    'Inter', 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  /* 2. Cặp 2 Font tiếng Việt: Lora (Serif tiêu đề) & Inter (Sans-serif giao diện) */
+  --font-serif-heading: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-sans-body:     'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
 
-  /* Thang cỡ chữ phân cấp tương phản mạnh */
-  --font-size-xs:   0.75rem;   /* 12px */
-  --font-size-sm:   0.875rem;  /* 14px */
-  --font-size-base: 1rem;      /* 16px */
-  --font-size-lg:   1.0625rem; /* 17px */
-  --font-size-xl:   1.25rem;   /* 20px */
-  --font-size-2xl:  1.5rem;    /* 24px */
-  --font-size-3xl:  2rem;      /* 32px */
-  --font-size-4xl:  2.5rem;    /* 40px */
-  --font-size-5xl:  2.875rem;  /* 46px - Hero H1 IN HOA sắc nét */
+  /* Thang cỡ chữ hài hòa cho Lora + Inter */
+  --font-size-xs:   0.75rem;    /* 12px */
+  --font-size-sm:   0.875rem;   /* 14px */
+  --font-size-md:   0.9375rem;  /* 15px - liên kết Dropdown */
+  --font-size-base: 1rem;       /* 16px */
+  --font-size-lg:   1.0625rem;  /* 17px */
+  --font-size-xl:   1.25rem;    /* 20px */
+  --font-size-2xl:  1.5rem;     /* 24px */
+  --font-size-3xl:  2.125rem;   /* 34px */
+  --font-size-4xl:  2.5rem;     /* 40px */
+  --font-size-5xl:  2.75rem;    /* 44px - Hero H1 Lora gọn 2 dòng chuẩn tiếng Việt */
 
-  /* Độ đậm, Chiều cao dòng & Giãn chữ Editorial */
+  /* Độ đậm & Chiều cao dòng */
   --font-weight-regular:  400;
   --font-weight-medium:   500;
   --font-weight-semibold: 600;
   --font-weight-bold:     700;
 
-  --leading-display: 1.15;
-  --leading-tight:   1.22;
-  --leading-snug:    1.35;
+  --leading-tight:   1.16;
+  --leading-snug:    1.34;
   --leading-normal:  1.62;
 
   --tracking-tight:  -0.015em;
-  --tracking-wide:   0.045em;
-  --tracking-wider:  0.08em;
+  --tracking-label:  0.07em;
 
   /* 3. Thang Spacing (4px base / 8px rhythm) */
   --space-0:  0;
@@ -76,22 +71,25 @@
   --space-16: 4rem;    /* 64px */
   --space-20: 5rem;    /* 80px */
 
-  /* 4. Bo góc vuông sắc nét (0px - 2px) & Bóng lệch cứng đặc trưng */
-  --radius-none: 0px;
-  --radius-xs:   2px;
+  /* 4. Hệ bo góc mềm & Bóng đổ tinh tế */
+  --radius-sm:   0.5rem;   /* 8px */
+  --radius-md:   0.75rem;  /* 12px */
+  --radius-lg:   1rem;     /* 16px - Card công trình, Dropdown, Khung ảnh masonry, Bước quy trình */
+  --radius-xl:   1.25rem;  /* 20px */
+  --radius-pill: 9999px;   /* Viên thuốc cho nút bấm, badge, nút kính lúp tròn */
 
-  --shadow-offset-amber:     5px 5px 0 var(--color-amber-700);
-  --shadow-offset-amber-sm:  3px 3px 0 var(--color-amber-700);
-  --shadow-offset-slate:     5px 5px 0 var(--color-slate-900);
-  --shadow-offset-slate-sm:  3px 3px 0 var(--color-slate-900);
-  --shadow-header:           0 6px 18px var(--alpha-slate-22);
+  --shadow-xs:         0 2px 8px var(--alpha-ink-06);
+  --shadow-card:       0 4px 20px var(--alpha-ink-06);
+  --shadow-card-hover: 0 12px 30px var(--alpha-ink-14);
+  --shadow-dropdown:   0 14px 36px var(--alpha-ink-14);
+  --shadow-header:     0 4px 16px var(--alpha-ink-10);
+  --shadow-floating:   0 6px 20px var(--alpha-ink-10);
 
-  --duration-fast:   140ms;
+  --duration-fast:   150ms;
   --duration-normal: 220ms;
 
   --z-dropdown: 100;
   --z-sticky:   200;
-  --z-top-bar:  210;
   --z-floating: 300;
 }
 
@@ -99,52 +97,55 @@
    LỚP 2: SEMANTIC TOKENS (Ngữ nghĩa giao diện)
    -------------------------------------------------------------------------- */
 :root {
-  /* Bề mặt nền */
+  /* Bề mặt nền xen kẽ 5 tầng: #FFFFFF -> #0E3B26 -> #F8F6F0 -> #FFFFFF -> #0E3B26 */
   --color-bg-page:    var(--color-white);
-  --color-bg-subtle:  var(--color-blue-50);
   --color-bg-surface: var(--color-white);
-  --color-bg-inverse: var(--color-slate-900);
+  --color-bg-subtle:  var(--color-cream-50);
+  --color-bg-dark:    var(--color-forest-900);
 
-  /* Khóa đúng 3 màu chữ toàn website */
-  --color-text-primary: var(--color-slate-900); /* Màu chữ 1: Tiêu đề, đoạn văn, nhãn trên nền sáng */
-  --color-text-inverse: var(--color-white);     /* Màu chữ 2: Chữ & link trên Header/Hero/Footer tối */
-  --color-text-link:    var(--color-blue-700);  /* Màu chữ 3: Chỉ dùng cho siêu liên kết nền sáng */
+  /* Hệ màu chữ chuẩn tương phản cao */
+  --color-text-primary:    var(--color-ink-900);     /* #16241D trên nền sáng */
+  --color-text-muted:      var(--alpha-ink-68);      /* rgba(22,36,29,0.68) trên nền sáng */
+  --color-text-inverse:    var(--color-white);       /* #FFFFFF trên nền #0E3B26 */
+  --color-text-dark-muted: var(--alpha-white-78);    /* rgba(255,255,255,0.78) trên nền #0E3B26 */
+  --color-text-brand:      var(--color-emerald-700); /* #167E4D số tiền đã góp, link, hover Header */
 
-  /* Thương hiệu, Hành động & Trạng thái */
-  --color-brand:        var(--color-blue-700);
-  --color-brand-soft:   var(--alpha-blue-08);
-  --color-cta:          var(--color-amber-700);
-  --color-alert-border: var(--color-amber-700);
-  --color-alert-bg:     var(--alpha-amber-08);
+  /* Thương hiệu, CTA độc quyền & Tương tác */
+  --color-brand:           var(--color-emerald-700);
+  --color-brand-soft:      var(--alpha-emerald-10);
+  --color-cta-bg:          var(--color-emerald-700); /* ĐỘC QUYỀN nút Quyên góp ngay */
+  --color-cta-fg:          var(--color-white);
+  --color-link:            var(--color-emerald-700);
 
-  /* Viền sắc nét & Tiêu điểm bàn phím */
-  --color-border:        var(--alpha-slate-16);
-  --color-border-strong: var(--color-slate-900);
-  --color-border-input:  var(--alpha-slate-48);
-  --color-focus-ring:    var(--color-blue-700);
-  --focus-ring-width:    3px;
-  --focus-ring-offset:   2px;
+  /* Viền, Rãnh tiến độ & Tiêu điểm bàn phím */
+  --color-border:           var(--alpha-ink-14);
+  --color-border-input:     var(--alpha-ink-42);
+  --color-border-dark:      var(--alpha-white-16);
+  --color-focus-ring:       var(--color-emerald-700);
+  --color-focus-input-ring: var(--alpha-emerald-22);
+  --color-error-accent:     var(--color-forest-900);
+  --color-error-bg:         var(--color-cream-50);
+  --focus-ring-width:       2px;
+  --focus-ring-offset:      2px;
 
-  /* Bố cục, Định luật Fitt & Chiều cao thanh trên */
-  --top-accent-height:    5px;
+  /* Bố cục, Định luật Fitt & Scroll Offset */
   --layout-max-width:     1200px;
   --layout-prose-width:   68ch;
   --touch-target-min:     44px;
-  --search-box-chars:     27ch;
-  --header-sticky-height: 7.5rem; /* 120px fallback trước khi JS đo thực tế */
+  --header-sticky-height: 4.75rem;
   --scroll-offset:        calc(var(--header-sticky-height) + var(--space-4));
   --spacing-gutter:       var(--space-8);  /* Desktop 32px */
-  --spacing-section-y:    var(--space-16); /* Desktop 64px khoảng trắng rộng rãi */
-  --spacing-safe-gap:     var(--space-5);  /* 20px chừa chỗ bóng lệch 5px + khoảng cách an toàn */
+  --spacing-section-y:    var(--space-16); /* Desktop 64px */
+  --spacing-safe-gap:     var(--space-4);
 
   /* Ngữ nghĩa Chữ */
-  --font-heading: var(--font-sans-heading);
+  --font-heading: var(--font-serif-heading);
   --font-body:    var(--font-sans-body);
 }
 
 @media (max-width: 1023px) {
   :root {
-    --header-sticky-height: 9.75rem;
+    --header-sticky-height: 7.5rem;
     --spacing-gutter:       var(--space-6);  /* Tablet 24px */
     --spacing-section-y:    var(--space-12); /* Tablet 48px */
   }
@@ -152,92 +153,75 @@
 
 @media (max-width: 767px) {
   :root {
-    --header-sticky-height: 7.25rem;
+    --header-sticky-height: 4.5rem;
     --spacing-gutter:       var(--space-4);  /* Mobile 16px */
     --spacing-section-y:    var(--space-10); /* Mobile 40px */
   }
 }
 
 /* --------------------------------------------------------------------------
-   LỚP 3: COMPONENT TOKENS (Đặc tả từng thành phần Editorial)
+   LỚP 3: COMPONENT TOKENS (Đặc tả từng thành phần)
    -------------------------------------------------------------------------- */
 :root {
-  /* Header 2 tầng trong suốt (trên Hero) & nền đặc #0F172A (khi cuộn / trang con) */
-  --header-bg-hero:         transparent;
-  --header-bg-solid:        var(--color-bg-inverse);
-  --header-fg:              var(--color-text-inverse);
-  --header-divider:         var(--alpha-white-22);
+  /* Header 1 tầng trắng sạch */
+  --header-bg:           var(--color-bg-surface);
+  --header-border:       var(--color-border);
 
-  /* Ô tìm kiếm kính mờ 27 ký tự luôn hiển thị */
-  --search-input-width:     calc(var(--search-box-chars) + 2.75rem);
-  --search-glass-bg:        var(--alpha-white-14);
-  --search-glass-border:    var(--alpha-white-48);
-  --search-glass-placeholder: var(--alpha-white-82);
+  /* Thẻ Dropdown trắng bo tròn 16px (neo trái left: 0) */
+  --dropdown-bg:         var(--color-bg-surface);
+  --dropdown-radius:     var(--radius-lg);
+  --dropdown-padding:    var(--space-5);
+  --dropdown-shadow:     var(--shadow-dropdown);
+  --dropdown-min-width:  15.5rem; /* 248px: neo trái không tràn mép phải cả ở 768px & 1366px */
 
-  /* Horizontal Dropdown Overlay (nền tối đồng bộ Header) */
-  --dropdown-bg:            var(--color-bg-inverse);
-  --dropdown-border-top:    var(--alpha-white-22);
-  --dropdown-border-bottom: var(--color-cta);
+  /* Nút bấm viên thuốc */
+  --btn-min-height:      var(--touch-target-min);
+  --btn-radius:          var(--radius-pill);
+  --btn-padding-x:       var(--space-6);
+  --btn-padding-y:       var(--space-2);
+  --btn-font:            var(--font-body);
+  --btn-cta-bg:          var(--color-cta-bg);
+  --btn-cta-fg:          var(--color-cta-fg);
 
-  /* Hero Scrim (Trái đậm 0.88 -> Phải thoáng 0.22 + Đỉnh đỡ chữ Header) */
-  --hero-min-height:        min(680px, calc(100vh - var(--top-accent-height)));
-  --hero-scrim-top:         linear-gradient(180deg, var(--alpha-slate-72) 0%, rgba(15, 23, 42, 0.1) 34%, rgba(15, 23, 42, 0.42) 100%);
-  --hero-scrim-horizontal:  linear-gradient(90deg, var(--alpha-slate-88) 0%, var(--alpha-slate-58) 50%, var(--alpha-slate-22) 100%);
+  /* Thẻ Công trình nền trắng bo 16px */
+  --card-bg:             var(--color-bg-surface);
+  --card-radius:         var(--radius-lg);
+  --card-padding:        var(--space-5);
+  --card-shadow:         var(--shadow-card);
+  --card-shadow-hover:   var(--shadow-card-hover);
+  --progress-height:     0.375rem; /* 6px */
+  --progress-radius:     var(--radius-pill);
+  --progress-track-bg:   var(--color-border);
+  --progress-fill-bg:    var(--color-brand);
 
-  /* Buttons góc vuông sắc nét + bóng lệch cứng 5px */
-  --btn-min-height:         var(--touch-target-min);
-  --btn-radius:             var(--radius-none);
-  --btn-padding-x:          var(--space-6);
-  --btn-padding-y:          var(--space-2);
-  --btn-font:               var(--font-heading);
-
-  /* Nút trắng chữ đậm bóng cam #C2410C (dùng trên Header & Hero giống ảnh mẫu) */
-  --btn-inverse-bg:         var(--color-white);
-  --btn-inverse-fg:         var(--color-slate-900);
-  --btn-inverse-border:     var(--color-slate-900);
-  --btn-inverse-shadow:     var(--shadow-offset-amber);
-  --btn-inverse-shadow-active: var(--shadow-offset-amber-sm);
-
-  /* Nút CTA cam chữ trắng bóng đen than (dùng trên nền trang trắng) */
-  --btn-cta-bg:             var(--color-cta);
-  --btn-cta-fg:             var(--color-text-inverse);
-  --btn-cta-border:         var(--color-slate-900);
-  --btn-cta-shadow:         var(--shadow-offset-slate);
-  --btn-cta-shadow-active:  var(--shadow-offset-slate-sm);
-
-  /* Card Công trình góc vuông, viền mảnh dứt khoát */
-  --card-bg:                var(--color-bg-surface);
-  --card-border:            var(--color-slate-900);
-  --card-radius:            var(--radius-none);
-  --card-padding:           var(--space-6);
-  --progress-height:        0.5rem; /* 8px vuông sắc nét */
-  --progress-track-bg:      var(--color-bg-subtle);
-  --progress-fill-bg:       var(--color-brand);
-
-  /* Form & Input (Góc vuông 2px, viền >= 3:1) */
-  --input-min-height:       var(--touch-target-min);
-  --input-bg:               var(--color-bg-surface);
-  --input-fg:               var(--color-text-primary);
-  --input-border:           var(--color-border-input);
-  --input-radius:           var(--radius-xs);
-  --input-padding-x:        var(--space-3);
-  --input-error-border:     var(--color-alert-border);
-  --input-error-bg:         var(--color-alert-bg);
-  --form-field-gap:         var(--space-5);
-  --form-label-gap:         var(--space-2);
+  /* Form & Input (:focus xanh lục bảo & Lỗi xanh rừng sâu sẵn sàng cho Chặng B & C) */
+  --input-min-height:    var(--touch-target-min);
+  --input-bg:            var(--color-bg-surface);
+  --input-fg:            var(--color-text-primary);
+  --input-border:        var(--color-border-input);
+  --input-focus-border:  var(--color-brand);
+  --input-focus-outline: var(--color-focus-input-ring);
+  --input-error-border:  var(--color-error-accent);
+  --input-error-bg:      var(--color-error-bg);
+  --input-radius:        var(--radius-md);
+  --input-padding-x:     var(--space-4);
+  --form-field-gap:      var(--space-5);
+  --form-label-gap:      var(--space-2);
 
   /* Bảng Sao kê tài chính */
-  --table-header-bg:        var(--color-bg-subtle);
-  --table-border:           var(--color-border);
-  --table-row-hover-bg:     var(--color-brand-soft);
-  --table-cell-px:          var(--space-4);
-  --table-cell-py:          var(--space-3);
+  --table-header-bg:     var(--color-bg-subtle);
+  --table-border:        var(--color-border);
+  --table-row-hover-bg:  var(--color-brand-soft);
+  --table-cell-px:       var(--space-4);
+  --table-cell-py:       var(--space-3);
 
-  /* Footer & Back-to-top */
-  --footer-bg:              var(--color-bg-inverse);
-  --footer-fg:              var(--color-text-inverse);
-  --footer-link-fg:         var(--color-text-inverse);
-  --footer-link-hover-bg:   var(--alpha-white-14);
-  --footer-divider:         var(--alpha-white-22);
-  --btt-size:               var(--touch-target-min);
+  /* Footer #0E3B26 & Nút Đầu trang nền trắng viền mảnh */
+  --footer-bg:           var(--color-bg-dark);
+  --footer-fg:           var(--color-text-inverse);
+  --footer-muted-fg:     var(--color-text-dark-muted);
+  --footer-divider:      var(--color-border-dark);
+  --btt-size:            var(--touch-target-min);
+  --btt-bg:              var(--color-white);
+  --btt-fg:              var(--color-text-primary);
+  --btt-border:          var(--color-border);
 }

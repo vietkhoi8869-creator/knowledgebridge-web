@@ -3,15 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Nắng Vùng Cao — Góp gạch xây trường, ươm mầm tri thức vùng cao</title>
-  <meta name="description" content="Quỹ thiện nguyện Nắng Vùng Cao kết nối cộng đồng gây quỹ xây dựng điểm trường kiên cố cho trẻ em vùng cao Đông Bắc và Tây Bắc, minh bạch tài chính 100%.">
+  <title>KnowledgeBridge — Góp gạch xây trường, ươm mầm tri thức vùng cao</title>
+  <meta name="description" content="Quỹ xây trường thiện nguyện KnowledgeBridge: 100% kinh phí minh bạch chuyển thẳng xây điểm trường kiên cố cho trẻ em vùng cao Đông Bắc và Tây Bắc.">
+  <link rel="icon" type="image/png" href="./assets/images/logo-mark.png">
 
-  <!-- Cặp 2 Font không chân hỗ trợ tiếng Việt: Be Vietnam Pro & Inter -->
+  <!-- Cặp 2 Font tiếng Việt: Lora (Serif tiêu đề + italic nhấn) & Inter (Sans-serif UI) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
 
-  <!-- CSS nền tảng theo kiến trúc Token 3 lớp (Phong cách Editorial) -->
+  <!-- CSS nền tảng theo kiến trúc Token 3 lớp (Xanh lục bảo – Kem ấm) -->
   <link rel="stylesheet" href="css/reset.css">
   <link rel="stylesheet" href="css/variables.css">
   <link rel="stylesheet" href="css/main.css">
@@ -20,87 +21,30 @@
 <body id="top" data-root=".">
   <a class="skip-link" href="#main-content">Chuyển thẳng đến nội dung chính</a>
 
-  <!-- Thanh viền nhấn 5px màu #C2410C sát mép trên cùng màn hình -->
-  <div class="top-accent-bar" aria-hidden="true"></div>
-
   <!-- =====================================================================
-       HEADER 2 TẦNG TRONG SUỐT ĐÈ LÊN HERO (KHI CUỘN QUA HERO CHUYỂN NỀN ĐẶC #0F172A)
+       HEADER 1 TẦNG TRẮNG SẠCH + DROPDOWN THẺ BO TRÒN 16PX
        ===================================================================== -->
-  <header class="site-header site-header--hero">
-    <!-- Tầng 1: Utility Bar góc trên phải (Ô tìm kiếm kính mờ ~27ch + Liên hệ + Đăng nhập) -->
-    <div class="utility-bar">
-      <div class="container utility-bar__inner">
-        <form class="utility-search" role="search" action="pages/projects.html" method="get" aria-label="Tìm kiếm điểm trường">
-          <div class="utility-search__field">
-            <input
-              class="utility-search__input"
-              type="search"
-              name="q"
-              size="27"
-              placeholder="Tìm điểm trường, tỉnh thành..."
-              aria-label="Nhập tên điểm trường hoặc địa phương cần tìm"
-            >
-            <button class="utility-search__submit" type="submit" aria-label="Thực hiện tìm kiếm">
-              <svg width="16" height="16" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <circle cx="9" cy="9" r="5.8" stroke="currentColor" stroke-width="1.8"/>
-                <line x1="13.4" y1="13.4" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-              </svg>
-            </button>
-          </div>
-        </form>
-
-        <nav class="utility-actions" aria-label="Điều hướng tiện ích">
-          <a class="utility-link" href="pages/contact.html">Liên hệ</a>
-          <a class="utility-link" href="pages/login.html" data-auth-link>
-            <svg width="15" height="15" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-              <circle cx="10" cy="6.5" r="3.2" stroke="currentColor" stroke-width="1.7"/>
-              <path d="M3.8 16.8C4.6 13.7 7 12 10 12C13 12 15.4 13.7 16.2 16.8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
-            </svg>
-            <span class="utility-link__text" data-auth-label>Đăng nhập</span>
-          </a>
-        </nav>
-      </div>
-    </div>
-
-    <!-- Tầng 2: Main Navbar (Logo trắng góc trái + 5 menu trắng & CTA bóng lệch dồn phải) -->
+  <header class="site-header">
     <div class="main-navbar">
       <div class="container main-navbar__inner">
         <a class="brand-logo" href="index.html" aria-current="page">
-          <img class="brand-logo__img" src="assets/images/logo.svg" alt="Logo Nắng Vùng Cao" width="44" height="44">
-          <span class="brand-logo__text">
-            <span class="brand-logo__name">Nắng Vùng Cao</span>
-            <span class="brand-logo__tag">Quỹ xây trường thiện nguyện</span>
-          </span>
+          <img class="brand-logo__img" src="./assets/images/logo-mark.png" alt="Logo KnowledgeBridge" width="40" height="40">
+          <span class="brand-logo__name">Knowledge<span class="brand-logo__accent">Bridge</span></span>
         </a>
-
-        <button
-          class="nav-toggle"
-          type="button"
-          aria-expanded="false"
-          aria-controls="primary-navigation"
-          aria-label="Mở hoặc đóng danh mục điều hướng"
-        >
-          <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-            <line x1="2.5" y1="5.5" x2="17.5" y2="5.5" stroke="currentColor" stroke-width="1.8"/>
-            <line x1="2.5" y1="10" x2="17.5" y2="10" stroke="currentColor" stroke-width="1.8"/>
-            <line x1="2.5" y1="14.5" x2="17.5" y2="14.5" stroke="currentColor" stroke-width="1.8"/>
-          </svg>
-          <span data-menu-label>Menu</span>
-        </button>
 
         <nav class="main-nav" id="primary-navigation" aria-label="Điều hướng chính">
           <ul class="nav-list">
-            <!-- Mục 1: Về chúng tôi -->
+            <!-- Mục 1: Về chúng tôi (Có dropdown gồm 3 mục neo nội bộ) -->
             <li class="nav-item nav-item--has-sub">
-              <a class="nav-link" href="pages/about.html">
+              <a class="nav-link" href="pages/about.html" aria-expanded="false">
                 <span>Về chúng tôi</span>
                 <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
-              <div class="subnav-bar" aria-label="Mục con Về chúng tôi">
-                <ul class="subnav-list">
-                  <li class="subnav-label" aria-hidden="true">Về chúng tôi</li>
+              <div class="subnav-bar">
+                <p class="subnav-label" aria-hidden="true">Giới thiệu tổ chức</p>
+                <ul class="subnav-list" aria-label="Mục con Về chúng tôi">
                   <li><a class="subnav-link" href="pages/about.html#chung-toi-la-ai">Chúng tôi là ai</a></li>
                   <li><a class="subnav-link" href="pages/about.html#chung-toi-lam-gi">Chúng tôi làm gì</a></li>
                   <li><a class="subnav-link" href="pages/about.html#dia-ban-hoat-dong">Địa bàn hoạt động</a></li>
@@ -108,36 +52,22 @@
               </div>
             </li>
 
-            <!-- Mục 2: Công trình -->
-            <li class="nav-item nav-item--has-sub">
-              <a class="nav-link" href="pages/projects.html">
-                <span>Công trình</span>
-                <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7"/>
-                </svg>
-              </a>
-              <div class="subnav-bar" aria-label="Mục con Công trình">
-                <ul class="subnav-list">
-                  <li class="subnav-label" aria-hidden="true">Công trình</li>
-                  <li><a class="subnav-link" href="pages/projects.html">Tất cả điểm trường</a></li>
-                  <li><a class="subnav-link" href="pages/projects.html?status=dang-gay-quy">Đang gây quỹ</a></li>
-                  <li><a class="subnav-link" href="pages/projects.html?status=dang-thi-cong">Đang thi công</a></li>
-                  <li><a class="subnav-link" href="pages/projects.html?status=hoan-thanh">Đã khánh thành</a></li>
-                </ul>
-              </div>
+            <!-- Mục 2: Công trình (KHÔNG mũi tên, KHÔNG dropdown — bấm thẳng sang projects.html) -->
+            <li class="nav-item">
+              <a class="nav-link" href="pages/projects.html">Công trình</a>
             </li>
 
-            <!-- Mục 3: Tham gia cùng chúng tôi -->
+            <!-- Mục 3: Tham gia cùng chúng tôi (Có dropdown) -->
             <li class="nav-item nav-item--has-sub">
-              <a class="nav-link" href="pages/volunteer.html">
+              <a class="nav-link" href="pages/volunteer.html" aria-expanded="false">
                 <span>Tham gia cùng chúng tôi</span>
                 <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
-              <div class="subnav-bar" aria-label="Mục con Tham gia cùng chúng tôi">
-                <ul class="subnav-list">
-                  <li class="subnav-label" aria-hidden="true">Tham gia</li>
+              <div class="subnav-bar">
+                <p class="subnav-label" aria-hidden="true">Đồng hành xây trường</p>
+                <ul class="subnav-list" aria-label="Mục con Tham gia cùng chúng tôi">
                   <li><a class="subnav-link" href="pages/volunteer.html">Trở thành thành viên</a></li>
                   <li><a class="subnav-link" href="pages/partner.html">Hợp tác doanh nghiệp</a></li>
                   <li><a class="subnav-link" href="pages/donate.html">Quyên góp chung cho quỹ</a></li>
@@ -145,146 +75,234 @@
               </div>
             </li>
 
-            <!-- Mục 4: Tài chính -->
+            <!-- Mục 4: Tài chính (Dropdown neo trái left: 0 mở xuôi chiều đọc) -->
             <li class="nav-item nav-item--has-sub">
-              <a class="nav-link" href="pages/finance.html">
+              <a class="nav-link" href="pages/finance.html" aria-expanded="false">
                 <span>Tài chính</span>
                 <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7"/>
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
               </a>
-              <div class="subnav-bar" aria-label="Mục con Tài chính">
-                <ul class="subnav-list">
-                  <li class="subnav-label" aria-hidden="true">Tài chính</li>
+              <div class="subnav-bar">
+                <p class="subnav-label" aria-hidden="true">Minh bạch nguồn quỹ</p>
+                <ul class="subnav-list" aria-label="Mục con Tài chính">
                   <li><a class="subnav-link" href="pages/finance.html#sao-ke">Sao kê minh bạch</a></li>
                   <li><a class="subnav-link" href="pages/finance.html#bao-cao">Báo cáo tài chính (PDF)</a></li>
                 </ul>
               </div>
             </li>
 
-            <!-- Mục 5: Tin tức -->
+            <!-- Mục 5: Tin tức (Liên kết thẳng) -->
             <li class="nav-item">
               <a class="nav-link" href="pages/news.html">Tin tức</a>
             </li>
           </ul>
+
+          <!-- Hành động trong ngăn kéo Mobile (< 768px) -->
+          <div class="mobile-drawer-actions">
+            <a class="btn btn-outline" href="pages/login.html" data-auth-link>
+              <span data-auth-label>Đăng nhập</span>
+            </a>
+            <a class="btn btn-cta" href="pages/donate.html">Quyên góp ngay</a>
+          </div>
         </nav>
 
-        <div class="navbar-cta-wrap">
-          <a class="btn btn-hero-cta" href="pages/donate.html">Quyên góp ngay</a>
+        <!-- Cụm hành động phải: Kính lúp tròn + Đăng nhập + CTA Quyên góp ngay -->
+        <div class="header-actions">
+          <a
+            class="header-icon-btn"
+            href="pages/projects.html?focus=search"
+            aria-label="Tìm kiếm điểm trường"
+            title="Tìm kiếm điểm trường"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8" stroke="currentColor" stroke-width="1.8"/>
+              <line x1="13.4" y1="13.4" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </a>
+
+          <a class="header-auth-link" href="pages/login.html" data-auth-link>
+            <span class="header-auth-link__text" data-auth-label>Đăng nhập</span>
+          </a>
+
+          <a class="btn btn-cta" href="pages/donate.html">Quyên góp ngay</a>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            aria-label="Mở hoặc đóng danh mục điều hướng"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <line x1="3" y1="5.5" x2="17" y2="5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="3" y1="14.5" x2="17" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span data-menu-label>Menu</span>
+          </button>
         </div>
       </div>
     </div>
   </header>
 
   <!-- =====================================================================
-       MAIN CONTENT: HERO FULL-BLEED + 3 KHỐI NỘI DUNG GÓC VUÔNG SẮC NÉT
+       MAIN CONTENT: NHỊP XEN KẼ 5 TẦNG (#FFFFFF -> #0E3B26 -> #F8F6F0 -> #FFFFFF -> #0E3B26)
        ===================================================================== -->
   <main id="main-content">
-    <!-- KHỐI 1: HERO FULL-BLEED — ẢNH NỀN TRÀN VIỀN + SCRIM TỐI + TIÊU ĐỀ IN HOA GÓC DƯỚI TRÁI -->
+    <!-- TẦNG 1: HERO NỀN #FFFFFF + LƯỚI 6 ẢNH XẾP SO LE 2 CỘT -->
     <section class="hero" id="gioi-thieu" aria-labelledby="hero-heading">
-      <div class="hero__bg">
-        <img
-          class="hero__bg-img"
-          src="assets/images/hero-children.svg"
-          alt="Khung nền bình minh núi non vùng cao 1440x720 tỷ lệ 16:9 kèm chỉ dẫn looking room đặt chủ thể trẻ em bên phải hướng ánh mắt sang trái"
-          width="1440"
-          height="720"
-        >
-      </div>
-      <div class="hero__scrim" aria-hidden="true"></div>
-
-      <div class="container hero__inner">
+      <div class="container hero__grid">
         <div class="hero__content">
-          <p class="hero__kicker">Nắng Vùng Cao • Minh bạch tài chính 100%</p>
-          <h1 class="hero__title" id="hero-heading">
-            Góp gạch xây trường, ươm mầm tri thức vùng cao
-          </h1>
-          <p class="hero__lead">
-            Kết nối cộng đồng dựng xây những phòng học kiên cố, ấm áp và công khai từng đồng đóng góp cho trẻ em vùng cao Đông Bắc – Tây Bắc.
+          <p class="kicker-pill">
+            <span class="kicker-dot" aria-hidden="true"></span>
+            Minh bạch tài chính 100%
           </p>
 
-          <div class="btn-group hero__actions">
-            <a class="btn btn-hero-cta btn--lg" href="pages/donate.html">Quyên góp ngay</a>
-            <a class="btn btn-hero-ghost btn--lg" href="pages/projects.html">Xem các điểm trường</a>
+          <h1 class="hero__title" id="hero-heading">
+            <span class="hero__title-line">Góp gạch xây trường,</span>
+            <span class="hero__title-line"><em class="heading-accent">ươm mầm tri thức vùng cao</em></span>
+          </h1>
+
+          <p class="hero__lead">
+            Kết nối tấm lòng cả nước dựng xây những lớp học kiên cố cho trẻ em Đông Bắc – Tây Bắc với <strong>100% kinh phí chuyển thẳng tới công trình</strong>, sao kê công khai từng giao dịch.
+          </p>
+
+          <div class="hero__cta-block">
+            <a class="btn btn-cta btn--lg" href="pages/donate.html">Quyên góp ngay</a>
+            <p class="hero__microcopy">
+              <svg class="hero__microcopy-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.35"/>
+                <path d="M8 7.2V11" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"/>
+                <circle cx="8" cy="5.1" r="0.8" fill="currentColor"/>
+              </svg>
+              <span>Không cần đăng nhập • Quyên góp từ 10.000 đ • Nhận mã đối chiếu sao kê ngay</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Cột phải: Staggered Masonry 2 cột gồm 6 khung ảnh bo góc 16px -->
+        <div class="hero-masonry" aria-label="Bộ sưu tập ảnh giữ chỗ hoạt động xây trường vùng cao">
+          <div class="hero-masonry__col">
+            <div class="hero-masonry__tile">
+              <img src="assets/images/hero-1.svg" alt="Ảnh giữ chỗ 320x210: Lớp học mới vùng cao" width="320" height="210">
+            </div>
+            <div class="hero-masonry__tile">
+              <img src="assets/images/hero-2.svg" alt="Ảnh giữ chỗ 320x240: Học sinh vùng cao đến trường" width="320" height="240">
+            </div>
+            <div class="hero-masonry__tile">
+              <img src="assets/images/hero-3.svg" alt="Ảnh giữ chỗ 320x190: Bếp ăn bán trú ấm áp" width="320" height="190">
+            </div>
+          </div>
+
+          <div class="hero-masonry__col hero-masonry__col--offset">
+            <div class="hero-masonry__tile">
+              <img src="assets/images/hero-4.svg" alt="Ảnh giữ chỗ 320x225: Cô trò bản cao nhìn sang trái" width="320" height="225">
+            </div>
+            <div class="hero-masonry__tile">
+              <img src="assets/images/hero-5.svg" alt="Ảnh giữ chỗ 320x235: Lễ khánh thành điểm trường" width="320" height="235">
+            </div>
+            <div class="hero-masonry__tile">
+              <img src="assets/images/hero-6.svg" alt="Ảnh giữ chỗ 320x190: Tình nguyện viên góp gạch" width="320" height="190">
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- KHỐI 2: 4 SỐ LIỆU TÁC ĐỘNG (PHÂN CẤP ĐƯỜNG KẺ MẢNH & CỠ CHỮ LỚN) -->
-    <section class="section section--subtle" id="tac-dong" aria-labelledby="impact-heading">
+    <!-- TẦNG 2: DẢI TRUST STRIP NỀN #0E3B26 CẮT NGANG TOÀN MÀN HÌNH -->
+    <section class="trust-strip" id="tac-dong" aria-label="Số liệu tác động thực tế">
       <div class="container">
-        <div class="section-header">
-          <div class="section-header__intro">
-            <p class="section-kicker">Tác động thực tế</p>
-            <h2 id="impact-heading">Dấu ấn từ những viên gạch nghĩa tình</h2>
-            <p>Mọi số liệu đều đối chiếu công khai qua biên bản bàn giao địa phương và báo cáo kiểm toán định kỳ.</p>
+        <div class="trust-strip__grid">
+          <div class="trust-stat">
+            <span class="trust-stat__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M3 10.5L12 4L21 10.5V20H3V10.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M9.5 20V14H14.5V20" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="trust-stat__body">
+              <span class="trust-stat__num">18</span>
+              <span class="trust-stat__label">Điểm trường hoàn thành</span>
+            </div>
           </div>
-          <a class="section-header__link" href="pages/finance.html#sao-ke">Tra cứu bảng sao kê →</a>
-        </div>
 
-        <div class="grid-4">
-          <article class="impact-item">
-            <p class="impact-item__number tabular-nums">18</p>
-            <h3 class="impact-item__label">Điểm trường hoàn thành</h3>
-            <p class="impact-item__desc">Phòng học gạch kiên cố, có bếp bán trú và nước sạch tại 6 tỉnh vùng cao.</p>
-          </article>
+          <div class="trust-stat">
+            <span class="trust-stat__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <circle cx="9" cy="8.5" r="3" stroke="currentColor" stroke-width="1.6"/>
+                <circle cx="16.5" cy="10" r="2.2" stroke="currentColor" stroke-width="1.6"/>
+                <path d="M3.5 19.5C4.3 16.4 6.5 14.8 9 14.8C11.5 14.8 13.7 16.4 14.5 19.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                <path d="M15 15.5C17 15.5 18.8 16.7 19.5 19.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              </svg>
+            </span>
+            <div class="trust-stat__body">
+              <span class="trust-stat__num">1.450+</span>
+              <span class="trust-stat__label">Học sinh an toàn</span>
+            </div>
+          </div>
 
-          <article class="impact-item impact-item--accent">
-            <p class="impact-item__number tabular-nums">1.450+</p>
-            <h3 class="impact-item__label">Học sinh đến lớp an toàn</h3>
-            <p class="impact-item__desc">Trẻ mầm non và tiểu học không còn phải nghỉ học giữa mùa sương muối.</p>
-          </article>
+          <div class="trust-stat">
+            <span class="trust-stat__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L19 6V11.5C19 16.2 15.9 19.9 12 21C8.1 19.9 5 16.2 5 11.5V6L12 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                <path d="M8.8 12.2L11 14.4L15.4 9.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="trust-stat__body">
+              <span class="trust-stat__num">4,25 tỷ</span>
+              <span class="trust-stat__label">Minh bạch 100%</span>
+            </div>
+          </div>
 
-          <article class="impact-item">
-            <p class="impact-item__number tabular-nums">4,25 tỷ</p>
-            <h3 class="impact-item__label">Kinh phí minh bạch 100%</h3>
-            <p class="impact-item__desc">Công khai trực tuyến từng giao dịch thu – chi và trọn bộ báo cáo PDF.</p>
-          </article>
-
-          <article class="impact-item">
-            <p class="impact-item__number tabular-nums">620+</p>
-            <h3 class="impact-item__label">Thành viên &amp; đối tác</h3>
-            <p class="impact-item__desc">Tình nguyện viên khảo sát thực địa cùng doanh nghiệp đồng hành dài hạn.</p>
-          </article>
+          <div class="trust-stat">
+            <span class="trust-stat__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 20C12 20 4.5 15 4.5 9.6C4.5 7 6.5 5 9 5C10.5 5 11.5 5.8 12 6.8C12.5 5.8 13.5 5 15 5C17.5 5 19.5 7 19.5 9.6C19.5 15 12 20 12 20Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <div class="trust-stat__body">
+              <span class="trust-stat__num">620+</span>
+              <span class="trust-stat__label">Thành viên &amp; đối tác</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- KHỐI 3: 3 CÔNG TRÌNH TIÊU BIỂU ĐANG KÊU GỌI -->
-    <section class="section" id="cong-trinh-tieu-bieu" aria-labelledby="projects-heading">
+    <!-- TẦNG 3: CÔNG TRÌNH ĐANG KÊU GỌI TRÊN NỀN KEM ẤM #F8F6F0 -->
+    <section class="featured-section" id="cong-trinh-tieu-bieu" aria-labelledby="projects-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-header__intro">
-            <p class="section-kicker">Chiến dịch trọng điểm</p>
-            <h2 id="projects-heading">Công trình đang kêu gọi góp gạch</h2>
-            <p>Ba điểm trường cấp thiết nhất đang cần chung tay hoàn tất kinh phí để kịp khởi công trước mùa mưa lũ.</p>
-          </div>
-          <a class="section-header__link" href="pages/projects.html">Xem tất cả 6 công trình →</a>
+        <div class="featured-header">
+          <p class="kicker-text">
+            <span class="kicker-dot kicker-dot--live" aria-hidden="true"></span>
+            Đang kêu gọi
+          </p>
+          <h2 id="projects-heading">
+            Những điểm trường cần <em class="heading-accent">chung tay hôm nay</em>
+          </h2>
+          <p>Ba công trình cấp thiết nhất đang cần hoàn tất kinh phí khởi công trước mùa mưa lũ vùng cao.</p>
         </div>
 
-        <div class="grid-3">
-          <!-- Công trình 1 -->
+        <div class="grid-3" id="home-projects-grid">
+          <!-- Thẻ công trình 1 -->
           <article class="card" data-project-card="lung-cu-ha-giang">
             <div class="card__media">
+              <span class="card__pill">Lũng Cú, Hà Giang</span>
               <img
                 src="assets/images/project-lung-cu.svg"
-                alt="Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Mầm non Bản Lô Lô Chải, Hà Giang"
+                alt="Ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Mầm non Bản Lô Lô Chải, Hà Giang"
                 width="640"
                 height="360"
               >
             </div>
             <div class="card__body">
-              <div class="card__meta">
-                <span class="badge">Lũng Cú, Hà Giang</span>
-                <span class="badge badge--urgent">Cần hoàn tất sớm</span>
-              </div>
               <h3 class="card__title">
                 <a href="pages/project-detail.html?id=lung-cu-ha-giang">Điểm trường Mầm non Bản Lô Lô Chải</a>
               </h3>
-              <p>Xây mới 2 phòng học gạch kiên cố chống gió lùa và 1 bếp bán trú cho 64 trẻ mầm non nơi cực Bắc.</p>
+              <p class="card__subtitle">Xã Lũng Cú, Huyện Đồng Văn • 64 học sinh mầm non</p>
 
-              <div class="progress">
+              <div class="card__progress-wrap">
                 <div
                   class="progress__track"
                   role="progressbar"
@@ -296,39 +314,36 @@
                 >
                   <div class="progress__fill" style="width: 81%;" data-progress-fill></div>
                 </div>
-                <div class="progress__stats tabular-nums">
-                  <span>Đã góp: <strong data-progress-raised>285.000.000 đ</strong></span>
-                  <span><strong data-progress-percent>81%</strong> / 350.000.000 đ</span>
-                </div>
-              </div>
 
-              <div class="card__footer">
-                <a class="btn btn-cta" href="pages/project-detail.html?id=lung-cu-ha-giang">Quyên góp điểm trường</a>
+                <div class="card__stats tabular-nums">
+                  <div class="card__raised-col">
+                    <span class="card__raised-amount" data-progress-raised>285.000.000 đ</span>
+                    <span class="card__target-note">trên mục tiêu 350.000.000 đ</span>
+                  </div>
+                  <span class="card__donors-count"><span data-progress-donors>142</span> lượt ủng hộ</span>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Công trình 2 -->
+          <!-- Thẻ công trình 2 -->
           <article class="card" data-project-card="mu-cang-chai-yen-bai">
             <div class="card__media">
+              <span class="card__pill">Mù Cang Chải, Yên Bái</span>
               <img
                 src="assets/images/project-mu-cang-chai.svg"
-                alt="Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Tiểu học Dế Xu Phình, Yên Bái"
+                alt="Ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Tiểu học Dế Xu Phình, Yên Bái"
                 width="640"
                 height="360"
               >
             </div>
             <div class="card__body">
-              <div class="card__meta">
-                <span class="badge">Mù Cang Chải, Yên Bái</span>
-                <span class="badge">Đang gây quỹ</span>
-              </div>
               <h3 class="card__title">
                 <a href="pages/project-detail.html?id=mu-cang-chai-yen-bai">Điểm trường Tiểu học Dế Xu Phình</a>
               </h3>
-              <p>Thay thế phòng học vách gỗ tạm trên sườn đồi bằng 2 lớp học bê tông cốt thép và sân chơi cho 78 học sinh.</p>
+              <p class="card__subtitle">Xã Dế Xu Phình, Mù Cang Chải • 78 học sinh tiểu học</p>
 
-              <div class="progress">
+              <div class="card__progress-wrap">
                 <div
                   class="progress__track"
                   role="progressbar"
@@ -340,39 +355,36 @@
                 >
                   <div class="progress__fill" style="width: 62%;" data-progress-fill></div>
                 </div>
-                <div class="progress__stats tabular-nums">
-                  <span>Đã góp: <strong data-progress-raised>198.000.000 đ</strong></span>
-                  <span><strong data-progress-percent>62%</strong> / 320.000.000 đ</span>
-                </div>
-              </div>
 
-              <div class="card__footer">
-                <a class="btn btn-cta" href="pages/project-detail.html?id=mu-cang-chai-yen-bai">Quyên góp điểm trường</a>
+                <div class="card__stats tabular-nums">
+                  <div class="card__raised-col">
+                    <span class="card__raised-amount" data-progress-raised>198.000.000 đ</span>
+                    <span class="card__target-note">trên mục tiêu 320.000.000 đ</span>
+                  </div>
+                  <span class="card__donors-count"><span data-progress-donors>96</span> lượt ủng hộ</span>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Công trình 3 -->
+          <!-- Thẻ công trình 3 -->
           <article class="card" data-project-card="nam-po-dien-bien">
             <div class="card__media">
+              <span class="card__pill">Nậm Pồ, Điện Biên</span>
               <img
                 src="assets/images/project-nam-po.svg"
-                alt="Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Bản Huổi Thanh, Điện Biên"
+                alt="Ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Bản Huổi Thanh, Điện Biên"
                 width="640"
                 height="360"
               >
             </div>
             <div class="card__body">
-              <div class="card__meta">
-                <span class="badge">Nậm Pồ, Điện Biên</span>
-                <span class="badge badge--urgent">Đạt 86% kinh phí</span>
-              </div>
               <h3 class="card__title">
                 <a href="pages/project-detail.html?id=nam-po-dien-bien">Điểm trường Bản Huổi Thanh</a>
               </h3>
-              <p>Chỉ còn thiếu 58 triệu đồng để cán đích kinh phí khởi công 3 phòng học mới và phòng công vụ giáo viên cắm bản.</p>
+              <p class="card__subtitle">Xã Nậm Khăn, Huyện Nậm Pồ • 92 học sinh &amp; 3 giáo viên</p>
 
-              <div class="progress">
+              <div class="card__progress-wrap">
                 <div
                   class="progress__track"
                   role="progressbar"
@@ -384,67 +396,75 @@
                 >
                   <div class="progress__fill" style="width: 86%;" data-progress-fill></div>
                 </div>
-                <div class="progress__stats tabular-nums">
-                  <span>Đã góp: <strong data-progress-raised>342.000.000 đ</strong></span>
-                  <span><strong data-progress-percent>86%</strong> / 400.000.000 đ</span>
-                </div>
-              </div>
 
-              <div class="card__footer">
-                <a class="btn btn-cta" href="pages/project-detail.html?id=nam-po-dien-bien">Quyên góp điểm trường</a>
+                <div class="card__stats tabular-nums">
+                  <div class="card__raised-col">
+                    <span class="card__raised-amount" data-progress-raised>342.000.000 đ</span>
+                    <span class="card__target-note">trên mục tiêu 400.000.000 đ</span>
+                  </div>
+                  <span class="card__donors-count"><span data-progress-donors>184</span> lượt ủng hộ</span>
+                </div>
               </div>
             </div>
           </article>
+        </div>
+
+        <div class="featured-footer">
+          <a class="btn btn-outline btn--lg" href="pages/projects.html">Xem tất cả 6 công trình →</a>
         </div>
       </div>
     </section>
 
-    <!-- KHỐI 4: KÊU GỌI ĐỒNG HÀNH & MINH BẠCH TÀI CHÍNH -->
-    <section class="section section--subtle" id="dong-hanh" aria-labelledby="companion-heading">
+    <!-- TẦNG 4: QUY TRÌNH MINH BẠCH 3 BƯỚC NGANG TRÊN NỀN #FFFFFF -->
+    <section class="process-section" id="quy-trinh-minh-bach" aria-labelledby="process-heading">
       <div class="container">
-        <div class="section-header">
-          <div class="section-header__intro">
-            <p class="section-kicker">Cách thức tham gia</p>
-            <h2 id="companion-heading">Mỗi sự đóng góp đều mở ra một lớp học mới</h2>
-            <p>Ủng hộ trực tiếp vào quỹ xây dựng hoặc tham gia mạng lưới tình nguyện viên và doanh nghiệp đồng hành.</p>
-          </div>
+        <div class="process-header">
+          <p class="kicker-text">Quy trình minh bạch</p>
+          <h2 id="process-heading">
+            Hành trình đóng góp <em class="heading-accent">rõ ràng trong 3 bước</em>
+          </h2>
         </div>
 
-        <div class="grid-2">
-          <article class="companion-box companion-box--cta">
-            <p class="companion-box__kicker">01 • Ủng hộ trực tiếp</p>
-            <h3>Quyên góp &amp; theo dõi sao kê minh bạch</h3>
-            <p>Chỉ từ 50.000 đ, khoản đóng góp của bạn được ghi nhận ngay vào lịch sử tài khoản cá nhân và đối chiếu công khai trên bảng sao kê trực tuyến.</p>
-            <div class="btn-group">
-              <a class="btn btn-cta" href="pages/donate.html">Quyên góp ngay</a>
-              <a class="btn btn-outline" href="pages/finance.html#bao-cao">Tải báo cáo PDF</a>
-            </div>
-          </article>
+        <ol class="process-steps">
+          <li class="process-step">
+            <span class="process-step__num">01</span>
+            <h3 class="process-step__title">Chọn điểm trường &amp; Quyên góp</h3>
+            <p class="process-step__desc">Chọn công trình đang kêu gọi hoặc quỹ chung, nhận mã tham chiếu giao dịch định danh ngay sau khi xác nhận.</p>
+          </li>
 
-          <article class="companion-box companion-box--brand">
-            <p class="companion-box__kicker">02 • Kết nối nguồn lực</p>
-            <h3>Tình nguyện viên &amp; đối tác doanh nghiệp</h3>
-            <p>Trực tiếp tham gia khảo sát điểm trường thực địa, hỗ trợ truyền thông gây quỹ hoặc tài trợ trọn gói phòng học mang dấu ấn doanh nghiệp.</p>
-            <div class="btn-group">
-              <a class="btn btn-primary" href="pages/volunteer.html">Đăng ký thành viên</a>
-              <a class="btn btn-outline" href="pages/partner.html">Hợp tác doanh nghiệp</a>
-            </div>
-          </article>
+          <li class="process-step">
+            <span class="process-step__num">02</span>
+            <h3 class="process-step__title">Đối chiếu trực tiếp trên bảng sao kê</h3>
+            <p class="process-step__desc">Mọi khoản đóng góp được cập nhật công khai theo mã công trình trên bảng sao kê trực tuyến và lưu trong tài khoản.</p>
+          </li>
+
+          <li class="process-step">
+            <span class="process-step__num">03</span>
+            <h3 class="process-step__title">Theo dõi thi công &amp; Bàn giao lớp học</h3>
+            <p class="process-step__desc">Giám sát từng mốc thi công thực địa cùng địa phương và tải trọn bộ báo cáo quyết toán kiểm toán PDF.</p>
+          </li>
+        </ol>
+
+        <div class="process-footer">
+          <a class="btn btn-outline btn--lg" href="pages/finance.html">Xem bảng sao kê &amp; báo cáo →</a>
         </div>
       </div>
     </section>
   </main>
 
   <!-- =====================================================================
-       LỚP 4: FOOTER NỀN #0F172A (CHỮ & LIÊN KẾT #FFFFFF CÓ GẠCH CHÂN + SITEMAP)
+       TẦNG 5: FOOTER SITEMAP 4 CỘT NỀN #0E3B26 (CHỮ PHỤ rgba(255,255,255,0.78))
        ===================================================================== -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <p class="footer-brand__title">Nắng Vùng Cao</p>
-          <p>Góp gạch xây trường, ươm mầm tri thức vùng cao. Cam kết minh bạch 100% nguồn quỹ xây dựng điểm trường cho trẻ em vùng khó khăn.</p>
-          <p>Địa chỉ: Tầng 4, Tòa nhà Thiện Nguyện, Quận Cầu Giấy, Hà Nội<br>Điện thoại: 024 3888 9999 • Email: lienhe@nangvungcao.org.vn</p>
+          <div class="footer-brand__header">
+            <img class="footer-brand__logo" src="./assets/images/logo-mark.png" alt="Logo KnowledgeBridge" width="36" height="36">
+            <p class="footer-brand__title">KnowledgeBridge</p>
+          </div>
+          <p>Quỹ xây trường thiện nguyện KnowledgeBridge — Góp gạch xây trường, ươm mầm tri thức vùng cao. Cam kết minh bạch 100% nguồn quỹ xây dựng điểm trường kiên cố cho trẻ em vùng khó khăn.</p>
+          <p>Địa chỉ: Tầng 4, Tòa nhà Thiện Nguyện, Quận Cầu Giấy, Hà Nội<br>Điện thoại: 024 3888 9999 • Email: lienhe@knowledgebridge.org.vn</p>
         </div>
 
         <div>
@@ -463,7 +483,7 @@
             <li><a href="pages/donate.html">Quyên góp ngay</a></li>
             <li><a href="pages/volunteer.html">Trở thành thành viên</a></li>
             <li><a href="pages/partner.html">Hợp tác doanh nghiệp</a></li>
-            <li><a href="pages/contact.html">Liên hệ ban điều phối</a></li>
+            <li><a href="./pages/contact.html">Liên hệ ban điều phối</a></li>
           </ul>
         </div>
 
@@ -473,17 +493,15 @@
             <li><a href="pages/finance.html#sao-ke">Bảng sao kê trực tuyến</a></li>
             <li><a href="pages/finance.html#bao-cao">Báo cáo kiểm toán PDF</a></li>
             <li><a href="pages/login.html">Đăng nhập tài khoản</a></li>
-            <li><a href="pages/sitemap.html?from=index">Sơ đồ trang web (Sitemap)</a></li>
+            <li><a href="pages/account.html">Hồ sơ nhà hảo tâm</a></li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Dự án thiện nguyện Nắng Vùng Cao — Bài tập lớn Thiết kế Web cơ bản.</p>
+        <p>© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge — Bài tập lớn Thiết kế Web cơ bản.</p>
         <div class="footer-bottom__links">
-          <a href="pages/sitemap.html?from=index">Mở Sơ đồ trang web</a>
-          <a href="pages/finance.html">Minh bạch tài chính</a>
-          <a href="pages/contact.html">Hỗ trợ nhà hảo tâm</a>
+          <a href="pages/sitemap.html?from=index">Sơ đồ trang web (Sitemap)</a>
         </div>
       </div>
     </div>
@@ -491,7 +509,6 @@
 
   <a class="back-to-top" href="#top" aria-label="Cuộn lên đầu trang">↑ Đầu trang</a>
 
-  <!-- Nạp tuần tự bằng defer để chạy trực tiếp trên cả giao thức file:// -->
   <script defer src="js/data/projects.js"></script>
   <script defer src="js/auth.js"></script>
   <script defer src="js/main.js"></script>

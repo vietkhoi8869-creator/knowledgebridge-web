@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" width="640" height="360" role="img" aria-label="Ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Phăng Sô Lin, Lai Châu">
+  <rect width="640" height="360" fill="#F8F6F0"/>
+  <g transform="translate(300 144)" fill="none" stroke="#16241D" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M5 11h5l2.5-4h15L30 11h5a2.5 2.5 0 0 1 2.5 2.5v18A2.5 2.5 0 0 1 35 34H5a2.5 2.5 0 0 1-2.5-2.5v-18A2.5 2.5 0 0 1 5 11z"/>
+    <circle cx="20" cy="22.5" r="5.5"/>
+  </g>
+  <text x="320" y="206" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#16241D" fill-opacity="0.64">640×360 (16:9) • Điểm trường Phăng Sô Lin, Lai Châu (looking room →)</text>
+</svg>

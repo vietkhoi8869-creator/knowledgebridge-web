@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tin tức &amp; Báo chí — KnowledgeBridge</title>
+  <meta name="description" content="Tổng hợp tin tức, phóng sự và bài viết báo chí về hành trình xây dựng điểm trường vùng cao của quỹ thiện nguyện KnowledgeBridge.">
+  <link rel="icon" type="image/png" href="../assets/images/logo-mark.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/pages/content.css">
+</head>
+<body id="top" class="page-surface--subtle" data-root="..">
+  <a class="skip-link" href="#main-content">Chuyển thẳng đến nội dung chính</a>
+
+  <!-- HEADER 1 TẦNG TRẮNG SẠCH + DROPDOWN NEO TRÁI 16PX -->
+  <header class="site-header">
+    <div class="main-navbar">
+      <div class="container main-navbar__inner">
+        <a class="brand-logo" href="../index.html">
+          <img class="brand-logo__img" src="../assets/images/logo-mark.png" alt="Logo KnowledgeBridge" width="40" height="40">
+          <span class="brand-logo__name">Knowledge<span class="brand-logo__accent">Bridge</span></span>
+        </a>
+
+        <nav class="main-nav" id="primary-navigation" aria-label="Điều hướng chính">
+          <ul class="nav-list">
+            <li class="nav-item nav-item--has-sub">
+              <a class="nav-link" href="about.html" aria-expanded="false">
+                <span>Về chúng tôi</span>
+                <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <div class="subnav-bar">
+                <p class="subnav-label" aria-hidden="true">Giới thiệu tổ chức</p>
+                <ul class="subnav-list" aria-label="Mục con Về chúng tôi">
+                  <li><a class="subnav-link" href="about.html#chung-toi-la-ai">Chúng tôi là ai</a></li>
+                  <li><a class="subnav-link" href="about.html#chung-toi-lam-gi">Chúng tôi làm gì</a></li>
+                  <li><a class="subnav-link" href="about.html#dia-ban-hoat-dong">Địa bàn hoạt động</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="projects.html">Công trình</a>
+            </li>
+
+            <li class="nav-item nav-item--has-sub">
+              <a class="nav-link" href="volunteer.html" aria-expanded="false">
+                <span>Tham gia cùng chúng tôi</span>
+                <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <div class="subnav-bar">
+                <p class="subnav-label" aria-hidden="true">Đồng hành xây trường</p>
+                <ul class="subnav-list" aria-label="Mục con Tham gia cùng chúng tôi">
+                  <li><a class="subnav-link" href="volunteer.html">Trở thành thành viên</a></li>
+                  <li><a class="subnav-link" href="partner.html">Hợp tác doanh nghiệp</a></li>
+                  <li><a class="subnav-link" href="donate.html">Quyên góp chung cho quỹ</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item nav-item--has-sub">
+              <a class="nav-link" href="finance.html" aria-expanded="false">
+                <span>Tài chính</span>
+                <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <div class="subnav-bar">
+                <p class="subnav-label" aria-hidden="true">Minh bạch nguồn quỹ</p>
+                <ul class="subnav-list" aria-label="Mục con Tài chính">
+                  <li><a class="subnav-link" href="finance.html#sao-ke">Sao kê minh bạch</a></li>
+                  <li><a class="subnav-link" href="finance.html#bao-cao">Báo cáo tài chính (PDF)</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="news.html" aria-current="page">Tin tức</a>
+            </li>
+          </ul>
+
+          <div class="mobile-drawer-actions">
+            <a class="btn btn-outline" href="login.html" data-auth-link>
+              <span data-auth-label>Đăng nhập</span>
+            </a>
+            <a class="btn btn-cta" href="donate.html">Quyên góp ngay</a>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="header-icon-btn"
+            href="./projects.html?focus=search"
+            aria-label="Tìm kiếm điểm trường"
+            title="Tìm kiếm điểm trường"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8" stroke="currentColor" stroke-width="1.8"/>
+              <line x1="13.4" y1="13.4" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </a>
+
+          <a class="header-auth-link" href="login.html" data-auth-link>
+            <span class="header-auth-link__text" data-auth-label>Đăng nhập</span>
+          </a>
+
+          <a class="btn btn-cta" href="donate.html">Quyên góp ngay</a>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            aria-label="Mở hoặc đóng danh mục điều hướng"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <line x1="3" y1="5.5" x2="17" y2="5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="3" y1="14.5" x2="17" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span data-menu-label>Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb-bar" aria-label="Đường dẫn trang">
+      <div class="container">
+        <ol class="breadcrumb">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li aria-current="page">Tin tức</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="page-hero page-hero--subtle page-hero--center" aria-labelledby="news-heading">
+      <div class="container">
+        <div class="page-hero__inner">
+          <p class="kicker-text">Báo chí &amp; Cộng đồng</p>
+          <h1 id="news-heading">
+            Tin tức &amp; <em class="heading-accent">Hành trình vùng cao</em>
+          </h1>
+          <p class="page-hero__lead">
+            Tổng hợp bài viết, phóng sự ghi nhận hoạt động xây dựng điểm trường và giáo dục vùng cao. Toàn bộ liên kết báo chí đều mở trong thẻ trình duyệt mới.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="projects-toolbar" aria-label="Danh sách bài viết báo chí">
+      <div class="container">
+        <div class="grid-3" id="news-grid"></div>
+
+        <p class="news-notice">
+          <strong>Ghi chú điều hướng liên kết ngoài:</strong> Các bài viết trên đây dẫn tới chuyên mục Giáo dục / Nhân ái của cơ quan báo chí bên ngoài và tự động mở tab mới (<code>target="_blank"</code>) để giữ nguyên phiên theo dõi của bạn tại KnowledgeBridge.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER SITEMAP 4 CỘT NỀN #0E3B26 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand__header">
+            <img class="footer-brand__logo" src="../assets/images/logo-mark.png" alt="Logo KnowledgeBridge" width="36" height="36">
+            <p class="footer-brand__title">KnowledgeBridge</p>
+          </div>
+          <p>Quỹ xây trường thiện nguyện KnowledgeBridge — Góp gạch xây trường, ươm mầm tri thức vùng cao. Cam kết minh bạch 100% nguồn quỹ xây dựng điểm trường kiên cố cho trẻ em vùng khó khăn.</p>
+          <p>Địa chỉ: Tầng 4, Tòa nhà Thiện Nguyện, Quận Cầu Giấy, Hà Nội<br>Điện thoại: 024 3888 9999 • Email: lienhe@knowledgebridge.org.vn</p>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">Về tổ chức &amp; Công trình</h2>
+          <ul class="footer-links">
+            <li><a href="about.html">Về chúng tôi</a></li>
+            <li><a href="about.html#dia-ban-hoat-dong">Địa bàn hoạt động</a></li>
+            <li><a href="projects.html">Danh sách công trình</a></li>
+            <li><a href="news.html">Tin tức &amp; Báo chí</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">Chung tay hành động</h2>
+          <ul class="footer-links">
+            <li><a href="donate.html">Quyên góp ngay</a></li>
+            <li><a href="volunteer.html">Trở thành thành viên</a></li>
+            <li><a href="partner.html">Hợp tác doanh nghiệp</a></li>
+            <li><a href="./contact.html">Liên hệ ban điều phối</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="footer-col__title">Minh bạch &amp; Tài khoản</h2>
+          <ul class="footer-links">
+            <li><a href="finance.html#sao-ke">Bảng sao kê trực tuyến</a></li>
+            <li><a href="finance.html#bao-cao">Báo cáo kiểm toán PDF</a></li>
+            <li><a href="login.html">Đăng nhập tài khoản</a></li>
+            <li><a href="account.html">Hồ sơ nhà hảo tâm</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge — Bài tập lớn Thiết kế Web cơ bản.</p>
+        <div class="footer-bottom__links">
+          <a href="sitemap.html?from=news">Sơ đồ trang web (Sitemap)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <a class="back-to-top" href="#top" aria-label="Cuộn lên đầu trang">↑ Đầu trang</a>
+
+  <script defer src="../js/data/projects.js"></script>
+  <script defer src="../js/data/news.js"></script>
+  <script defer src="../js/auth.js"></script>
+  <script defer src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const NVC = window.NVC || {};
+      const articles = Array.isArray(NVC.newsArticles) ? NVC.newsArticles : [];
+      const gridEl = document.getElementById("news-grid");
+
+      const EXT_ICON =
+        '<svg class="external-link__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+        '<path d="M6.5 3.5H3.5C2.95 3.5 2.5 3.95 2.5 4.5V12.5C2.5 13.05 2.95 13.5 3.5 13.5H11.5C12.05 13.5 12.5 13.05 12.5 12.5V9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M9.5 2.5H13.5V6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>' +
+        '<path d="M7.5 8.5L13.5 2.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>' +
+        "</svg>";
+
+      gridEl.innerHTML = articles
+        .map(function (art) {
+          return (
+            '<article class="news-card">' +
+            '<div class="news-card__meta">' +
+            '<span class="news-card__source">' +
+            NVC.escapeHtml(art.source) +
+            "</span>" +
+            "<time>" +
+            NVC.escapeHtml(art.date) +
+            "</time>" +
+            "</div>" +
+            '<h2 class="news-card__title">' +
+            NVC.escapeHtml(art.title) +
+            "</h2>" +
+            '<p class="news-card__excerpt">' +
+            NVC.escapeHtml(art.excerpt) +
+            "</p>" +
+            '<div class="news-card__footer">' +
+            '<a class="external-link" href="' +
+            NVC.escapeHtml(art.url) +
+            '" target="_blank" rel="noopener noreferrer">' +
+            "<span>Đọc bài gốc (mở tab mới)</span>" +
+            EXT_ICON +
+            "</a>" +
+            "</div>" +
+            "</article>"
+          );
+        })
+        .join("");
+    });
+  </script>
+</body>
+</html>
