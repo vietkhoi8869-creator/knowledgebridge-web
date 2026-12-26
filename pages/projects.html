@@ -51,37 +51,8 @@
               <a class="nav-link" href="projects.html" aria-current="page">Công trình</a>
             </li>
 
-            <li class="nav-item nav-item--has-sub">
-              <a class="nav-link" href="volunteer.html" aria-expanded="false">
-                <span>Tham gia cùng chúng tôi</span>
-                <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <div class="subnav-bar">
-                <p class="subnav-label" aria-hidden="true">Đồng hành xây trường</p>
-                <ul class="subnav-list" aria-label="Mục con Tham gia cùng chúng tôi">
-                  <li><a class="subnav-link" href="volunteer.html">Trở thành thành viên</a></li>
-                  <li><a class="subnav-link" href="partner.html">Hợp tác doanh nghiệp</a></li>
-                  <li><a class="subnav-link" href="donate.html">Quyên góp chung cho quỹ</a></li>
-                </ul>
-              </div>
-            </li>
-
-            <li class="nav-item nav-item--has-sub">
-              <a class="nav-link" href="finance.html" aria-expanded="false">
-                <span>Tài chính</span>
-                <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <div class="subnav-bar">
-                <p class="subnav-label" aria-hidden="true">Minh bạch nguồn quỹ</p>
-                <ul class="subnav-list" aria-label="Mục con Tài chính">
-                  <li><a class="subnav-link" href="finance.html#sao-ke">Sao kê minh bạch</a></li>
-                  <li><a class="subnav-link" href="finance.html#bao-cao">Báo cáo tài chính (PDF)</a></li>
-                </ul>
-              </div>
+            <li class="nav-item">
+              <a class="nav-link" href="./finance.html">Tài chính</a>
             </li>
 
             <li class="nav-item">
@@ -90,10 +61,10 @@
           </ul>
 
           <div class="mobile-drawer-actions">
-            <a class="btn btn-outline" href="login.html" data-auth-link>
+            <a class="btn btn-outline" href="./login.html" data-auth-link>
               <span data-auth-label>Đăng nhập</span>
             </a>
-            <a class="btn btn-cta" href="donate.html">Quyên góp ngay</a>
+            <a class="btn btn-cta" href="./donate.html">Quyên góp ngay</a>
           </div>
         </nav>
 
@@ -110,11 +81,11 @@
             </svg>
           </a>
 
-          <a class="header-auth-link" href="login.html" data-auth-link>
+          <a class="header-auth-link" href="./login.html" data-auth-link>
             <span class="header-auth-link__text" data-auth-label>Đăng nhập</span>
           </a>
 
-          <a class="btn btn-cta" href="donate.html">Quyên góp ngay</a>
+          <a class="btn btn-cta" href="./donate.html">Quyên góp ngay</a>
 
           <button
             class="nav-toggle"
@@ -209,7 +180,7 @@
           <p><a href="finance.html#sao-ke">Đối chiếu bảng sao kê trực tuyến →</a></p>
         </div>
 
-        <div class="projects-grid" id="projects-grid"></div>
+        <div class="grid-3" id="projects-grid"></div>
 
         <div class="empty-state" id="projects-empty" hidden>
           <span class="empty-state__icon" aria-hidden="true">
@@ -226,7 +197,7 @@
     </section>
   </main>
 
-  <!-- FOOTER SITEMAP 4 CỘT NỀN #0E3B26 -->
+  <!-- FOOTER 4 CỘT CHIA VẠCH DỌC NỀN #0E3B26 -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -235,46 +206,63 @@
             <img class="footer-brand__logo" src="../assets/images/logo-mark.png" alt="Logo KnowledgeBridge" width="36" height="36">
             <p class="footer-brand__title">KnowledgeBridge</p>
           </div>
-          <p>Quỹ xây trường thiện nguyện KnowledgeBridge — Góp gạch xây trường, ươm mầm tri thức vùng cao. Cam kết minh bạch 100% nguồn quỹ xây dựng điểm trường kiên cố cho trẻ em vùng khó khăn.</p>
-          <p>Địa chỉ: Tầng 4, Tòa nhà Thiện Nguyện, Quận Cầu Giấy, Hà Nội<br>Điện thoại: 024 3888 9999 • Email: lienhe@knowledgebridge.org.vn</p>
+          <p>Quỹ xây trường thiện nguyện kết nối cộng đồng dựng xây điểm trường kiên cố cho trẻ em vùng cao.</p>
+          <p>Cam kết Mô hình 100%: toàn bộ tiền quyên góp được phân bổ trực tiếp cho công trình và công khai sao kê từng giao dịch.</p>
         </div>
 
-        <div>
-          <h2 class="footer-col__title">Về tổ chức &amp; Công trình</h2>
+        <div class="footer-col">
+          <h2 class="footer-col__title">Thông tin tổ chức</h2>
+          <div class="footer-info-list">
+            <p><strong>Địa chỉ trụ sở:</strong><br>Tầng 4, Tòa nhà Thiện Nguyện, Quận Cầu Giấy, Hà Nội.</p>
+            <p><strong>Tài khoản thụ hưởng duy nhất:</strong><br><span class="tabular-nums">1900 8868 2026</span> — Vietcombank (Quỹ KnowledgeBridge), 0% phí trung gian.</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Khám phá</h2>
           <ul class="footer-links">
-            <li><a href="about.html">Về chúng tôi</a></li>
-            <li><a href="about.html#dia-ban-hoat-dong">Địa bàn hoạt động</a></li>
-            <li><a href="projects.html">Danh sách công trình</a></li>
-            <li><a href="news.html">Tin tức &amp; Báo chí</a></li>
+            <li><a href="./about.html">Về chúng tôi</a></li>
+            <li><a href="./projects.html">Danh sách công trình</a></li>
+            <li><a href="./finance.html">Tài chính minh bạch</a></li>
+            <li><a href="./news.html">Tin tức &amp; Báo chí</a></li>
           </ul>
         </div>
 
-        <div>
-          <h2 class="footer-col__title">Chung tay hành động</h2>
+        <div class="footer-col">
+          <h2 class="footer-col__title">Liên hệ</h2>
           <ul class="footer-links">
-            <li><a href="donate.html">Quyên góp ngay</a></li>
-            <li><a href="volunteer.html">Trở thành thành viên</a></li>
-            <li><a href="partner.html">Hợp tác doanh nghiệp</a></li>
-            <li><a href="./contact.html">Liên hệ ban điều phối</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="footer-col__title">Minh bạch &amp; Tài khoản</h2>
-          <ul class="footer-links">
-            <li><a href="finance.html#sao-ke">Bảng sao kê trực tuyến</a></li>
-            <li><a href="finance.html#bao-cao">Báo cáo kiểm toán PDF</a></li>
-            <li><a href="login.html">Đăng nhập tài khoản</a></li>
-            <li><a href="account.html">Hồ sơ nhà hảo tâm</a></li>
+            <li>
+              <a href="mailto:lienhe@knowledgebridge.org.vn">
+                <svg class="footer-contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M3.5 6L10 10.8L16.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>lienhe@knowledgebridge.org.vn</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:02438889999">
+                <svg class="footer-contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 3.5H8L9.2 6.8L7.4 8C8.3 9.9 9.9 11.5 11.8 12.4L13 10.6L16.3 11.8V14.3C16.3 15.2 15.5 16 14.5 16C8.8 15.6 4.2 11 3.8 5.3C3.8 4.3 4.6 3.5 5.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="tabular-nums">024 3888 9999</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+                <svg class="footer-contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M11.2 17.3V10.8H13.3L13.7 8.4H11.2V7C11.2 6.3 11.5 5.8 12.4 5.8H13.8V3.7C13.3 3.6 12.6 3.5 11.9 3.5C9.9 3.5 8.7 4.7 8.7 6.8V8.4H6.6V10.8H8.7V17.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Fanpage KnowledgeBridge</span>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge — Bài tập lớn Thiết kế Web cơ bản.</p>
-        <div class="footer-bottom__links">
-          <a href="sitemap.html?from=projects">Sơ đồ trang web (Sitemap)</a>
-        </div>
+        <p>© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge.</p>
       </div>
     </div>
   </footer>
@@ -399,8 +387,11 @@
       if (params.get("region") === "dong-bac" || params.get("region") === "tay-bac") {
         state.region = params.get("region");
       }
-      if (["dang-gay-quy", "dang-thi-cong", "hoan-thanh"].indexOf(params.get("status")) !== -1) {
-        state.status = params.get("status");
+      const statusParam = params.get("status");
+      if (statusParam === "fundraising") {
+        state.status = "dang-gay-quy";
+      } else if (["dang-gay-quy", "dang-thi-cong", "hoan-thanh"].indexOf(statusParam) !== -1) {
+        state.status = statusParam;
       }
 
       searchForm.addEventListener("submit", function (event) {

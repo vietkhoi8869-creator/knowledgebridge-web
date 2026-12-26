@@ -34,14 +34,14 @@
 - **Cặp 2 font tiếng Việt (Google Fonts + fallback hệ thống):**
   - **Tiêu đề (`h1`, `h2`, `h3`, tiêu đề cột Footer):** `'Lora'` (Serif, weights `500/600/700` + `italic 600/700`). Cụm chữ in nghiêng trong H1/H2 giữ màu chữ chính `#16241D`, không gạch chân.
   - **Nội dung, menu, nút bấm, biểu mẫu, số liệu `tabular-nums`:** `'Inter'` (Sans-serif, weights `400/500/600`).
-- **Quy ước nhận diện liên kết (Link Affordance):**
-  - Liên kết trong đoạn văn bản: gạch chân thường trực (`text-decoration: underline; text-underline-offset: 3px; color: #167E4D`).
-  - Liên kết trên thanh Header: **không gạch chân** ở cả trạng thái thường và `:hover`; khi hover/focus dùng tín hiệu kép: đổi chữ sang `#167E4D` kết hợp nền viên thuốc `rgba(22, 126, 77, 0.10)` (và xoay mũi tên với mục có menu con).
-  - Liên kết các cột trong Footer: không gạch chân mặc định, chỉ hiện gạch chân khi `:hover`.
+- **Quy ước nhận diện liên kết (3 nhóm chuẩn hóa tại `css/main.css`):**
+  - UI Links & Điều hướng (Header, dropdown, Footer, nút bấm, thẻ công trình, link hành động độc lập): **không gạch chân** ở cả mặc định lẫn `:hover`, đổi màu/nền rõ khi `:hover` và giữ `:focus-visible`.
+  - Breadcrumb: **không gạch chân**; cấp cha dùng chữ phụ `font-weight: 400` đổi màu rõ sang `#167E4D` khi `:hover`; trang hiện tại (`aria-current="page"`) màu `#16241D`, `font-weight: 600`.
+  - Inline Links trong đoạn văn xuôi `<p>`: gắn class `.inline-link` để **giữ gạch chân thường trực** (`text-underline-offset: 3px`) đạt WCAG 1.4.1, đổi sang `#0E3B26` khi `:hover`.
 - **Hệ thống điều hướng (Header 1 tầng trắng `#FFFFFF` + Dropdown neo trái `left: 0` + Breadcrumb + Footer `#0E3B26`):**
-  1. *Header 1 tầng nền trắng `#FFFFFF` dính đầu trang:* Logo `./assets/images/logo-mark.png` (hoặc `../assets/images/logo-mark.png` trong `pages/`) kích thước `40×40px` bo tròn `50%` kèm chữ Lora đậm `Knowledge` (`#16241D`) + `Bridge` (`#167E4D`) bên trái (và gắn làm favicon trong `<head>`); 5 mục menu ở giữa (*Về chúng tôi* có dropdown chỉ gồm đúng 3 mục neo nội bộ: *Chúng tôi là ai*, *Chúng tôi làm gì*, *Địa bàn hoạt động* — KHÔNG đưa *Liên hệ* lên Header; *Công trình* bấm thẳng không mũi tên; *Tham gia cùng chúng tôi* có dropdown; *Tài chính* có dropdown; *Tin tức* bấm thẳng); bên phải gồm nút Kính lúp tròn `44×44px` trỏ `pages/projects.html?focus=search`, *Đăng nhập* (tự đổi thành tên tài khoản khi đăng nhập) và nút CTA độc quyền `Quyên góp ngay` (`#167E4D`).
-  2. *Dropdown thẻ trắng bo `16px`:* Cả 3 dropdown (*Về chúng tôi*, *Tham gia cùng chúng tôi*, *Tài chính*) đều neo trái theo nút cha (`left: 0; right: auto`) mở xuôi chiều đọc từ trái sang phải, không đẩy `<main>`, mỗi dòng cao `>= 44px`, hỗ trợ chạm mở trên Mobile/Tablet.
-  3. *Định vị & Footer:* Breadcrumb trên 13 trang con; nút **↑ Đầu trang** nền `#FFFFFF`, chữ `#16241D`, viền mảnh kèm bóng đổ nhẹ; Footer 4 cột nền `#0E3B26` (cột 1 hiển thị `logo-mark.png` `36×36px` trên nền tròn `#FFFFFF` `padding: 2px` cạnh chữ `KnowledgeBridge` trắng cân bằng 3 cột còn lại, chữ phụ `rgba(255,255,255,0.78)`, đáy có đúng 1 liên kết `pages/sitemap.html?from=<trang>` không trùng lặp).
+  1. *Header 1 tầng nền trắng `#FFFFFF` dính đầu trang:* Logo `./assets/images/logo-mark.png` (hoặc `../assets/images/logo-mark.png` trong `pages/`) kích thước `40×40px` bo tròn `50%` kèm chữ Lora đậm `Knowledge` (`#16241D`) + `Bridge` (`#167E4D`) bên trái (và gắn làm favicon trong `<head>`); 5 mục menu ở giữa (*Về chúng tôi* có dropdown chỉ gồm đúng 3 mục neo nội bộ: *Chúng tôi là ai*, *Chúng tôi làm gì*, *Địa bàn hoạt động* — KHÔNG đưa *Liên hệ* lên Header; *Công trình* bấm thẳng không mũi tên; *Tham gia cùng chúng tôi* có dropdown; *Tài chính* bấm thẳng không mũi tên; *Tin tức* bấm thẳng); bên phải gồm nút Kính lúp tròn `44×44px` trỏ `pages/projects.html?focus=search`, *Đăng nhập* (tự đổi thành tên tài khoản khi đăng nhập) và nút CTA độc quyền `Quyên góp ngay` (`#167E4D`).
+  2. *Dropdown thẻ trắng bo `16px`:* 2 dropdown (*Về chúng tôi*, *Tham gia cùng chúng tôi*) đều neo trái theo nút cha (`left: 0; right: auto`) mở xuôi chiều đọc từ trái sang phải, không đẩy `<main>`, mỗi dòng cao `>= 44px`, hỗ trợ chạm mở trên Mobile/Tablet.
+  3. *Định vị & Footer:* Breadcrumb trên các trang con; nút **↑ Đầu trang** nền `#FFFFFF`, chữ `#16241D`, viền mảnh kèm bóng đổ nhẹ (chỉ hiện khi cuộn `> 400px`, không che chữ Footer); Footer 4 cột nền `#0E3B26` (cột 1 hiển thị `logo-mark.png` `36×36px` trên nền tròn `#FFFFFF` `padding: 2px` cạnh chữ `KnowledgeBridge` trắng cân bằng 3 cột còn lại, chữ phụ `rgba(255,255,255,0.78)`, dải đáy chỉ giữ dòng bản quyền `© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge.`, không dùng trang Sitemap riêng).
 - **Trang chủ `index.html` (Nhịp xen kẽ 5 tầng):**
   1. *Tầng 1 — Hero nền `#FFFFFF`:* Tiêu đề `H1` font `Lora` ngắt dòng gọn chuẩn tiếng Việt (`Góp gạch xây trường,` / *`ươm mầm tri thức vùng cao`*), mô tả cam kết minh bạch, nút CTA độc quyền `Quyên góp ngay` (`#167E4D`), link phụ `Xem các điểm trường →`; cột phải là lưới **staggered masonry 2 cột gồm 6 khung ảnh bo `16px`**.
   2. *Tầng 2 — Trust Strip nền `#0E3B26`:* Cắt ngang toàn màn hình ngay dưới Hero (cùng Hero nằm gọn trong khung nhìn laptop `1366×768`), 4 cụm số liệu chữ trắng + chữ phụ `rgba(255,255,255,0.78)`.
@@ -52,25 +52,23 @@
   - Nhãn (`<label>`) luôn đặt phía trên ô nhập liệu; vùng chạm `>= 44px`.
   - `:focus` của ô input dùng `border: 1px solid #167E4D` kèm `outline: 2px solid rgba(22, 126, 77, 0.22); outline-offset: 2px`.
   - Trạng thái lỗi: input dùng `border: 2px solid #0E3B26` nền `#F8F6F0`; thông báo lỗi nền `#F8F6F0`, `border-left: 4px solid #0E3B26`, icon tam giác cảnh báo SVG và tiền tố in đậm **"Lỗi:"**.
-  - Gửi thành công tự chuyển sang **Trang Exit cảm ơn** (`pages/thank-you.html`).
+  - Gửi quyên góp thành công hiển thị **Biên nhận xác nhận ngay trong `<dialog>`** (2 trạng thái Biểu mẫu → Biên nhận, không tách trang `thank-you.html`).
 - **Hình ảnh Placeholder tối giản:**
   - Dùng SVG nền kem ấm `#F8F6F0` trung tính, icon máy ảnh nét mảnh và 1 dòng chú thích kích thước/chủ đề/hướng nhìn *looking room* gọn nhẹ để sinh viên thay ảnh chụp thật vùng cao sau này.
 
-## 4. Danh sách 14 trang cần xây dựng (Khớp Sơ đồ IA)
+## 4. Danh sách 13 trang cần xây dựng (Khớp Sơ đồ IA — bỏ trang Sitemap riêng)
 1. `index.html` — **Trang chủ (Trang gốc):** 5 tầng xen kẽ (`#FFFFFF` → `#0E3B26` → `#F8F6F0` → `#FFFFFF` → `#0E3B26`).
 2. `pages/about.html` — **Về chúng tôi (Trang nội dung + Điều hướng nội bộ):** 3 phần có neo `#chung-toi-la-ai`, `#chung-toi-lam-gi`, `#dia-ban-hoat-dong` kèm mục lục nhảy nhanh.
 3. `pages/projects.html` — **Danh sách công trình (Trang tìm kiếm & lọc):** Lưới 6 công trình trên nền `#F8F6F0`, ô tìm kiếm (`?focus=search` tự focus, `?q=` tự lọc) và thanh lọc viên thuốc theo trạng thái/khu vực.
-4. `pages/project-detail.html` — **Chi tiết công trình & Quyên góp riêng (Trang nhiệm vụ):** Đọc `?id=`, hiển thị tiến độ, câu chuyện, bảng dự toán, nhà hảo tâm gần đây và form quyên góp riêng.
+4. `pages/project-detail.html` — **Chi tiết công trình & Quyên góp riêng (Trang nhiệm vụ):** Đọc `?id=`, hiển thị tiến độ, câu chuyện, bảng dự toán, nhà hảo tâm gần đây và hộp thoại `<dialog>` quyên góp riêng.
 5. `pages/volunteer.html` — **Trở thành thành viên (Trang nhiệm vụ):** Giới thiệu vai trò tình nguyện viên + Form đăng ký tham gia.
 6. `pages/partner.html` — **Hợp tác doanh nghiệp (Trang nội dung & nhiệm vụ):** 3 gói đồng hành xây trường + Form đề xuất hợp tác.
 7. `pages/donate.html` — **Quyên góp chung (Trang nhiệm vụ):** Form quyên góp chung, ghi nhận vào `localStorage` để đồng bộ với tài khoản và sao kê.
 8. `pages/finance.html` — **Tài chính (Trang tài nguyên/tệp):** 2 mục neo `#sao-ke` (lọc bảng sao kê) và `#bao-cao` (tải file PDF mẫu trong `assets/docs/`).
 9. `pages/news.html` — **Tin tức (Trang điều hướng liên kết ngoài):** Danh sách bài báo chí mở tab mới kèm biểu tượng liên kết ngoài.
-10. `pages/contact.html` — **Liên hệ (Trang nhiệm vụ):** Thông tin liên hệ + Form gửi lời nhắn (truy cập từ cột *Chung tay hành động* trong *Footer* và *Sitemap*).
+10. `pages/contact.html` — **Liên hệ (Trang nhiệm vụ):** Thông tin liên hệ + Form gửi lời nhắn (truy cập từ cột *Chung tay hành động* trong *Footer*).
 11. `pages/login.html` — **Đăng nhập (Trang nhiệm vụ):** Đăng nhập mô phỏng kèm nút "Dùng tài khoản demo", lưu `localStorage` và chuyển về `pages/account.html`.
 12. `pages/account.html` — **Tài khoản cá nhân:** Hồ sơ nhà hảo tâm demo, lịch sử quyên góp (gộp dữ liệu mẫu + khoản mới), công trình đang theo dõi và nút Đăng xuất.
-13. `pages/thank-you.html` — **Trang Cảm ơn (Trang Exit):** Đọc thông tin vừa gửi từ `sessionStorage` để hiển thị xác nhận cụ thể và hướng dẫn bước tiếp theo.
-14. `pages/sitemap.html` — **Sơ đồ trang web (Sitemap phân cấp):** Liệt kê đầy đủ 14 trang; đọc `?from=` (hoặc `document.referrer`) để tự động tô sáng trang vừa rời đi.
 
 ## 5. Cấu trúc thư mục dự án
 ```text

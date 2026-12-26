@@ -39,24 +39,35 @@ Tuyệt đối không phát sinh màu nguyên thủy thứ 6. Mọi màu phụ/v
 - **Header 1 tầng (`position: sticky; top: 0; background: #FFFFFF`):**
   - Trái: Logo `./assets/images/logo-mark.png` (cho `index.html`) hoặc `../assets/images/logo-mark.png` (cho thư mục `pages/`), kích thước `40×40px` (`object-fit: contain; border-radius: 50%`), đứng cạnh chữ HTML `KnowledgeBridge` dùng font Lora đậm (`Knowledge` màu `#16241D`, `Bridge` nhấn màu `#167E4D`).
   - Favicon trong `<head>`: `<link rel="icon" type="image/png" href="./assets/images/logo-mark.png">` (hoặc `../assets/images/logo-mark.png` cho `pages/`).
-  - Giữa: Đúng 5 mục điều hướng chính:
-    1. `Về chúng tôi` (dropdown chỉ gồm đúng 3 mục neo nội bộ: Chúng tôi là ai, Chúng tôi làm gì, Địa bàn hoạt động; KHÔNG đưa `Liên hệ` lên Header).
+  - Giữa: Đúng 4 mục điều hướng chính:
+    1. `Về chúng tôi` (dropdown duy nhất trên Header, gồm đúng 3 mục neo nội bộ: Chúng tôi là ai, Chúng tôi làm gì, Địa bàn hoạt động; KHÔNG đưa `Liên hệ` lên Header).
     2. `Công trình` (KHÔNG mũi tên, KHÔNG dropdown — bấm thẳng sang `pages/projects.html`).
-    3. `Tham gia cùng chúng tôi` (có dropdown: Trở thành thành viên, Hợp tác doanh nghiệp, Quyên góp chung).
-    4. `Tài chính` (có dropdown: Sao kê minh bạch, Báo cáo tài chính PDF).
-    5. `Tin tức` (liên kết thẳng `pages/news.html`).
-  - Phải: Nút Kính lúp tròn `44x44px` có `title="Tìm kiếm điểm trường"` và `aria-label="Tìm kiếm điểm trường"`, trỏ thẳng sang `pages/projects.html?focus=search` (từ `index.html`) hoặc `./projects.html?focus=search` (từ `pages/`) + liên kết Đăng nhập (chuyển thành nút tài khoản khi đã đăng nhập) + nút CTA viên thuốc `Quyên góp ngay` (`#167E4D`, chữ `#FFFFFF`). Trang `pages/projects.html` chỉ tìm kiếm và lọc đối tượng Công trình (không trộn Tin tức để giữ nhất quán schema dữ liệu và bộ lọc).
+    3. `Tài chính` (KHÔNG mũi tên, KHÔNG dropdown — liên kết trực tiếp sang `pages/finance.html` từ trang chủ hoặc `./finance.html` từ `pages/`).
+    4. `Tin tức` (liên kết thẳng `pages/news.html`).
+  - Phải: Nút Kính lúp tròn `44x44px` có `title="Tìm kiếm điểm trường"` và `aria-label="Tìm kiếm điểm trường"`, trỏ thẳng sang `pages/projects.html?focus=search` (từ `index.html`) hoặc `./projects.html?focus=search` (từ `pages/`) + liên kết Đăng nhập (`./pages/login.html` hoặc `./login.html`, chuyển thành nút tài khoản khi đã đăng nhập) + nút CTA viên thuốc `Quyên góp ngay` (`#167E4D`, chữ `#FFFFFF`, trỏ `./pages/donate.html` hoặc `./donate.html`). Trang `pages/projects.html` chỉ tìm kiếm và lọc đối tượng Công trình (không trộn Tin tức để giữ nhất quán schema dữ liệu và bộ lọc).
 - **Quy tắc Dropdown:**
-  - Cả 3 dropdown đều mở xuôi trái sang phải (`left: 0; right: auto`), dạng overlay `position: absolute` (không đẩy `<main>`).
+  - Header chỉ còn duy nhất **1 dropdown** (`Về chúng tôi`), mở xuôi trái sang phải (`left: 0; right: auto`), dạng overlay `position: absolute` (không đẩy `<main>`).
+- **Luồng quyên góp 2 cửa vào đồng nhất (Single Source of Truth qua `window.NVC`):**
+  - Cửa vào 1: Nút CTA `Quyên góp ngay` trên Header và Hero -> `pages/donate.html` (biểu mẫu 1 cột chọn điểm trường chưa đạt 100%, chuyển sang Biên nhận tại chỗ).
+  - Cửa vào 2: Nút `Quyên góp ngay` trên trang chi tiết `pages/project-detail.html` -> hộp thoại `<dialog class="donate-modal">` 2 trạng thái (Biểu mẫu → Biên nhận tại chỗ).
+  - Cả hai cửa vào dùng chung `NVC.generateNextTxCode()`, `NVC.recordDonation()`, `NVC.initDonationForm()` và `NVC.getProjectProgress()` để bảo đảm mã `KB2601xx`, số tiền và bảng sao kê đồng nhất tuyệt đối.
   - Khung thẻ trắng `#FFFFFF`, `border-radius: 16px`, bóng mềm; nhãn nhóm tách bằng `<p class="subnav-label" aria-hidden="true">` đặt ngoài `<ul aria-label="...">` (mỗi dòng cao >= `44px`).
   - Phải hoạt động đầy đủ trên Mobile/Tablet cảm ứng (không phụ thuộc hover).
-- **Quy tắc nhận diện liên kết (Link Affordance):**
-  - Liên kết trên Header: KHÔNG gạch chân ở cả trạng thái thường và `:hover`. Khi hover dùng tín hiệu kép: chữ `#167E4D` + nền viên thuốc `rgba(22, 126, 77, 0.10)`.
-  - Liên kết trong đoạn văn bản: gạch chân thường trực (`text-decoration: underline; text-underline-offset: 3px; color: #167E4D`).
-  - Liên kết cột Footer: không gạch chân mặc định, chỉ gạch chân khi `:hover`, chữ `#FFFFFF`.
-- **Footer (`#0E3B26`):** 4 cột Sitemap văn bản, cột 1 hiển thị `logo-mark.png` kích thước `36×36px` bọc trong nền tròn trắng `#FFFFFF` (`padding: 2px; border-radius: 50%`) đứng cạnh chữ `KnowledgeBridge` màu `#FFFFFF` và email liên hệ `lienhe@knowledgebridge.org.vn`; liên kết `Liên hệ ban điều phối` chỉ đặt trong cột `Chung tay hành động` ở Footer (và liệt kê trong `pages/sitemap.html`); giữ duy nhất 1 liên kết Sitemap không lặp lại có gắn `?from=<ma-trang>` để tô sáng trang vừa rời đi trên `pages/sitemap.html`.
-- **Nút Đầu trang (`↑ Đầu trang`):** Nền `#FFFFFF`, chữ `#16241D`, viền mảnh + bóng đổ nhẹ (KHÔNG tô đặc màu xanh để giữ độc quyền cho CTA).
-- **Breadcrumb & Neo nội bộ:** Tất cả 13 trang con đều có Breadcrumb (`Trang chủ > ...`); mọi `section[id]` phải có `scroll-margin-top` đủ lớn để nhảy neo từ dropdown không bị Sticky Header che tiêu đề.
+- **Quy tắc Liên kết & Breadcrumb (3 nhóm, gom tại tầng gốc `css/main.css`):**
+  1. *UI Links & Điều hướng* (Header, dropdown, Footer, nút bấm, thẻ công trình, liên kết hành động độc lập): **KHÔNG gạch chân** ở cả trạng thái mặc định lẫn `:hover` (`text-decoration: none` khóa từ `a, a:hover, a:focus-visible` tại `css/main.css`); khi `:hover` đổi màu chữ hoặc nền rõ rệt và luôn giữ vòng `:focus-visible` cho bàn phím.
+  2. *Breadcrumb:* **KHÔNG gạch chân** ở cả mặc định lẫn `:hover`. Mục cấp cha (`<a>`) dùng chữ phụ dịu hơn (`rgba(22, 36, 29, 0.68)`, `font-weight: 400`), khi `:hover` đổi màu rõ sang `#167E4D` (hoặc `#0E3B26` trên nền `#F8F6F0`); mục trang hiện tại (`aria-current="page"`) dùng màu chính `#16241D`, `font-weight: 600`.
+  3. *Inline Links (duy nhất liên kết nằm giữa đoạn văn xuôi `<p>`):* **GIỮ gạch chân mặc định** (`text-decoration: underline; text-underline-offset: 3px;`) thông qua class `.inline-link` để đạt WCAG 1.4.1; khi `:hover` đổi màu rõ sang `#0E3B26`.
+- **Footer (`#0E3B26`):** Giữ nền xanh `#0E3B26` (bảo toàn nhịp 5 tầng trên `index.html`), chia 4 cột có vạch kẻ dọc mảnh (`border-left: 1px solid var(--footer-divider)`) trên Desktop (bỏ vạch dọc trên Tablet 2×2 và Mobile 1 cột):
+  1. *Thương hiệu:* Logo tròn nền trắng (`36×36px`) + `KnowledgeBridge` + 2 câu sứ mệnh ngắn gọn.
+  2. *Thông tin tổ chức:* Địa chỉ trụ sở + Tài khoản thụ hưởng duy nhất (`1900 8868 2026 — Vietcombank`, 0% phí trung gian).
+  3. *Khám phá:* Đúng 4 trang công khai (`Về chúng tôi`, `Danh sách công trình`, `Tài chính minh bạch`, `Tin tức & Báo chí`) — không lặp tài khoản/đăng nhập, bỏ liên kết `Liên hệ ban điều phối` và không dùng `pages/sitemap.html`.
+  4. *Liên hệ:* Email (`mailto:lienhe@knowledgebridge.org.vn`), Điện thoại (`tel:02438889999`), Cộng đồng (`Fanpage KnowledgeBridge`) kèm icon SVG mảnh inline.
+  Dải đáy chỉ giữ 1 dòng bản quyền gọn `© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge.`.
+- **Phân biệt Thu / Chi trên bảng sao kê (`pages/finance.html`):** Phân biệt bằng sắc độ trong 5 màu gốc & dấu toán học (TUYỆT ĐỐI KHÔNG dùng màu đỏ hay cam):
+  - *Khoản thu (`'in'`):* số tiền chữ `#167E4D` đậm kèm dấu `+`, nhãn nền `rgba(22, 126, 77, 0.10)` chữ `#167E4D`.
+  - *Khoản chi giải ngân (`'out'`):* số tiền chữ `#16241D` đậm kèm dấu `-`, nhãn nền `#F8F6F0` viền mảnh `#0E3B26` (`1px solid var(--color-forest-900)`).
+- **Nút Đầu trang (`↑ Đầu trang`):** Nền `#FFFFFF`, chữ `#16241D`, viền mảnh + bóng đổ nhẹ (KHÔNG tô đặc màu xanh để giữ độc quyền cho CTA); chỉ hiển thị khi cuộn sâu (`window.scrollY > 400`) và bảo đảm không đè lên chữ Footer ở mọi mốc màn hình.
+- **Breadcrumb & Neo nội bộ:** Tất cả trang con đều có Breadcrumb (`Trang chủ > ...`); mọi `section[id]` phải có `scroll-margin-top` đủ lớn để nhảy neo từ dropdown không bị Sticky Header che tiêu đề.
 
 ## 5. Thẻ Công trình, Ảnh Placeholder & Chuyển động
 - **Thẻ Công trình (chuẩn WhyDonate):** Nền `#FFFFFF`, `border-radius: 16px`, bóng đổ mềm (không viền đen). Ảnh 16:9 có nhãn viên thuốc trắng viền mảnh góc trên trái; bên dưới gồm tiêu đề Lora, 1 dòng địa bàn, thanh tiến độ `#167E4D` bo tròn, số tiền đã góp (`#167E4D`) / mục tiêu và số lượt ủng hộ (`donorsCount`). KHÔNG đặt nút bấm to ở đáy thẻ.
@@ -67,7 +78,7 @@ Tuyệt đối không phát sinh màu nguyên thủy thứ 6. Mọi màu phụ/v
 - `<label>` luôn đặt phía trên ô nhập liệu; ô input cao tối thiểu `44px`; khoảng cách giữa nút chính và nút phụ >= `16px`.
 - **Trạng thái `:focus`:** `border: 1px solid #167E4D` kết hợp `outline: 2px solid rgba(22, 126, 77, 0.22); outline-offset: 2px` (nút/link dùng `:focus-visible`).
 - **Trạng thái lỗi (Error State):** Input lỗi dùng `border: 2px solid #0E3B26` và nền `#F8F6F0`; hộp thông báo lỗi dùng nền `#F8F6F0`, `border-left: 4px solid #0E3B26`, kèm icon tam giác cảnh báo SVG và tiền tố in đậm `Lỗi:`.
-- **Trang Exit:** Mọi biểu mẫu gửi hợp lệ (quyên góp, tình nguyện viên, đối tác, liên hệ) đều lưu tóm tắt vào `sessionStorage` (và lưu giao dịch quyên góp vào `localStorage` để đồng bộ `finance.html`, `account.html`, `projects.html`) rồi chuyển hướng sang `pages/thank-you.html`.
+- **Phản hồi sau khi gửi biểu mẫu (KHÔNG dùng trang `pages/thank-you.html` hay `sessionStorage`):** Quyên góp tại `pages/donate.html` (thẻ 2 trạng thái tại chỗ) và `pages/project-detail.html` (hộp thoại `<dialog class="donate-modal">` 2 trạng thái: Biểu mẫu → Biên nhận xác nhận) dùng chung hàm `NVC.initDonationForm` / `NVC.recordDonation`, lưu giao dịch trực tiếp vào `localStorage` để cập nhật tiến độ tức thì và đồng bộ sang `pages/finance.html` / `pages/account.html`.
 
 ## 7. Tiêu chuẩn Kiểm thử Bắt buộc sau mỗi Chặng
 - Không tràn ngang (`scrollWidth <= innerWidth`) ở đủ 4 mốc: `1440×900`, `1366×768`, `768×1024`, `390×844`.

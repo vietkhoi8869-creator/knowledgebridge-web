@@ -2,3 +2,5 @@
 AGENTS.md
 design-system/
 node_modules/
+
+*.zip

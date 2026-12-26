@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quyên góp xây trường — KnowledgeBridge</title>
+  <meta name="description" content="Quyên góp trực tiếp xây điểm trường kiên cố cho trẻ em vùng cao cùng KnowledgeBridge: 0% phí trung gian, nhận mã đối chiếu sao kê KB2601xx ngay lập tức.">
+  <link rel="icon" type="image/png" href="../assets/images/logo-mark.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/reset.css">
+  <link rel="stylesheet" href="../css/variables.css">
+  <link rel="stylesheet" href="../css/main.css">
+  <link rel="stylesheet" href="../css/pages/content.css">
+  <link rel="stylesheet" href="../css/pages/tasks.css">
+</head>
+<body id="top" class="page-surface--subtle" data-root="..">
+  <a class="skip-link" href="#main-content">Chuyển thẳng đến nội dung chính</a>
+
+  <!-- HEADER 1 TẦNG ĐỒNG BỘ (CHỈ CÒN 1 DROPDOWN VỀ CHÚNG TÔI) -->
+  <header class="site-header">
+    <div class="main-navbar">
+      <div class="container main-navbar__inner">
+        <a class="brand-logo" href="../index.html">
+          <img class="brand-logo__img" src="../assets/images/logo-mark.png" alt="Logo KnowledgeBridge" width="40" height="40">
+          <span class="brand-logo__name">Knowledge<span class="brand-logo__accent">Bridge</span></span>
+        </a>
+
+        <nav class="main-nav" id="primary-navigation" aria-label="Điều hướng chính">
+          <ul class="nav-list">
+            <li class="nav-item nav-item--has-sub">
+              <a class="nav-link" href="about.html" aria-expanded="false">
+                <span>Về chúng tôi</span>
+                <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+              <div class="subnav-bar">
+                <p class="subnav-label" aria-hidden="true">Giới thiệu tổ chức</p>
+                <ul class="subnav-list" aria-label="Mục con Về chúng tôi">
+                  <li><a class="subnav-link" href="about.html#chung-toi-la-ai">Chúng tôi là ai</a></li>
+                  <li><a class="subnav-link" href="about.html#chung-toi-lam-gi">Chúng tôi làm gì</a></li>
+                  <li><a class="subnav-link" href="about.html#dia-ban-hoat-dong">Địa bàn hoạt động</a></li>
+                </ul>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="projects.html">Công trình</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="./finance.html">Tài chính</a>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link" href="news.html">Tin tức</a>
+            </li>
+          </ul>
+
+          <div class="mobile-drawer-actions">
+            <a class="btn btn-outline" href="./login.html" data-auth-link>
+              <span data-auth-label>Đăng nhập</span>
+            </a>
+            <a class="btn btn-cta" href="./donate.html" aria-current="page">Quyên góp ngay</a>
+          </div>
+        </nav>
+
+        <div class="header-actions">
+          <a
+            class="header-icon-btn"
+            href="./projects.html?focus=search"
+            aria-label="Tìm kiếm điểm trường"
+            title="Tìm kiếm điểm trường"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <circle cx="9" cy="9" r="5.8" stroke="currentColor" stroke-width="1.8"/>
+              <line x1="13.4" y1="13.4" x2="17.5" y2="17.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </a>
+
+          <a class="header-auth-link" href="./login.html" data-auth-link>
+            <span class="header-auth-link__text" data-auth-label>Đăng nhập</span>
+          </a>
+
+          <a class="btn btn-cta" href="./donate.html" aria-current="page">Quyên góp ngay</a>
+
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-navigation"
+            aria-label="Mở hoặc đóng danh mục điều hướng"
+          >
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <line x1="3" y1="5.5" x2="17" y2="5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="3" y1="10" x2="17" y2="10" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <line x1="3" y1="14.5" x2="17" y2="14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+            <span data-menu-label>Menu</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <nav class="breadcrumb-bar" aria-label="Đường dẫn trang">
+      <div class="container">
+        <ol class="breadcrumb">
+          <li><a href="../index.html">Trang chủ</a></li>
+          <li aria-current="page">Quyên góp</li>
+        </ol>
+      </div>
+    </nav>
+
+    <section class="page-hero page-hero--subtle page-hero--center" aria-labelledby="donate-page-heading">
+      <div class="container">
+        <div class="page-hero__inner">
+          <p class="kicker-text">Chung tay xây trường</p>
+          <h1 id="donate-page-heading">
+            Góp gạch dựng xây <em class="heading-accent">lớp học vùng cao</em>
+          </h1>
+          <p class="page-hero__lead">
+            Mô hình 100% — toàn bộ số tiền ủng hộ được phân bổ trực tiếp cho điểm trường bạn chọn (0% phí vận hành trích từ tiền quyên góp) và công khai tức thì trên bảng sao kê.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="donate-section" aria-label="Biểu mẫu quyên góp trực tuyến">
+      <div class="container">
+        <div class="donate-card">
+          <!-- TRẠNG THÁI 1: BIỂU MẪU QUYÊN GÓP 1 LẦN -->
+          <div class="donate-view" id="donate-view-form">
+            <form id="donate-page-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="donate-project-select">Chọn điểm trường nhận ủng hộ *</label>
+                <select class="form-control donate-select" id="donate-project-select" name="projectId"></select>
+                <p class="donate-project-summary tabular-nums" id="donate-project-summary"></p>
+              </div>
+
+              <div class="preset-amounts tabular-nums" role="group" aria-label="Chọn nhanh mức quyên góp">
+                <button class="preset-btn" type="button" data-amount="100000">100.000 đ</button>
+                <button class="preset-btn is-active" type="button" data-amount="200000">200.000 đ</button>
+                <button class="preset-btn" type="button" data-amount="500000">500.000 đ</button>
+                <button class="preset-btn" type="button" data-amount="1000000">1.000.000 đ</button>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="donate-amount">Số tiền quyên góp *</label>
+                <div class="amount-field">
+                  <input
+                    class="form-control tabular-nums"
+                    id="donate-amount"
+                    name="amount"
+                    type="number"
+                    min="10000"
+                    step="10000"
+                    value="200000"
+                    required
+                  >
+                  <span class="amount-field__unit" aria-hidden="true">VNĐ</span>
+                </div>
+                <span class="form-hint">Mức tối thiểu 10.000 đ. Không thu phí trung gian.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="donor-name">Họ và tên nhà hảo tâm *</label>
+                <input
+                  class="form-control"
+                  id="donor-name"
+                  name="donorName"
+                  type="text"
+                  placeholder="Ví dụ: Nguyễn Minh Anh"
+                  autocomplete="name"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="donor-email">Email nhận mã đối chiếu sao kê *</label>
+                <input
+                  class="form-control"
+                  id="donor-email"
+                  name="donorEmail"
+                  type="email"
+                  placeholder="ban@example.com"
+                  autocomplete="email"
+                  required
+                >
+              </div>
+
+              <div class="form-group">
+                <div class="label-row">
+                  <label class="form-label" for="donor-message">Lời nhắn gửi thầy trò (tùy chọn)</label>
+                  <span class="char-counter tabular-nums" id="message-char-count">0 / 140</span>
+                </div>
+                <textarea
+                  class="form-control"
+                  id="donor-message"
+                  name="message"
+                  rows="3"
+                  maxlength="140"
+                  placeholder="Chúc điểm trường sớm khởi công và đón các em vào lớp mới..."
+                ></textarea>
+              </div>
+
+              <label class="form-checkbox-row" for="donor-anonymous">
+                <input id="donor-anonymous" name="anonymous" type="checkbox">
+                <span>Hiển thị "Nhà hảo tâm ẩn danh" trên bảng sao kê công khai</span>
+              </label>
+
+              <button class="btn btn-cta btn--lg donate-modal__submit tabular-nums" id="donate-submit-btn" type="submit">
+                Quyên góp 200.000 đ
+              </button>
+              <p class="donate-submit-note tabular-nums" id="donate-submit-note">
+                Mô hình 100% • Toàn bộ khoản góp dành cho mã KB-2026-01
+              </p>
+            </form>
+          </div>
+
+          <!-- TRƯỜNG HỢP BIÊN: TẤT CẢ 6 CÔNG TRÌNH ĐÃ ĐẠT 100% -->
+          <div class="donate-all-done" id="donate-all-done" hidden>
+            <span class="receipt-icon" aria-hidden="true">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+            <h2>Đợt gây quỹ 2026 đã hoàn tất 100% mục tiêu</h2>
+            <p>Toàn bộ 6 điểm trường vùng cao trong đợt 2026 đều đã đạt đủ 100% kinh phí xây dựng. Bạn có thể theo dõi tiến độ giải ngân trực tiếp trên bảng sao kê.</p>
+            <a class="btn btn-cta btn--lg" href="./finance.html#sao-ke">Xem bảng sao kê 2026</a>
+          </div>
+
+          <!-- TRẠNG THÁI 2: BIÊN NHẬN XÁC NHẬN TẠI CHỖ -->
+          <div class="donate-view" id="donate-view-receipt" hidden>
+            <div class="receipt-head">
+              <span class="receipt-icon" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <h2>Cảm ơn bạn đã chung tay</h2>
+              <p class="form-hint">Khoản quyên góp đã được ghi nhận tức thì vào tiến độ công trình và bảng sao kê công khai.</p>
+            </div>
+
+            <dl class="receipt-summary tabular-nums">
+              <div class="receipt-row">
+                <dt>Mã giao dịch</dt>
+                <dd id="receipt-tx-code">KB260125</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Điểm trường</dt>
+                <dd id="receipt-project">Điểm trường Mầm non Bản Lô Lô Chải (KB-2026-01)</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Số tiền quyên góp</dt>
+                <dd class="amount-in" id="receipt-amount">200.000 đ</dd>
+              </div>
+              <div class="receipt-row">
+                <dt>Tên hiển thị trên sao kê</dt>
+                <dd id="receipt-donor">Nguyễn Minh Anh</dd>
+              </div>
+            </dl>
+
+            <div class="receipt-actions">
+              <a class="btn btn-cta btn--lg" href="./finance.html#sao-ke">Đối chiếu trên bảng sao kê</a>
+              <a class="btn btn-outline" id="receipt-project-link" href="./project-detail.html?id=lung-cu-ha-giang">Xem tiến độ điểm trường</a>
+            </div>
+
+            <div class="donate-reset-wrap">
+              <button class="donate-reset-btn" id="donate-another-btn" type="button">Thực hiện khoản đóng góp khác</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER 4 CỘT CHIA VẠCH DỌC NỀN #0E3B26 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-brand__header">
+            <img class="footer-brand__logo" src="../assets/images/logo-mark.png" alt="Logo KnowledgeBridge" width="36" height="36">
+            <p class="footer-brand__title">KnowledgeBridge</p>
+          </div>
+          <p>Quỹ xây trường thiện nguyện kết nối cộng đồng dựng xây điểm trường kiên cố cho trẻ em vùng cao.</p>
+          <p>Cam kết Mô hình 100%: toàn bộ tiền quyên góp được phân bổ trực tiếp cho công trình và công khai sao kê từng giao dịch.</p>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Thông tin tổ chức</h2>
+          <div class="footer-info-list">
+            <p><strong>Địa chỉ trụ sở:</strong><br>Tầng 4, Tòa nhà Thiện Nguyện, Quận Cầu Giấy, Hà Nội.</p>
+            <p><strong>Tài khoản thụ hưởng duy nhất:</strong><br><span class="tabular-nums">1900 8868 2026</span> — Vietcombank (Quỹ KnowledgeBridge), 0% phí trung gian.</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Khám phá</h2>
+          <ul class="footer-links">
+            <li><a href="./about.html">Về chúng tôi</a></li>
+            <li><a href="./projects.html">Danh sách công trình</a></li>
+            <li><a href="./finance.html">Tài chính minh bạch</a></li>
+            <li><a href="./news.html">Tin tức &amp; Báo chí</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Liên hệ</h2>
+          <ul class="footer-links">
+            <li>
+              <a href="mailto:lienhe@knowledgebridge.org.vn">
+                <svg class="footer-contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M3.5 6L10 10.8L16.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>lienhe@knowledgebridge.org.vn</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:02438889999">
+                <svg class="footer-contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 3.5H8L9.2 6.8L7.4 8C8.3 9.9 9.9 11.5 11.8 12.4L13 10.6L16.3 11.8V14.3C16.3 15.2 15.5 16 14.5 16C8.8 15.6 4.2 11 3.8 5.3C3.8 4.3 4.6 3.5 5.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="tabular-nums">024 3888 9999</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+                <svg class="footer-contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M11.2 17.3V10.8H13.3L13.7 8.4H11.2V7C11.2 6.3 11.5 5.8 12.4 5.8H13.8V3.7C13.3 3.6 12.6 3.5 11.9 3.5C9.9 3.5 8.7 4.7 8.7 6.8V8.4H6.6V10.8H8.7V17.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Fanpage KnowledgeBridge</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge.</p>
+      </div>
+    </div>
+  </footer>
+
+  <a class="back-to-top" href="#top" aria-label="Cuộn lên đầu trang">↑ Đầu trang</a>
+
+  <script defer src="../js/data/projects.js"></script>
+  <script defer src="../js/auth.js"></script>
+  <script defer src="../js/main.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const NVC = window.NVC || {};
+      const viewFormEl = document.getElementById("donate-view-form");
+      const allDoneEl = document.getElementById("donate-all-done");
+      const viewReceiptEl = document.getElementById("donate-view-receipt");
+      const selectEl = document.getElementById("donate-project-select");
+      const summaryEl = document.getElementById("donate-project-summary");
+      const submitNoteEl = document.getElementById("donate-submit-note");
+      const anotherBtn = document.getElementById("donate-another-btn");
+
+      let openProjects = [];
+
+      function getSelectedProject() {
+        return openProjects.find(function (p) {
+          return p.id === selectEl.value;
+        }) || openProjects[0] || null;
+      }
+
+      function syncProjectSummary() {
+        const proj = getSelectedProject();
+        if (!proj) return;
+        const progress = NVC.getProjectProgress(proj);
+        summaryEl.innerHTML =
+          "Mã công trình <strong>" +
+          NVC.escapeHtml(proj.code) +
+          "</strong> • Đã đạt <strong>" +
+          progress.percent +
+          "%</strong> • Còn thiếu <strong>" +
+          NVC.escapeHtml(NVC.formatCurrency(progress.remaining)) +
+          "</strong>";
+        submitNoteEl.textContent =
+          "Mô hình 100% • Toàn bộ khoản góp dành cho mã " + proj.code;
+      }
+
+      function populateOpenProjects(preferredId) {
+        openProjects = typeof NVC.getOpenFundraisingProjects === "function"
+          ? NVC.getOpenFundraisingProjects()
+          : [];
+
+        if (openProjects.length === 0) {
+          viewFormEl.hidden = true;
+          viewReceiptEl.hidden = true;
+          allDoneEl.hidden = false;
+          return false;
+        }
+
+        allDoneEl.hidden = true;
+        selectEl.innerHTML = openProjects
+          .map(function (proj) {
+            return (
+              '<option value="' +
+              NVC.escapeHtml(proj.id) +
+              '">' +
+              NVC.escapeHtml(proj.code + " — " + proj.title + " (" + proj.province + ")") +
+              "</option>"
+            );
+          })
+          .join("");
+
+        if (preferredId && openProjects.some(function (p) { return p.id === preferredId; })) {
+          selectEl.value = preferredId;
+        }
+        syncProjectSummary();
+        return true;
+      }
+
+      const donationFormApi = NVC.initDonationForm({
+        form: document.getElementById("donate-page-form"),
+        submitBtn: document.getElementById("donate-submit-btn"),
+        charCountEl: document.getElementById("message-char-count"),
+        submitPrefix: "Quyên góp",
+        getProject: getSelectedProject,
+        onSuccess: function (saved) {
+          document.getElementById("receipt-tx-code").textContent = saved.txCode;
+          document.getElementById("receipt-project").textContent =
+            saved.projectTitle + " (" + saved.projectCode + ")";
+          document.getElementById("receipt-amount").textContent = NVC.formatCurrency(saved.amount);
+          document.getElementById("receipt-donor").textContent = saved.anonymous
+            ? "Nhà hảo tâm ẩn danh"
+            : saved.donorName;
+          document
+            .getElementById("receipt-project-link")
+            .setAttribute("href", "./project-detail.html?id=" + encodeURIComponent(saved.projectId));
+
+          viewFormEl.hidden = true;
+          viewReceiptEl.hidden = false;
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
+
+      selectEl.addEventListener("change", syncProjectSummary);
+
+      anotherBtn.addEventListener("click", function () {
+        const currentId = selectEl.value;
+        viewReceiptEl.hidden = true;
+        if (donationFormApi) donationFormApi.reset();
+        if (populateOpenProjects(currentId)) {
+          viewFormEl.hidden = false;
+        }
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      populateOpenProjects(params.get("project"));
+    });
+  </script>
+</body>
+</html>

@@ -149,7 +149,7 @@
     if (!btn) return;
 
     function toggleVisibility() {
-      if (window.scrollY > 260) {
+      if (window.scrollY > 400) {
         btn.classList.add("is-visible");
       } else {
         btn.classList.remove("is-visible");
@@ -169,7 +169,7 @@
     const imgUrl = NVC.resolvePath(project.image);
     const locationPill = project.shortLocation || project.province;
     const subtitleText =
-      project.district + " • " + project.students + " học sinh thụ hưởng";
+      project.district + " • " + project.students + " học sinh";
 
     return (
       '<article class="card" data-project-card="' +
@@ -367,11 +367,30 @@
     });
   };
 
-  /* 6. Ghi nhận giao dịch quyên góp / biểu mẫu sang localStorage & sessionStorage */
+  /* 6. Sinh mã giao dịch nối tiếp KB260xxx, lưu localStorage & gắn Form quyên góp dùng chung */
+  NVC.generateNextTxCode = function () {
+    /* Mốc tối thiểu 124 khớp mã gốc cao nhất KB260124 trong js/data/finance.js */
+    let maxSeq = 124;
+    const sources = []
+      .concat(Array.isArray(NVC.baseTransactions) ? NVC.baseTransactions : [])
+      .concat(typeof NVC.getStoredDonations === "function" ? NVC.getStoredDonations() : []);
+
+    sources.forEach(function (item) {
+      const code = String((item && (item.code || item.txCode)) || "");
+      const match = /^KB260(\d+)$/.exec(code);
+      if (match) {
+        const num = parseInt(match[1], 10);
+        if (!isNaN(num) && num > maxSeq) maxSeq = num;
+      }
+    });
+
+    return "KB260" + String(maxSeq + 1).padStart(3, "0");
+  };
+
   NVC.recordDonation = function (donation) {
     const record = Object.assign(
       {
-        txCode: "NVC" + Date.now().toString().slice(-6),
+        txCode: NVC.generateNextTxCode(),
         createdAt: new Date().toLocaleDateString("vi-VN")
       },
       donation
@@ -383,19 +402,149 @@
     } catch (e) {
       /* bỏ qua nếu trình duyệt khóa storage */
     }
-    NVC.saveLastSubmission(Object.assign({ type: "donate" }, record));
     return record;
   };
 
-  NVC.saveLastSubmission = function (payload) {
-    try {
-      sessionStorage.setItem(
-        NVC.STORAGE_KEYS.LAST_SUBMISSION,
-        JSON.stringify(payload)
-      );
-    } catch (e) {
-      /* bỏ qua nếu trình duyệt khóa sessionStorage */
+  /* Khởi tạo biểu mẫu quyên góp dùng chung cho cả <dialog> project-detail.html & pages/donate.html */
+  NVC.initDonationForm = function (opts) {
+    const form = opts && opts.form;
+    if (!form) return null;
+
+    const amountInput = form.elements.amount;
+    const nameInput = form.elements.donorName;
+    const emailInput = form.elements.donorEmail;
+    const messageInput = form.elements.message;
+    const presetBtns = form.querySelectorAll(".preset-btn");
+    const submitBtn = opts.submitBtn;
+    const charCountEl = opts.charCountEl;
+    const submitPrefix = opts.submitPrefix || "Quyên góp";
+    const defaultAmount = String(opts.defaultAmount || "200000");
+
+    function fillLoggedInUser() {
+      const user =
+        NVC.auth && typeof NVC.auth.getSession === "function"
+          ? NVC.auth.getSession()
+          : null;
+      if (!user) return;
+      if (nameInput && user.name) nameInput.value = user.name;
+      if (emailInput && user.email) emailInput.value = user.email;
     }
+
+    function syncPresetButtons() {
+      if (!amountInput) return;
+      const current = String(amountInput.value || "").trim();
+      presetBtns.forEach(function (btn) {
+        btn.classList.toggle("is-active", btn.getAttribute("data-amount") === current);
+      });
+    }
+
+    function syncSubmitLabel() {
+      if (!submitBtn || !amountInput) return;
+      const val = Number(amountInput.value);
+      submitBtn.textContent =
+        !isNaN(val) && val >= 10000
+          ? submitPrefix + " " + NVC.formatCurrency(val)
+          : submitPrefix;
+    }
+
+    function syncCharCount() {
+      if (charCountEl && messageInput) {
+        charCountEl.textContent = messageInput.value.length + " / 140";
+      }
+    }
+
+    function reset() {
+      form.reset();
+      if (amountInput) amountInput.value = defaultAmount;
+      form.querySelectorAll(".form-error-summary, .field-error").forEach(function (el) {
+        el.remove();
+      });
+      form.querySelectorAll("[aria-invalid]").forEach(function (el) {
+        el.removeAttribute("aria-invalid");
+      });
+      fillLoggedInUser();
+      syncPresetButtons();
+      syncSubmitLabel();
+      syncCharCount();
+    }
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        if (!amountInput) return;
+        amountInput.value = btn.getAttribute("data-amount");
+        syncPresetButtons();
+        syncSubmitLabel();
+        NVC.clearFieldError(amountInput);
+      });
+    });
+
+    if (amountInput) {
+      amountInput.addEventListener("input", function () {
+        syncPresetButtons();
+        syncSubmitLabel();
+      });
+    }
+
+    if (messageInput) {
+      messageInput.addEventListener("input", syncCharCount);
+    }
+
+    NVC.attachFormValidation(
+      form,
+      {
+        amount: function (val) {
+          const num = Number(val);
+          if (!val || isNaN(num) || num < 10000) {
+            return "Vui lòng nhập số tiền quyên góp tối thiểu 10.000 đ.";
+          }
+          return "";
+        },
+        donorName: function (val) {
+          if (!val || val.trim().length < 2) {
+            return "Vui lòng nhập họ và tên nhà hảo tâm (tối thiểu 2 ký tự).";
+          }
+          return "";
+        },
+        donorEmail: function (val) {
+          const clean = String(val || "").trim();
+          if (!clean || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+            return "Vui lòng nhập địa chỉ email hợp lệ để nhận mã đối chiếu sao kê.";
+          }
+          return "";
+        }
+      },
+      function () {
+        const project = typeof opts.getProject === "function" ? opts.getProject() : null;
+        if (!project) return;
+
+        const saved = NVC.recordDonation({
+          projectId: project.id,
+          projectCode: project.code,
+          projectTitle: project.title,
+          amount: Number(amountInput.value),
+          donorName: nameInput.value.trim(),
+          donorEmail: emailInput.value.trim(),
+          message:
+            (messageInput && messageInput.value.trim()) ||
+            "Ủng hộ xây dựng " + project.title,
+          anonymous: Boolean(form.elements.anonymous && form.elements.anonymous.checked)
+        });
+
+        if (typeof opts.onSuccess === "function") {
+          opts.onSuccess(saved, project);
+        }
+      }
+    );
+
+    fillLoggedInUser();
+    syncPresetButtons();
+    syncSubmitLabel();
+    syncCharCount();
+
+    return {
+      reset: reset,
+      syncSubmitLabel: syncSubmitLabel
+    };
   };
 
   /* 7. Đồng bộ chiều cao Header sticky & thêm bóng đổ nhẹ khi cuộn trang */

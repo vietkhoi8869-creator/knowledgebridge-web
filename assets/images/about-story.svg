@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Ảnh giữ chỗ 600x400 tỷ lệ 3:2: Khảo sát điểm trường vùng cao cùng thầy cô địa phương">
-  <rect width="600" height="400" fill="#F8F6F0"/>
-  <g transform="translate(280 162)" fill="none" stroke="#16241D" stroke-opacity="0.42" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M5 11h5l2.5-4h15L30 11h5a2.5 2.5 0 0 1 2.5 2.5v18A2.5 2.5 0 0 1 35 34H5a2.5 2.5 0 0 1-2.5-2.5v-18A2.5 2.5 0 0 1 5 11z"/>
-    <circle cx="20" cy="22.5" r="5.5"/>
-  </g>
-  <text x="300" y="226" text-anchor="middle" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="13" fill="#16241D" fill-opacity="0.64">600×400 (3:2) • Khảo sát thực địa điểm trường vùng cao</text>
-</svg>

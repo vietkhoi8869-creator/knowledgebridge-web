@@ -77,36 +77,125 @@
   color: var(--color-text-muted);
 }
 
-/* Cột phải: Staggered Masonry 2 cột gồm 6 khung ảnh bo 16px, nền #F8F6F0 */
-.hero-masonry {
+/* Cột phải: Hero Marquee dọc 2 cột ngược chiều (thuần CSS, dừng độc lập từng cột) */
+.hero-marquee {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.875rem;
-  max-height: 31rem; /* 496px -> giữ trọn Header + Hero + Trust Strip trong 1366x768 */
+  gap: var(--space-4);
+  height: 31rem; /* 496px -> giữ trọn Header + Hero + Trust Strip trong 1366x768 */
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-ink-900) 10%,
+    var(--color-ink-900) 90%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--color-ink-900) 10%,
+    var(--color-ink-900) 90%,
+    transparent 100%
+  );
 }
 
-.hero-masonry__col {
+.hero-col {
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+.hero-col:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+.hero-track {
   display: flex;
   flex-direction: column;
-  gap: 0.875rem;
+  will-change: transform;
 }
 
-.hero-masonry__col--offset {
-  padding-top: var(--space-8);
+/* Mỗi .hero-group có gap 16px + padding-bottom 16px để 2 nửa bằng chiều cao tuyệt đối -> nối vòng không giật */
+.hero-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-bottom: var(--space-4);
+  flex-shrink: 0;
 }
 
-.hero-masonry__tile {
+.hero-col--up .hero-track {
+  animation: hero-scroll-up 28s linear infinite;
+}
+
+.hero-col--down .hero-track {
+  animation: hero-scroll-down 32s linear infinite;
+}
+
+.hero-col:hover .hero-track,
+.hero-col:focus-within .hero-track,
+.hero-col:focus .hero-track {
+  animation-play-state: paused;
+}
+
+.hero-tile {
+  flex-shrink: 0;
+  height: 13.125rem;
   border-radius: var(--radius-lg);
   overflow: hidden;
   background-color: var(--color-bg-subtle);
   border: 1px solid var(--color-border);
 }
 
-.hero-masonry__tile img {
+.hero-tile--lg {
+  height: 15rem;
+}
+
+.hero-tile--md {
+  height: 13.75rem;
+}
+
+.hero-tile--sm {
+  height: 11.875rem;
+}
+
+.hero-tile img {
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
   display: block;
+}
+
+@keyframes hero-scroll-up {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -50%, 0);
+  }
+}
+
+@keyframes hero-scroll-down {
+  from {
+    transform: translate3d(0, -50%, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-col--up .hero-track,
+  .hero-col--down .hero-track {
+    animation: none;
+    transform: none;
+  }
+
+  .hero-group[aria-hidden="true"] {
+    display: none;
+  }
 }
 
 @media (max-width: 1023px) {
@@ -119,8 +208,41 @@
     font-size: var(--font-size-4xl);
   }
 
-  .hero-masonry {
-    max-height: 22rem;
+  .hero-marquee {
+    height: 24rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-marquee {
+    height: auto;
+    gap: var(--space-3);
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero-col--up .hero-track,
+  .hero-col--down .hero-track {
+    animation: none;
+    transform: none;
+  }
+
+  .hero-group {
+    gap: var(--space-3);
+    padding-bottom: 0;
+  }
+
+  .hero-group[aria-hidden="true"] {
+    display: none;
+  }
+
+  /* Giữ 4 ảnh tiêu biểu gọn 2x2 trên Mobile/Tablet nhỏ để không kéo dài trang */
+  .hero-tile {
+    height: 10.5rem;
+  }
+
+  .hero-tile:nth-child(n + 3) {
+    display: none;
   }
 }
 
@@ -140,19 +262,6 @@
   .hero__cta-block,
   .hero__cta-block .btn {
     width: 100%;
-  }
-
-  .hero-masonry {
-    max-height: 18rem;
-    gap: var(--space-3);
-  }
-
-  .hero-masonry__col {
-    gap: var(--space-3);
-  }
-
-  .hero-masonry__col--offset {
-    padding-top: var(--space-5);
   }
 }
 

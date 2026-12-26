@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tài chính minh bạch &amp; Sao kê — KnowledgeBridge</title>
-  <meta name="description" content="Tra cứu bảng sao kê thu chi trực tuyến theo mã công trình và tải các báo cáo tài chính, báo cáo kiểm toán PDF của KnowledgeBridge.">
+  <title>Tài chính minh bạch — KnowledgeBridge</title>
+  <meta name="description" content="Tra cứu công khai toàn bộ sao kê thu chi theo mã điểm trường, chứng từ giải ngân và báo cáo tài chính định kỳ PDF của KnowledgeBridge.">
   <link rel="icon" type="image/png" href="../assets/images/logo-mark.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,10 +16,10 @@
   <link rel="stylesheet" href="../css/main.css">
   <link rel="stylesheet" href="../css/pages/content.css">
 </head>
-<body id="top" data-root="..">
+<body id="top" class="page-surface--subtle" data-root="..">
   <a class="skip-link" href="#main-content">Chuyển thẳng đến nội dung chính</a>
 
-  <!-- HEADER 1 TẦNG TRẮNG SẠCH + DROPDOWN NEO TRÁI 16PX -->
+  <!-- HEADER 1 TẦNG ĐỒNG BỘ (TÀI CHÍNH LÀ LIÊN KẾT TRỰC TIẾP, CHỈ CÒN 2 DROPDOWN) -->
   <header class="site-header">
     <div class="main-navbar">
       <div class="container main-navbar__inner">
@@ -51,37 +51,8 @@
               <a class="nav-link" href="projects.html">Công trình</a>
             </li>
 
-            <li class="nav-item nav-item--has-sub">
-              <a class="nav-link" href="volunteer.html" aria-expanded="false">
-                <span>Tham gia cùng chúng tôi</span>
-                <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <div class="subnav-bar">
-                <p class="subnav-label" aria-hidden="true">Đồng hành xây trường</p>
-                <ul class="subnav-list" aria-label="Mục con Tham gia cùng chúng tôi">
-                  <li><a class="subnav-link" href="volunteer.html">Trở thành thành viên</a></li>
-                  <li><a class="subnav-link" href="partner.html">Hợp tác doanh nghiệp</a></li>
-                  <li><a class="subnav-link" href="donate.html">Quyên góp chung cho quỹ</a></li>
-                </ul>
-              </div>
-            </li>
-
-            <li class="nav-item nav-item--has-sub is-active">
-              <a class="nav-link" href="finance.html" aria-current="page" aria-expanded="false">
-                <span>Tài chính</span>
-                <svg class="nav-link__caret" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </a>
-              <div class="subnav-bar">
-                <p class="subnav-label" aria-hidden="true">Minh bạch nguồn quỹ</p>
-                <ul class="subnav-list" aria-label="Mục con Tài chính">
-                  <li><a class="subnav-link" href="finance.html#sao-ke">Sao kê minh bạch</a></li>
-                  <li><a class="subnav-link" href="finance.html#bao-cao">Báo cáo tài chính (PDF)</a></li>
-                </ul>
-              </div>
+            <li class="nav-item">
+              <a class="nav-link" href="./finance.html" aria-current="page">Tài chính</a>
             </li>
 
             <li class="nav-item">
@@ -90,10 +61,10 @@
           </ul>
 
           <div class="mobile-drawer-actions">
-            <a class="btn btn-outline" href="login.html" data-auth-link>
+            <a class="btn btn-outline" href="./login.html" data-auth-link>
               <span data-auth-label>Đăng nhập</span>
             </a>
-            <a class="btn btn-cta" href="donate.html">Quyên góp ngay</a>
+            <a class="btn btn-cta" href="./donate.html">Quyên góp ngay</a>
           </div>
         </nav>
 
@@ -110,11 +81,11 @@
             </svg>
           </a>
 
-          <a class="header-auth-link" href="login.html" data-auth-link>
+          <a class="header-auth-link" href="./login.html" data-auth-link>
             <span class="header-auth-link__text" data-auth-label>Đăng nhập</span>
           </a>
 
-          <a class="btn btn-cta" href="donate.html">Quyên góp ngay</a>
+          <a class="btn btn-cta" href="./donate.html">Quyên góp ngay</a>
 
           <button
             class="nav-toggle"
@@ -145,127 +116,128 @@
       </div>
     </nav>
 
-    <!-- ĐẦU TRANG & CHỈ SỐ TỔNG QUAN -->
-    <section class="page-hero" aria-labelledby="finance-heading">
+    <!-- 1. ĐẦU TRANG & TỔNG QUAN DÒNG TIỀN (NỀN #F8F6F0 CĂN GIỮA ĐỒNG BỘ projects.html) -->
+    <section class="page-hero page-hero--subtle page-hero--center" aria-labelledby="finance-heading">
       <div class="container">
         <div class="page-hero__inner">
-          <p class="kicker-text">Minh bạch tài chính 100%</p>
+          <p class="kicker-text">Minh bạch nguồn quỹ</p>
           <h1 id="finance-heading">
-            Sao kê trực tuyến &amp; <em class="heading-accent">Báo cáo kiểm toán</em>
+            Tài chính <em class="heading-accent">minh bạch 100%</em>
           </h1>
           <p class="page-hero__lead">
-            Tra cứu công khai toàn bộ giao dịch thu – chi gắn theo mã từng điểm trường và tải trực tiếp bộ báo cáo tài chính định kỳ dạng PDF.
+            Mọi khoản đóng góp và giải ngân đều gắn mã công trình, công khai theo thời gian thực kèm chứng từ và báo cáo kiểm toán định kỳ.
           </p>
-
-          <nav class="anchor-nav" aria-label="Mục lục nhanh trang Tài chính">
-            <a class="anchor-nav__link" href="#sao-ke">Bảng sao kê trực tuyến</a>
-            <a class="anchor-nav__link" href="#bao-cao">Báo cáo tài chính (PDF)</a>
-          </nav>
         </div>
 
-        <div class="kpi-strip">
+        <!-- 3 ô số liệu tính động bằng JS (Inter + .tabular-nums) -->
+        <div class="kpi-strip tabular-nums">
           <div class="kpi-card">
-            <p class="kpi-card__label">Tổng thu ghi nhận trong kỳ</p>
+            <p class="kpi-card__label">Tổng thu (Đợt 2026)</p>
             <p class="kpi-card__value kpi-card__value--brand" id="kpi-total-in">0 đ</p>
-            <p class="kpi-card__note">Gồm đóng góp mới ghi nhận từ trình duyệt này</p>
           </div>
           <div class="kpi-card">
-            <p class="kpi-card__label">Đã giải ngân xây dựng</p>
+            <p class="kpi-card__label">Tổng giải ngân (Đợt 2026)</p>
             <p class="kpi-card__value" id="kpi-total-out">0 đ</p>
-            <p class="kpi-card__note">100% chi trực tiếp cho vật liệu &amp; thi công lớp học</p>
           </div>
           <div class="kpi-card">
-            <p class="kpi-card__label">Số giao dịch đối soát</p>
-            <p class="kpi-card__value" id="kpi-total-count">0 giao dịch</p>
-            <p class="kpi-card__note">0% phí quản lý trung gian trích từ nguồn quỹ</p>
+            <p class="kpi-card__label">Số dư đợt 2026</p>
+            <p class="kpi-card__value" id="kpi-balance">0 đ</p>
+          </div>
+        </div>
+
+        <p class="finance-account-strip">
+          Tài khoản thụ hưởng duy nhất: <strong class="tabular-nums">1900 8868 2026</strong> (Vietcombank — Quỹ KnowledgeBridge) • <strong>0% phí trung gian</strong> • Cập nhật sao kê tức thì
+        </p>
+        <p class="finance-scope-note">
+          Số liệu 3 ô tổng quan cộng dồn trực tiếp theo thời gian thực từ bảng sao kê 6 công trình năm 2026 (chưa gồm số dư kết chuyển từ năm 2025).
+        </p>
+      </div>
+    </section>
+
+    <!-- 2. KHỐI 1 — BẢNG SAO KÊ THU / CHI & CHỨNG TỪ (ĐẶT TRƯỚC BÁO CÁO PDF) -->
+    <section class="finance-section" id="sao-ke" aria-labelledby="statement-heading">
+      <div class="container">
+        <div class="finance-panel">
+          <div class="finance-panel__head">
+            <h2 id="statement-heading">Bảng sao kê thu / chi &amp; chứng từ</h2>
+            <p>Đối chiếu trực tiếp từng khoản ủng hộ (Thu) và đợt giải ngân xây dựng (Chi giải ngân kèm Chứng từ PDF).</p>
+          </div>
+
+          <div class="finance-toolbar">
+            <div class="filter-tabs" role="group" aria-label="Lọc theo loại giao dịch">
+              <button class="filter-tab is-active" type="button" data-tx-type="all" aria-pressed="true">Tất cả</button>
+              <button class="filter-tab" type="button" data-tx-type="in" aria-pressed="false">Khoản thu</button>
+              <button class="filter-tab" type="button" data-tx-type="out" aria-pressed="false">Khoản chi giải ngân</button>
+            </div>
+
+            <div class="finance-filter-inputs">
+              <div class="form-group">
+                <label class="form-label" for="tx-project">Lọc theo công trình</label>
+                <select class="form-control" id="tx-project">
+                  <option value="all">Tất cả công trình</option>
+                  <option value="KB-2026-01">KB-2026-01 • Bản Lô Lô Chải (Hà Giang)</option>
+                  <option value="KB-2026-02">KB-2026-02 • Dế Xu Phình (Yên Bái)</option>
+                  <option value="KB-2026-03">KB-2026-03 • Bản Huổi Thanh (Điện Biên)</option>
+                  <option value="KB-2026-04">KB-2026-04 • Bản Pha Luông (Sơn La)</option>
+                  <option value="KB-2026-05">KB-2026-05 • Phăng Sô Lin (Lai Châu)</option>
+                  <option value="KB-2026-06">KB-2026-06 • Bản Khuổi Khon (Cao Bằng)</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="tx-search">Tìm nhanh giao dịch</label>
+                <input
+                  class="form-control"
+                  id="tx-search"
+                  type="search"
+                  placeholder="Nhập mã giao dịch (KB260...), tên nhà hảo tâm hoặc nội dung..."
+                >
+              </div>
+            </div>
+          </div>
+
+          <div class="results-meta" aria-live="polite">
+            <p id="tx-count-label">Đang hiển thị <strong>0</strong> giao dịch khớp bộ lọc.</p>
+          </div>
+
+          <div class="table-responsive" tabindex="0" aria-label="Bảng sao kê thu chi có thể cuộn ngang">
+            <table class="data-table tabular-nums">
+              <thead>
+                <tr>
+                  <th scope="col">Ngày</th>
+                  <th scope="col">Mã GD / Công trình</th>
+                  <th scope="col">Phân loại</th>
+                  <th scope="col" class="col-num">Số tiền</th>
+                  <th scope="col">Nội dung &amp; Chứng từ</th>
+                </tr>
+              </thead>
+              <tbody id="tx-table-body"></tbody>
+            </table>
+          </div>
+
+          <div class="empty-state" id="tx-empty" hidden style="margin-top: var(--space-4);">
+            <h3>Không tìm thấy giao dịch phù hợp</h3>
+            <p>Hãy thử đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc để xem toàn bộ bảng sao kê.</p>
+            <button class="btn btn-outline" id="tx-empty-reset" type="button">Đặt lại bộ lọc</button>
+          </div>
+
+          <div class="pagination-bar" id="tx-pagination">
+            <span class="tabular-nums" id="tx-page-info">Trang 1 / 1</span>
+            <div class="pagination-bar__controls">
+              <button class="pagination-btn" id="tx-prev-btn" type="button">← Trước</button>
+              <button class="pagination-btn" id="tx-next-btn" type="button">Sau →</button>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- MỤC NEO 1: BẢNG SAO KÊ TRỰC TUYẾN -->
-    <section class="content-section content-section--subtle" id="sao-ke" aria-labelledby="statement-heading">
+    <!-- 3. KHỐI 2 — BÁO CÁO ĐỊNH KỲ PDF (ĐẶT SAU BẢNG SAO KÊ) -->
+    <section class="finance-section" id="bao-cao" aria-labelledby="reports-heading">
       <div class="container">
         <div class="section-heading">
-          <p class="kicker-text">Đối chiếu giao dịch</p>
-          <h2 id="statement-heading">Bảng sao kê minh bạch</h2>
-          <p>Lọc theo mã công trình, loại giao dịch thu/chi hoặc tìm nhanh theo tên nhà hảo tâm và mã tham chiếu.</p>
-        </div>
-
-        <div class="finance-controls">
-          <div class="form-group">
-            <label class="form-label" for="tx-search">Tìm theo mã GD, tên hoặc nội dung</label>
-            <input
-              class="form-control"
-              id="tx-search"
-              type="search"
-              placeholder="Ví dụ: NVC260122, Lũng Cú, Nguyễn Minh Anh..."
-            >
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="tx-project">Lọc theo công trình</label>
-            <select class="form-control" id="tx-project">
-              <option value="all">Tất cả công trình &amp; quỹ chung</option>
-              <option value="lung-cu-ha-giang">NVC-2026-01 • Bản Lô Lô Chải (Hà Giang)</option>
-              <option value="mu-cang-chai-yen-bai">NVC-2026-02 • Dế Xu Phình (Yên Bái)</option>
-              <option value="nam-po-dien-bien">NVC-2026-03 • Bản Huổi Thanh (Điện Biên)</option>
-              <option value="moc-chau-son-la">NVC-2026-04 • Bản Pha Luông (Sơn La)</option>
-              <option value="sin-ho-lai-chau">NVC-2026-05 • Phăng Sô Lin (Lai Châu)</option>
-              <option value="bao-lac-cao-bang">NVC-2025-18 • Bản Khuổi Khon (Cao Bằng)</option>
-              <option value="quy-chung">NVC-QUY-CHUNG • Quỹ chung KnowledgeBridge</option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label class="form-label" for="tx-type">Loại giao dịch</label>
-            <select class="form-control" id="tx-type">
-              <option value="all">Tất cả (Thu &amp; Chi)</option>
-              <option value="thu">Khoản thu (Ủng hộ)</option>
-              <option value="chi">Khoản chi (Giải ngân)</option>
-            </select>
-          </div>
-
-          <button class="btn btn-outline" id="tx-reset" type="button">Đặt lại</button>
-        </div>
-
-        <div class="results-meta" aria-live="polite">
-          <p id="tx-count-label">Đang hiển thị <strong>22</strong> giao dịch.</p>
-          <p class="text-muted">Cuộn ngang bên trong bảng nếu xem trên màn hình nhỏ.</p>
-        </div>
-
-        <div class="table-responsive" tabindex="0" aria-label="Bảng sao kê thu chi có thể cuộn ngang">
-          <table class="data-table tabular-nums">
-            <thead>
-              <tr>
-                <th scope="col">Mã GD</th>
-                <th scope="col">Ngày</th>
-                <th scope="col">Loại</th>
-                <th scope="col">Công trình</th>
-                <th scope="col">Nhà hảo tâm / Đơn vị</th>
-                <th scope="col">Nội dung đối soát</th>
-                <th scope="col" class="col-num">Số tiền (đ)</th>
-              </tr>
-            </thead>
-            <tbody id="tx-table-body"></tbody>
-          </table>
-        </div>
-
-        <div class="empty-state" id="tx-empty" hidden style="margin-top: var(--space-4);">
-          <h3>Không tìm thấy giao dịch phù hợp</h3>
-          <p>Hãy thử đổi từ khóa tìm kiếm hoặc đặt lại bộ lọc để xem đầy đủ bảng sao kê.</p>
-          <button class="btn btn-outline" id="tx-empty-reset" type="button">Hiển thị toàn bộ sao kê</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- MỤC NEO 2: BÁO CÁO TÀI CHÍNH & KIỂM TOÁN PDF -->
-    <section class="content-section content-section--bordered" id="bao-cao" aria-labelledby="reports-heading">
-      <div class="container">
-        <div class="section-heading">
-          <p class="kicker-text">Tài liệu lưu trữ offline</p>
-          <h2 id="reports-heading">Báo cáo tài chính &amp; kiểm toán (PDF)</h2>
-          <p>Các tệp PDF dưới đây được lưu trực tiếp trong thư mục dự án, hỗ trợ mở xem ngay hoặc tải về máy kể cả khi không có kết nối mạng.</p>
+          <h2 id="reports-heading">Báo cáo định kỳ PDF</h2>
+          <p>Tổng hợp số liệu thu – chi và số dư cuối kỳ đã được đối soát, tải trực tiếp tệp PDF lưu trữ offline.</p>
         </div>
 
         <div class="grid-2" id="pdf-reports-grid"></div>
@@ -273,7 +245,7 @@
     </section>
   </main>
 
-  <!-- FOOTER SITEMAP 4 CỘT NỀN #0E3B26 -->
+  <!-- FOOTER 4 CỘT CHIA VẠCH DỌC NỀN #0E3B26 -->
   <footer class="site-footer">
     <div class="container">
       <div class="footer-grid">
@@ -282,46 +254,63 @@
             <img class="footer-brand__logo" src="../assets/images/logo-mark.png" alt="Logo KnowledgeBridge" width="36" height="36">
             <p class="footer-brand__title">KnowledgeBridge</p>
           </div>
-          <p>Quỹ xây trường thiện nguyện KnowledgeBridge — Góp gạch xây trường, ươm mầm tri thức vùng cao. Cam kết minh bạch 100% nguồn quỹ xây dựng điểm trường kiên cố cho trẻ em vùng khó khăn.</p>
-          <p>Địa chỉ: Tầng 4, Tòa nhà Thiện Nguyện, Quận Cầu Giấy, Hà Nội<br>Điện thoại: 024 3888 9999 • Email: lienhe@knowledgebridge.org.vn</p>
+          <p>Quỹ xây trường thiện nguyện kết nối cộng đồng dựng xây điểm trường kiên cố cho trẻ em vùng cao.</p>
+          <p>Cam kết Mô hình 100%: toàn bộ tiền quyên góp được phân bổ trực tiếp cho công trình và công khai sao kê từng giao dịch.</p>
         </div>
 
-        <div>
-          <h2 class="footer-col__title">Về tổ chức &amp; Công trình</h2>
+        <div class="footer-col">
+          <h2 class="footer-col__title">Thông tin tổ chức</h2>
+          <div class="footer-info-list">
+            <p><strong>Địa chỉ trụ sở:</strong><br>Tầng 4, Tòa nhà Thiện Nguyện, Quận Cầu Giấy, Hà Nội.</p>
+            <p><strong>Tài khoản thụ hưởng duy nhất:</strong><br><span class="tabular-nums">1900 8868 2026</span> — Vietcombank (Quỹ KnowledgeBridge), 0% phí trung gian.</p>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h2 class="footer-col__title">Khám phá</h2>
           <ul class="footer-links">
-            <li><a href="about.html">Về chúng tôi</a></li>
-            <li><a href="about.html#dia-ban-hoat-dong">Địa bàn hoạt động</a></li>
-            <li><a href="projects.html">Danh sách công trình</a></li>
-            <li><a href="news.html">Tin tức &amp; Báo chí</a></li>
+            <li><a href="./about.html">Về chúng tôi</a></li>
+            <li><a href="./projects.html">Danh sách công trình</a></li>
+            <li><a href="./finance.html">Tài chính minh bạch</a></li>
+            <li><a href="./news.html">Tin tức &amp; Báo chí</a></li>
           </ul>
         </div>
 
-        <div>
-          <h2 class="footer-col__title">Chung tay hành động</h2>
+        <div class="footer-col">
+          <h2 class="footer-col__title">Liên hệ</h2>
           <ul class="footer-links">
-            <li><a href="donate.html">Quyên góp ngay</a></li>
-            <li><a href="volunteer.html">Trở thành thành viên</a></li>
-            <li><a href="partner.html">Hợp tác doanh nghiệp</a></li>
-            <li><a href="./contact.html">Liên hệ ban điều phối</a></li>
-          </ul>
-        </div>
-
-        <div>
-          <h2 class="footer-col__title">Minh bạch &amp; Tài khoản</h2>
-          <ul class="footer-links">
-            <li><a href="finance.html#sao-ke">Bảng sao kê trực tuyến</a></li>
-            <li><a href="finance.html#bao-cao">Báo cáo kiểm toán PDF</a></li>
-            <li><a href="login.html">Đăng nhập tài khoản</a></li>
-            <li><a href="account.html">Hồ sơ nhà hảo tâm</a></li>
+            <li>
+              <a href="mailto:lienhe@knowledgebridge.org.vn">
+                <svg class="footer-contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="4.5" width="15" height="11" rx="2" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M3.5 6L10 10.8L16.5 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>lienhe@knowledgebridge.org.vn</span>
+              </a>
+            </li>
+            <li>
+              <a href="tel:02438889999">
+                <svg class="footer-contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M5.5 3.5H8L9.2 6.8L7.4 8C8.3 9.9 9.9 11.5 11.8 12.4L13 10.6L16.3 11.8V14.3C16.3 15.2 15.5 16 14.5 16C8.8 15.6 4.2 11 3.8 5.3C3.8 4.3 4.6 3.5 5.5 3.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                </svg>
+                <span class="tabular-nums">024 3888 9999</span>
+              </a>
+            </li>
+            <li>
+              <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
+                <svg class="footer-contact-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M11.2 17.3V10.8H13.3L13.7 8.4H11.2V7C11.2 6.3 11.5 5.8 12.4 5.8H13.8V3.7C13.3 3.6 12.6 3.5 11.9 3.5C9.9 3.5 8.7 4.7 8.7 6.8V8.4H6.6V10.8H8.7V17.3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Fanpage KnowledgeBridge</span>
+              </a>
+            </li>
           </ul>
         </div>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge — Bài tập lớn Thiết kế Web cơ bản.</p>
-        <div class="footer-bottom__links">
-          <a href="sitemap.html?from=finance">Sơ đồ trang web (Sitemap)</a>
-        </div>
+        <p>© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge.</p>
       </div>
     </div>
   </footer>
@@ -335,17 +324,30 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const NVC = window.NVC || {};
+      const PAGE_SIZE = 10;
+
+      /* Bước 1: Gộp giao dịch mới từ localStorage + mảng mẫu */
       const allTransactions = typeof NVC.getAllTransactions === "function" ? NVC.getAllTransactions() : [];
       const reports = Array.isArray(NVC.financialReports) ? NVC.financialReports : [];
 
-      const searchInput = document.getElementById("tx-search");
+      const typeBtns = document.querySelectorAll("[data-tx-type]");
       const projectSelect = document.getElementById("tx-project");
-      const typeSelect = document.getElementById("tx-type");
-      const resetBtn = document.getElementById("tx-reset");
-      const emptyResetBtn = document.getElementById("tx-empty-reset");
+      const searchInput = document.getElementById("tx-search");
       const tbodyEl = document.getElementById("tx-table-body");
       const emptyEl = document.getElementById("tx-empty");
+      const emptyResetBtn = document.getElementById("tx-empty-reset");
       const countLabelEl = document.getElementById("tx-count-label");
+      const paginationEl = document.getElementById("tx-pagination");
+      const pageInfoEl = document.getElementById("tx-page-info");
+      const prevBtn = document.getElementById("tx-prev-btn");
+      const nextBtn = document.getElementById("tx-next-btn");
+
+      const state = {
+        type: "all",
+        projectCode: "all",
+        query: "",
+        page: 1
+      };
 
       function normalizeText(str) {
         return String(str || "")
@@ -355,158 +357,229 @@
           .replace(/đ/g, "d");
       }
 
-      /* Tính 3 chỉ số KPI tổng quan */
-      const totalIn = allTransactions
-        .filter(function (tx) { return tx.type === "thu"; })
-        .reduce(function (sum, tx) { return sum + tx.amount; }, 0);
-      const totalOut = allTransactions
-        .filter(function (tx) { return tx.type === "chi"; })
-        .reduce(function (sum, tx) { return sum + tx.amount; }, 0);
+      /* Bước 2: Tính tổng thu, tổng giải ngân & số dư quỹ hiện tại động từ toàn bộ mảng */
+      const totals = allTransactions.reduce(
+        function (acc, tx) {
+          if (tx.type === "in") acc.totalIn += tx.amount;
+          else acc.totalOut += tx.amount;
+          return acc;
+        },
+        { totalIn: 0, totalOut: 0 }
+      );
+      const balance = totals.totalIn - totals.totalOut;
 
-      document.getElementById("kpi-total-in").textContent = NVC.formatCurrency(totalIn);
-      document.getElementById("kpi-total-out").textContent = NVC.formatCurrency(totalOut);
-      document.getElementById("kpi-total-count").textContent =
-        allTransactions.length.toLocaleString("vi-VN") + " giao dịch";
+      document.getElementById("kpi-total-in").textContent = NVC.formatCurrency(totals.totalIn);
+      document.getElementById("kpi-total-out").textContent = NVC.formatCurrency(totals.totalOut);
+      document.getElementById("kpi-balance").textContent = NVC.formatCurrency(balance);
 
+      /* Bước 3 -> 5: Lọc mảng -> Cắt lát phân trang 10 dòng/trang -> Render DOM */
       function renderTable() {
-        const q = normalizeText(searchInput.value.trim());
-        const proj = projectSelect.value;
-        const type = typeSelect.value;
+        const q = normalizeText(state.query.trim());
 
         const filtered = allTransactions.filter(function (tx) {
-          if (proj !== "all" && tx.projectId !== proj) return false;
-          if (type !== "all" && tx.type !== type) return false;
+          if (state.type !== "all" && tx.type !== state.type) return false;
+          if (state.projectCode !== "all" && tx.projectCode !== state.projectCode) return false;
           if (q) {
             const hay = normalizeText(
-              [tx.code, tx.date, tx.projectCode, tx.projectName, tx.actor, tx.note].join(" ")
+              [tx.date, tx.code, tx.projectCode, tx.projectName, tx.actor, tx.note].join(" ")
             );
             if (hay.indexOf(q) === -1) return false;
           }
           return true;
         });
 
-        countLabelEl.innerHTML =
-          "Đang hiển thị <strong>" +
-          filtered.length +
-          "</strong> / " +
-          allTransactions.length +
-          " giao dịch đối soát.";
+        const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+        if (state.page > totalPages) state.page = totalPages;
 
         if (filtered.length === 0) {
+          countLabelEl.textContent = "Không tìm thấy giao dịch phù hợp với bộ lọc hiện tại.";
           tbodyEl.innerHTML = "";
           emptyEl.hidden = false;
+          paginationEl.hidden = true;
           return;
         }
 
         emptyEl.hidden = true;
-        tbodyEl.innerHTML = filtered
+        paginationEl.hidden = false;
+
+        const start = (state.page - 1) * PAGE_SIZE;
+        const pageSlice = filtered.slice(start, start + PAGE_SIZE);
+        const rangeStart = start + 1;
+        const rangeEnd = start + pageSlice.length;
+
+        countLabelEl.innerHTML =
+          "Hiển thị <strong>" +
+          rangeStart +
+          "–" +
+          rangeEnd +
+          "</strong> trên <strong>" +
+          filtered.length +
+          "</strong> giao dịch khớp bộ lọc.";
+
+        const projectsList = Array.isArray(NVC.projects) ? NVC.projects : [];
+
+        tbodyEl.innerHTML = pageSlice
           .map(function (tx) {
-            const isIncome = tx.type === "thu";
-            const badgeClass = isIncome ? "tx-type-badge--in" : "tx-type-badge--out";
-            const badgeText = isIncome ? "Thu" : "Chi";
-            const amountClass = isIncome ? "amount-in" : "amount-out";
-            const sign = isIncome ? "+" : "−";
-            const localBadge = tx.isLocal ? '<span class="tx-local-tag">Mới ghi nhận</span>' : "";
-            const projLink =
-              tx.projectId && tx.projectId !== "quy-chung"
-                ? '<a href="project-detail.html?id=' +
-                  encodeURIComponent(tx.projectId) +
-                  '">' +
-                  NVC.escapeHtml(tx.projectCode) +
-                  "</a>"
-                : NVC.escapeHtml(tx.projectCode);
+            const isIn = tx.type === "in";
+            const badgeClass = isIn ? "tx-type-badge--in" : "tx-type-badge--out";
+            const badgeText = isIn ? "Thu" : "Chi giải ngân";
+            const amountClass = isIn ? "amount-in" : "amount-out";
+            const sign = isIn ? "+" : "-";
+            const localTag = tx.isLocal ? '<span class="tx-local-tag">Mới</span>' : "";
+            const matchedProj = projectsList.find(function (p) {
+              return p.code === tx.projectCode || p.id === tx.projectId;
+            });
+            const projectLabel = tx.projectCode + " • " + tx.projectName;
+            const projHtml = matchedProj
+              ? '<a class="ledger-project-link" href="./project-detail.html?id=' +
+                encodeURIComponent(matchedProj.id) +
+                '">' +
+                NVC.escapeHtml(projectLabel) +
+                "</a>"
+              : '<span class="tx-sub">' + NVC.escapeHtml(projectLabel) + "</span>";
+
+            const voucherHtml =
+              !isIn && tx.voucherUrl
+                ? '<br><a class="voucher-link" href="' +
+                  NVC.escapeHtml(NVC.resolvePath(tx.voucherUrl)) +
+                  '" target="_blank" rel="noopener noreferrer">' +
+                  NVC.escapeHtml(tx.voucherLabel || "Chứng từ PDF") +
+                  " →</a>"
+                : "";
 
             return (
               "<tr>" +
-              '<td class="tx-code">' +
-              NVC.escapeHtml(tx.code) +
-              localBadge +
-              "</td>" +
               "<td>" +
               NVC.escapeHtml(tx.date) +
+              "</td>" +
+              '<td><span class="tx-code">' +
+              NVC.escapeHtml(tx.code) +
+              "</span>" +
+              localTag +
+              "<br>" +
+              projHtml +
               "</td>" +
               '<td><span class="tx-type-badge ' +
               badgeClass +
               '">' +
               badgeText +
               "</span></td>" +
-              "<td>" +
-              projLink +
-              "<br><span class=\"text-muted\">" +
-              NVC.escapeHtml(tx.projectName) +
-              "</span></td>" +
-              "<td>" +
-              NVC.escapeHtml(tx.actor) +
-              "</td>" +
-              "<td>" +
-              NVC.escapeHtml(tx.note) +
-              "</td>" +
               '<td class="col-num ' +
               amountClass +
               '">' +
               sign +
               NVC.escapeHtml(NVC.formatCurrency(tx.amount)) +
               "</td>" +
+              '<td><span class="tx-note-actor">' +
+              NVC.escapeHtml(tx.actor) +
+              "</span><br>" +
+              NVC.escapeHtml(tx.note) +
+              voucherHtml +
+              "</td>" +
               "</tr>"
             );
           })
           .join("");
+
+        pageInfoEl.textContent = "Trang " + state.page + " / " + totalPages;
+        prevBtn.disabled = state.page <= 1;
+        nextBtn.disabled = state.page >= totalPages;
       }
 
-      function resetFilters() {
-        searchInput.value = "";
-        projectSelect.value = "all";
-        typeSelect.value = "all";
+      typeBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state.type = btn.getAttribute("data-tx-type");
+          state.page = 1;
+          typeBtns.forEach(function (other) {
+            const active = other === btn;
+            other.classList.toggle("is-active", active);
+            other.setAttribute("aria-pressed", active ? "true" : "false");
+          });
+          renderTable();
+        });
+      });
+
+      projectSelect.addEventListener("change", function () {
+        state.projectCode = projectSelect.value;
+        state.page = 1;
         renderTable();
-      }
+      });
 
-      searchInput.addEventListener("input", renderTable);
-      projectSelect.addEventListener("change", renderTable);
-      typeSelect.addEventListener("change", renderTable);
-      resetBtn.addEventListener("click", resetFilters);
-      emptyResetBtn.addEventListener("click", resetFilters);
+      searchInput.addEventListener("input", function () {
+        state.query = searchInput.value;
+        state.page = 1;
+        renderTable();
+      });
 
-      /* Render danh mục tải PDF offline */
-      const reportsGrid = document.getElementById("pdf-reports-grid");
-      reportsGrid.innerHTML = reports
+      prevBtn.addEventListener("click", function () {
+        if (state.page > 1) {
+          state.page -= 1;
+          renderTable();
+        }
+      });
+
+      nextBtn.addEventListener("click", function () {
+        state.page += 1;
+        renderTable();
+      });
+
+      emptyResetBtn.addEventListener("click", function () {
+        state.type = "all";
+        state.projectCode = "all";
+        state.query = "";
+        state.page = 1;
+        projectSelect.value = "all";
+        searchInput.value = "";
+        typeBtns.forEach(function (btn) {
+          const isAll = btn.getAttribute("data-tx-type") === "all";
+          btn.classList.toggle("is-active", isAll);
+          btn.setAttribute("aria-pressed", isAll ? "true" : "false");
+        });
+        renderTable();
+      });
+
+      /* Render Khối 2: 2 thẻ Báo cáo định kỳ PDF */
+      document.getElementById("pdf-reports-grid").innerHTML = reports
         .map(function (rep) {
           const href = NVC.resolvePath(rep.filePath);
           return (
-            '<article class="pdf-card">' +
-            '<div class="pdf-card__top">' +
-            '<span class="pdf-card__icon" aria-hidden="true">' +
-            '<svg width="24" height="24" viewBox="0 0 24 24" fill="none">' +
-            '<path d="M6 3H14L19 8V20C19 20.6 18.6 21 18 21H6C5.4 21 5 20.6 5 20V4C5 3.4 5.4 3 6 3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
-            '<path d="M14 3V8H19" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>' +
-            '<path d="M8.5 13.5H15.5M8.5 17H13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
-            "</svg>" +
-            "</span>" +
+            '<article class="report-card">' +
             "<div>" +
             "<h3>" +
             NVC.escapeHtml(rep.title) +
             "</h3>" +
-            '<p class="pdf-card__meta">' +
+            '<p class="report-card__period">' +
             NVC.escapeHtml(rep.period) +
-            " • Công bố: " +
-            NVC.escapeHtml(rep.publishedDate) +
-            " • " +
-            NVC.escapeHtml(rep.fileSize) +
             "</p>" +
             "</div>" +
+            '<div class="report-metrics tabular-nums">' +
+            '<div class="report-metric">' +
+            '<span class="report-metric__label">Tổng thu</span>' +
+            '<span class="report-metric__val amount-in">+' +
+            NVC.escapeHtml(NVC.formatCurrency(rep.totalIn)) +
+            "</span>" +
             "</div>" +
-            '<p class="pdf-card__desc">' +
-            NVC.escapeHtml(rep.summary) +
-            "</p>" +
-            '<div class="pdf-card__actions">' +
+            '<div class="report-metric">' +
+            '<span class="report-metric__label">Tổng chi giải ngân</span>' +
+            '<span class="report-metric__val amount-out">-' +
+            NVC.escapeHtml(NVC.formatCurrency(rep.totalOut)) +
+            "</span>" +
+            "</div>" +
+            "</div>" +
+            '<div class="report-balance tabular-nums">' +
+            '<span class="text-muted">Số dư cuối kỳ</span>' +
+            "<strong>" +
+            NVC.escapeHtml(NVC.formatCurrency(rep.endingBalance)) +
+            "</strong>" +
+            "</div>" +
+            (rep.balanceNote
+              ? '<p class="report-balance-note">' + NVC.escapeHtml(rep.balanceNote) + "</p>"
+              : "") +
             '<a class="btn btn-primary" href="' +
             NVC.escapeHtml(href) +
             '" download="' +
             NVC.escapeHtml(rep.fileName) +
             '">Tải báo cáo PDF</a>' +
-            '<a class="btn btn-outline" href="' +
-            NVC.escapeHtml(href) +
-            '" target="_blank" rel="noopener noreferrer">Mở xem PDF (tab mới)</a>' +
-            "</div>" +
             "</article>"
           );
         })

@@ -7,16 +7,15 @@
   const NVC = (window.NVC = window.NVC || {});
 
   NVC.STORAGE_KEYS = {
-    USER: "nvc_auth_user",
-    DONATIONS: "nvc_donations",
-    LAST_SUBMISSION: "nvc_last_submission"
+    USER: "kb_auth_session",
+    DONATIONS: "nvc_donations"
   };
 
-  /* 6 dự án điểm trường kèm donorsCount & đủ 6 ảnh SVG riêng biệt */
+  /* 6 dự án điểm trường kèm donorsCount & ảnh thực tế trong assets/images/ */
   NVC.projects = [
     {
       id: "lung-cu-ha-giang",
-      code: "NVC-2026-01",
+      code: "KB-2026-01",
       title: "Điểm trường Mầm non Bản Lô Lô Chải",
       province: "Hà Giang",
       district: "Xã Lũng Cú, Huyện Đồng Văn",
@@ -28,8 +27,8 @@
       urgentLabel: "Cần hoàn tất sớm",
       featured: true,
       urgent: true,
-      image: "assets/images/project-lung-cu.svg",
-      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Mầm non Bản Lô Lô Chải, Hà Giang",
+      image: "assets/images/project-lung-cu.webp",
+      imageAlt: "Điểm trường Mầm non Bản Lô Lô Chải, xã Lũng Cú, Hà Giang",
       raised: 285000000,
       target: 350000000,
       donorsCount: 142,
@@ -55,7 +54,7 @@
     },
     {
       id: "mu-cang-chai-yen-bai",
-      code: "NVC-2026-02",
+      code: "KB-2026-02",
       title: "Điểm trường Tiểu học Dế Xu Phình",
       province: "Yên Bái",
       district: "Xã Dế Xu Phình, Huyện Mù Cang Chải",
@@ -67,8 +66,8 @@
       urgentLabel: "",
       featured: true,
       urgent: false,
-      image: "assets/images/project-mu-cang-chai.svg",
-      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Tiểu học Dế Xu Phình, Yên Bái",
+      image: "assets/images/project-mu-cang-chai.jpg",
+      imageAlt: "Điểm trường Tiểu học Dế Xu Phình, huyện Mù Cang Chải, Yên Bái",
       raised: 198000000,
       target: 320000000,
       donorsCount: 96,
@@ -94,7 +93,7 @@
     },
     {
       id: "nam-po-dien-bien",
-      code: "NVC-2026-03",
+      code: "KB-2026-03",
       title: "Điểm trường Bản Huổi Thanh",
       province: "Điện Biên",
       district: "Xã Nậm Khăn, Huyện Nậm Pồ",
@@ -106,8 +105,8 @@
       urgentLabel: "Sắp cán đích",
       featured: true,
       urgent: true,
-      image: "assets/images/project-nam-po.svg",
-      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Bản Huổi Thanh, Điện Biên",
+      image: "assets/images/project-nam-po.jpeg",
+      imageAlt: "Điểm trường Bản Huổi Thanh, huyện Nậm Pồ, Điện Biên",
       raised: 342000000,
       target: 400000000,
       donorsCount: 184,
@@ -133,7 +132,7 @@
     },
     {
       id: "moc-chau-son-la",
-      code: "NVC-2026-04",
+      code: "KB-2026-04",
       title: "Điểm trường Bản Pha Luông",
       province: "Sơn La",
       district: "Xã Chiềng Sơn, Thị xã Mộc Châu",
@@ -145,8 +144,8 @@
       urgentLabel: "",
       featured: false,
       urgent: false,
-      image: "assets/images/project-moc-chau.svg",
-      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Bản Pha Luông, Sơn La",
+      image: "assets/images/project-moc-chau.jpg",
+      imageAlt: "Điểm trường Bản Pha Luông, thị xã Mộc Châu, Sơn La",
       raised: 380000000,
       target: 380000000,
       donorsCount: 215,
@@ -170,7 +169,7 @@
     },
     {
       id: "sin-ho-lai-chau",
-      code: "NVC-2026-05",
+      code: "KB-2026-05",
       title: "Điểm trường Mầm non Phăng Sô Lin",
       province: "Lai Châu",
       district: "Xã Phăng Sô Lin, Huyện Sìn Hồ",
@@ -182,8 +181,8 @@
       urgentLabel: "",
       featured: false,
       urgent: false,
-      image: "assets/images/project-sin-ho.svg",
-      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Mầm non Phăng Sô Lin, Lai Châu",
+      image: "assets/images/project-sin-ho.jpg",
+      imageAlt: "Điểm trường Mầm non Phăng Sô Lin, huyện Sìn Hồ, Lai Châu",
       raised: 310000000,
       target: 310000000,
       donorsCount: 163,
@@ -206,7 +205,7 @@
     },
     {
       id: "bao-lac-cao-bang",
-      code: "NVC-2025-18",
+      code: "KB-2026-06",
       title: "Điểm trường Bản Khuổi Khon",
       province: "Cao Bằng",
       district: "Xã Kim Cúc, Huyện Bảo Lạc",
@@ -218,8 +217,8 @@
       urgentLabel: "",
       featured: false,
       urgent: false,
-      image: "assets/images/project-bao-lac.svg",
-      imageAlt: "Khung ảnh giữ chỗ 640x360 tỷ lệ 16:9: Điểm trường Bản Khuổi Khon, Cao Bằng",
+      image: "assets/images/project-bao-lac.jpeg",
+      imageAlt: "Điểm trường Bản Khuổi Khon, huyện Bảo Lạc, Cao Bằng",
       raised: 295000000,
       target: 295000000,
       donorsCount: 178,
@@ -291,5 +290,13 @@
       badgeLabel: badgeLabel,
       isUrgentBadge: isUrgentBadge
     };
+  };
+
+  /* Lọc danh sách công trình chưa đạt 100% mục tiêu (dùng chung cho pages/donate.html) */
+  NVC.getOpenFundraisingProjects = function () {
+    return NVC.projects.filter(function (project) {
+      const progress = NVC.getProjectProgress(project);
+      return progress.raised < progress.target;
+    });
   };
 })();
