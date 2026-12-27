@@ -169,7 +169,7 @@
     const imgUrl = NVC.resolvePath(project.image);
     const locationPill = project.shortLocation || project.province;
     const subtitleText =
-      project.district + " • " + project.students + " học sinh";
+      project.district + " • " + project.students + " học sinh qua cầu";
 
     return (
       '<article class="card" data-project-card="' +

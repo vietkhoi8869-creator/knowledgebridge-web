@@ -1,5 +1,5 @@
 # QUY TẮC THIẾT KẾ & KỸ THUẬT CỐ ĐỊNH — DỰ ÁN "KNOWLEDGEBRIDGE"
-> Quỹ xây trường thiện nguyện KnowledgeBridge (tên cũ: Nắng Vùng Cao). Tài liệu khóa chuẩn sau khi hoàn thành Chặng A. Mọi công việc ở Chặng B, Chặng C và sửa lỗi về sau BẮT BUỘC tuân thủ 100%, tuyệt đối không quay lại bảng màu xanh lam-cam, phong cách nền đen Editorial hay thuần đen trắng cũ.
+> Quỹ xây cầu dân sinh thiện nguyện KnowledgeBridge — Nhịp cầu Tri thức (tên cũ: Nắng Vùng Cao). Tài liệu khóa chuẩn sau khi hoàn thành Chặng A. Mọi công việc ở Chặng B, Chặng C và sửa lỗi về sau BẮT BUỘC tuân thủ 100%, tuyệt đối không quay lại bảng màu xanh lam-cam, phong cách nền đen Editorial hay thuần đen trắng cũ.
 
 ## 1. Kiến trúc Kỹ thuật & Khả năng tương thích
 - **Stack bắt buộc:** Thuần HTML5, CSS3, JavaScript ES6+ tĩnh. TUYỆT ĐỐI KHÔNG dùng Tailwind, Bootstrap, React, Vite hay bất kỳ công cụ build nào.
@@ -44,11 +44,11 @@ Tuyệt đối không phát sinh màu nguyên thủy thứ 6. Mọi màu phụ/v
     2. `Công trình` (KHÔNG mũi tên, KHÔNG dropdown — bấm thẳng sang `pages/projects.html`).
     3. `Tài chính` (KHÔNG mũi tên, KHÔNG dropdown — liên kết trực tiếp sang `pages/finance.html` từ trang chủ hoặc `./finance.html` từ `pages/`).
     4. `Tin tức` (liên kết thẳng `pages/news.html`).
-  - Phải: Nút Kính lúp tròn `44x44px` có `title="Tìm kiếm điểm trường"` và `aria-label="Tìm kiếm điểm trường"`, trỏ thẳng sang `pages/projects.html?focus=search` (từ `index.html`) hoặc `./projects.html?focus=search` (từ `pages/`) + liên kết Đăng nhập (`./pages/login.html` hoặc `./login.html`, chuyển thành nút tài khoản khi đã đăng nhập) + nút CTA viên thuốc `Quyên góp ngay` (`#167E4D`, chữ `#FFFFFF`, trỏ `./pages/donate.html` hoặc `./donate.html`). Trang `pages/projects.html` chỉ tìm kiếm và lọc đối tượng Công trình (không trộn Tin tức để giữ nhất quán schema dữ liệu và bộ lọc).
+  - Phải: Nút Kính lúp tròn `44x44px` có `title="Tìm kiếm công trình cầu"` và `aria-label="Tìm kiếm công trình cầu"`, trỏ thẳng sang `pages/projects.html?focus=search` (từ `index.html`) hoặc `./projects.html?focus=search` (từ `pages/`) + liên kết Đăng nhập (`./pages/login.html` hoặc `./login.html`, chuyển thành nút tài khoản khi đã đăng nhập) + nút CTA viên thuốc `Quyên góp ngay` (`#167E4D`, chữ `#FFFFFF`, trỏ `./pages/donate.html` hoặc `./donate.html`). Trang `pages/projects.html` chỉ tìm kiếm và lọc đối tượng Công trình cầu (không trộn Tin tức để giữ nhất quán schema dữ liệu và bộ lọc).
 - **Quy tắc Dropdown:**
   - Header chỉ còn duy nhất **1 dropdown** (`Về chúng tôi`), mở xuôi trái sang phải (`left: 0; right: auto`), dạng overlay `position: absolute` (không đẩy `<main>`).
 - **Luồng quyên góp 2 cửa vào đồng nhất (Single Source of Truth qua `window.NVC`):**
-  - Cửa vào 1: Nút CTA `Quyên góp ngay` trên Header và Hero -> `pages/donate.html` (biểu mẫu 1 cột chọn điểm trường chưa đạt 100%, chuyển sang Biên nhận tại chỗ).
+  - Cửa vào 1: Nút CTA `Quyên góp ngay` trên Header và Hero -> `pages/donate.html` (biểu mẫu 1 cột chọn công trình cầu chưa đạt 100%, chuyển sang Biên nhận tại chỗ).
   - Cửa vào 2: Nút `Quyên góp ngay` trên trang chi tiết `pages/project-detail.html` -> hộp thoại `<dialog class="donate-modal">` 2 trạng thái (Biểu mẫu → Biên nhận tại chỗ).
   - Cả hai cửa vào dùng chung `NVC.generateNextTxCode()`, `NVC.recordDonation()`, `NVC.initDonationForm()` và `NVC.getProjectProgress()` để bảo đảm mã `KB2601xx`, số tiền và bảng sao kê đồng nhất tuyệt đối.
   - Khung thẻ trắng `#FFFFFF`, `border-radius: 16px`, bóng mềm; nhãn nhóm tách bằng `<p class="subnav-label" aria-hidden="true">` đặt ngoài `<ul aria-label="...">` (mỗi dòng cao >= `44px`).
@@ -62,7 +62,7 @@ Tuyệt đối không phát sinh màu nguyên thủy thứ 6. Mọi màu phụ/v
   2. *Thông tin tổ chức:* Địa chỉ trụ sở + Tài khoản thụ hưởng duy nhất (`1900 8868 2026 — Vietcombank`, 0% phí trung gian).
   3. *Khám phá:* Đúng 4 trang công khai (`Về chúng tôi`, `Danh sách công trình`, `Tài chính minh bạch`, `Tin tức & Báo chí`) — không lặp tài khoản/đăng nhập, bỏ liên kết `Liên hệ ban điều phối` và không dùng `pages/sitemap.html`.
   4. *Liên hệ:* Email (`mailto:lienhe@knowledgebridge.org.vn`), Điện thoại (`tel:02438889999`), Cộng đồng (`Fanpage KnowledgeBridge`) kèm icon SVG mảnh inline.
-  Dải đáy chỉ giữ 1 dòng bản quyền gọn `© 2026 Quỹ xây trường thiện nguyện KnowledgeBridge.`.
+  Dải đáy chỉ giữ 1 dòng bản quyền gọn `© 2026 Quỹ xây cầu dân sinh KnowledgeBridge.`.
 - **Phân biệt Thu / Chi trên bảng sao kê (`pages/finance.html`):** Phân biệt bằng sắc độ trong 5 màu gốc & dấu toán học (TUYỆT ĐỐI KHÔNG dùng màu đỏ hay cam):
   - *Khoản thu (`'in'`):* số tiền chữ `#167E4D` đậm kèm dấu `+`, nhãn nền `rgba(22, 126, 77, 0.10)` chữ `#167E4D`.
   - *Khoản chi giải ngân (`'out'`):* số tiền chữ `#16241D` đậm kèm dấu `-`, nhãn nền `#F8F6F0` viền mảnh `#0E3B26` (`1px solid var(--color-forest-900)`).

@@ -37,7 +37,7 @@
   text-wrap: normal;
 }
 
-/* Cố định ngắt dòng chuẩn tiếng Việt: "Góp gạch xây trường," / "ươm mầm tri thức vùng cao" */
+/* Cố định ngắt dòng chuẩn tiếng Việt: "Nối nhịp cầu mới," / "mở lối tri thức vùng cao" */
 .hero__title-line {
   display: block;
 }
