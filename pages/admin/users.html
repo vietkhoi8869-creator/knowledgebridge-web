@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý người dùng - KnowledgeBridge Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/png" href="../../assets/images/logo-mark.png" />
+    <script defer src="../../js/auth.js"></script>
+    <script defer src="js/admin-auth.js"></script>
+  </head>
+  <body data-root="../..">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">
+          <img
+            src="../../assets/images/logo-mark.png"
+            alt="KnowledgeBridge Logo"
+            class="brand-logo"
+          />
+          <span class="brand-name"
+            >Knowledge<span class="green">Bridge</span></span
+          >
+          <span class="badge-admin">Admin</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="funds.html">Quản lý quỹ</a>
+          <a href="index.html">Quản lý công trình</a>
+          <a href="users.html" class="active">Quản lý người dùng</a>
+        </nav>
+
+        <a href="profile.html" class="nav-user">
+          <img
+            src="../../assets/images/founder-avatar.webp"
+            alt="Nguyễn Quang Minh"
+            class="avatar"
+          />
+          <span class="user-name">Nguyễn Quang Minh</span>
+        </a>
+      </div>
+    </header>
+
+    <main class="main container">
+      <div class="header-row">
+        <div>
+          <h1 class="page-title">QUẢN LÝ TÀI KHOẢN</h1>
+        </div>
+        <a href="#add-modal" class="btn btn-primary">+ Thêm người dùng</a>
+      </div>
+
+      <section class="stats-strip">
+        <div class="stat-item">
+          <span class="stat-num font-mono">24</span>
+          <span class="muted small">Tổng tài khoản</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num font-mono">2</span>
+          <span class="muted small">Quản trị viên</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num font-mono green">21</span>
+          <span class="muted small">Đang hoạt động</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num font-mono text-danger">1</span>
+          <span class="muted small">Đã bị khóa</span>
+        </div>
+      </section>
+
+      <div class="toolbar-row">
+        <input
+          type="search"
+          class="input-pill user-search"
+          placeholder="Tìm tên, email hoặc số điện thoại..."
+        />
+        <select class="input-pill filter-select">
+          <option>Tất cả vai trò</option>
+          <option>Admin</option>
+          <option>Nhà hảo tâm</option>
+        </select>
+        <select class="input-pill filter-select">
+          <option>Tất cả trạng thái</option>
+          <option>Hoạt động</option>
+          <option>Đã khóa</option>
+        </select>
+      </div>
+
+      <div class="card table-card">
+        <table class="users-table">
+          <thead>
+            <tr>
+              <th>Người dùng</th>
+              <th>Email / Số điện thoại</th>
+              <th>Vai trò</th>
+              <th>Trạng thái</th>
+              <th class="right">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="project-cell">
+                  <span class="user-initials initials-admin">QM</span>
+                  <div>
+                    <div class="project-name">Nguyễn Quang Minh</div>
+                    <div class="muted small font-mono">Tham gia 05/01/2026</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div>minh.nq@knowledgebridge.vn</div>
+                <div class="muted small font-mono">0912 345 678</div>
+              </td>
+              <td><span class="badge bg-fund">Admin</span></td>
+              <td>
+                <span class="badge bg-fund"
+                  ><span class="dot"></span>Hoạt động</span
+                >
+              </td>
+              <td class="right">
+                <a href="#edit-modal" class="btn btn-sm">Sửa</a>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="project-cell">
+                  <span class="user-initials initials-admin">MH</span>
+                  <div>
+                    <div class="project-name">Nguyễn Minh Hoàn</div>
+                    <div class="muted small font-mono">Tham gia 10/01/2026</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div>hoan.nm@knowledgebridge.vn</div>
+                <div class="muted small font-mono">0918 662 410</div>
+              </td>
+              <td><span class="badge bg-fund">Admin</span></td>
+              <td>
+                <span class="badge bg-fund"
+                  ><span class="dot"></span>Hoạt động</span
+                >
+              </td>
+              <td class="right">
+                <a href="#edit-modal" class="btn btn-sm">Sửa</a>
+
+                <button class="btn btn-sm btn-lock">Khóa</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="project-cell">
+                  <span class="user-initials">HA</span>
+                  <div>
+                    <div class="project-name">Trần Hà Anh</div>
+                    <div class="muted small font-mono">Tham gia 18/03/2026</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div>haanh.tran@gmail.com</div>
+                <div class="muted small font-mono">0987 654 321</div>
+              </td>
+              <td><span class="badge bg-hide">Nhà hảo tâm</span></td>
+              <td>
+                <span class="badge bg-fund"
+                  ><span class="dot"></span>Hoạt động</span
+                >
+              </td>
+              <td class="right">
+                <a href="#edit-modal" class="btn btn-sm">Sửa</a>
+
+                <button class="btn btn-sm btn-lock">Khóa</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="project-cell">
+                  <span class="user-initials">HN</span>
+                  <div>
+                    <div class="project-name">Lê Hoàng Nam</div>
+                    <div class="muted small font-mono">Tham gia 22/05/2026</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div>nam.le@gmail.com</div>
+                <div class="muted small font-mono">0904 112 233</div>
+              </td>
+              <td><span class="badge bg-hide">Nhà hảo tâm</span></td>
+              <td>
+                <span class="badge bg-fund"
+                  ><span class="dot"></span>Hoạt động</span
+                >
+              </td>
+              <td class="right">
+                <a href="#edit-modal" class="btn btn-sm">Sửa</a>
+
+                <button class="btn btn-sm btn-lock">Khóa</button>
+              </td>
+            </tr>
+
+            <tr>
+              <td>
+                <div class="project-cell">
+                  <span class="user-initials">TT</span>
+                  <div>
+                    <div class="project-name">Phạm Thu Trang</div>
+                    <div class="muted small font-mono">Tham gia 14/08/2026</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div>thutrang.p@gmail.com</div>
+                <div class="muted small font-mono">0978 223 344</div>
+              </td>
+              <td><span class="badge bg-hide">Nhà hảo tâm</span></td>
+              <td>
+                <span class="badge bg-fund"
+                  ><span class="dot"></span>Hoạt động</span
+                >
+              </td>
+              <td class="right">
+                <a href="#edit-modal" class="btn btn-sm">Sửa</a>
+
+                <button class="btn btn-sm btn-lock">Khóa</button>
+              </td>
+            </tr>
+
+            <tr class="row-hidden">
+              <td>
+                <div class="project-cell">
+                  <span class="user-initials">MQ</span>
+                  <div>
+                    <div class="project-name">Đỗ Minh Quân</div>
+                    <div class="muted small font-mono">Tham gia 03/10/2026</div>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <div>quan.dm@gmail.com</div>
+                <div class="muted small font-mono">0933 889 900</div>
+              </td>
+              <td><span class="badge bg-hide">Nhà hảo tâm</span></td>
+              <td>
+                <span class="badge bg-danger"
+                  ><span class="dot"></span>Đã khóa</span
+                >
+              </td>
+              <td class="right">
+                <a href="#edit-modal" class="btn btn-sm">Sửa</a>
+
+                <button class="btn btn-sm btn-unlock">Mở khóa</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="table-footer">
+        <span class="muted small">Hiển thị 6 / 24 tài khoản</span>
+        <nav class="pagination" aria-label="Phân trang">
+          <a href="#prev" class="muted">← Trước</a>
+          <div class="page-numbers font-mono">
+            <a href="#page-1" class="page-active">1</a>
+            <a href="#page-2" class="muted">2</a>
+            <a href="#page-3" class="muted">3</a>
+            <a href="#page-4" class="muted">4</a>
+          </div>
+          <a href="#next">Sau →</a>
+        </nav>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-about">
+            <div class="footer-brand">
+              <img src="../../assets/images/logo-mark.png" alt="Logo" class="footer-logo" />
+              <span class="brand-name">KnowledgeBridge</span>
+              <span
+                class="badge-admin"
+                style="
+                  background: transparent;
+                  color: #c6d5cd;
+                  border: 1px solid #26533e;
+                "
+                >Admin</span
+              >
+            </div>
+            <p class="dark-muted">
+              Cổng quản trị nội bộ dành cho đội ngũ điều phối dự án xây cầu
+              KnowledgeBridge Vietnam.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Phân hệ</h3>
+            <ul class="footer-links">
+              <li><a href="funds.html">Quản lý quỹ</a></li>
+              <li><a href="index.html">Quản lý công trình</a></li>
+              <li><a href="users.html">Quản lý người dùng</a></li>
+              <li><a href="../../index.html">← Trang công khai</a></li>
+              <li><a href="../../index.html" data-admin-logout>Đăng xuất</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Hỗ trợ</h3>
+            <ul class="footer-links">
+              <li><a href="#">Hướng dẫn quản trị</a></li>
+              <li><a href="#">Hỗ trợ kỹ thuật</a></li>
+              <li>admin@knowledgebridge.vn</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- add -->
+    <div id="add-modal" class="modal-bg">
+      <form class="modal-box card">
+        <h3>Thêm người dùng</h3>
+
+        <div class="form-row">
+          <label for="add-name">Họ và tên:</label>
+          <input
+            type="text"
+            id="add-name"
+            class="form-input"
+            placeholder="Nhập họ và tên"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="add-email">Email:</label>
+          <input
+            type="email"
+            id="add-email"
+            class="form-input"
+            placeholder="Nhập email"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="add-phone">Số điện thoại:</label>
+          <input
+            type="tel"
+            id="add-phone"
+            class="form-input"
+            placeholder="Nhập số điện thoại"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="add-role">Vai trò:</label>
+          <select id="add-role" class="form-input">
+            <option>Nhà hảo tâm</option>
+            <option>Admin</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" class="btn btn-sm">Hủy</a>
+          <button type="submit" class="btn btn-sm btn-primary">Thêm</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- edit -->
+    <div id="edit-modal" class="modal-bg">
+      <form class="modal-box card">
+        <h3>Sửa thông tin</h3>
+
+        <div class="form-row">
+          <label for="edit-name">Họ và tên:</label>
+          <input
+            type="text"
+            id="edit-name"
+            class="form-input"
+            value="Trần Hà Anh"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="edit-email">Email:</label>
+          <input
+            type="email"
+            id="edit-email"
+            class="form-input"
+            value="haanh.tran@gmail.com"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="edit-phone">Số điện thoại:</label>
+          <input
+            type="tel"
+            id="edit-phone"
+            class="form-input"
+            value="0987 654 321"
+            required
+          />
+        </div>
+
+        <div class="form-row">
+          <label for="edit-role">Vai trò:</label>
+          <select id="edit-role" class="form-input">
+            <option selected>Nhà hảo tâm</option>
+            <option>Admin</option>
+          </select>
+        </div>
+
+        <div class="modal-actions">
+          <a href="#" class="btn btn-sm">Hủy</a>
+          <button type="submit" class="btn btn-sm btn-primary">Lưu</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

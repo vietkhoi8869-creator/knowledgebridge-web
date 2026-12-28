@@ -40,11 +40,15 @@
   }
 
   function resolvePageUrl(pageName) {
-    return getRootPrefix() === "." ? "./pages/" + pageName : "./" + pageName;
+    const root = getRootPrefix();
+    if (root === ".") return "./pages/" + pageName;
+    if (root === "..") return "./" + pageName;
+    return root + "/pages/" + pageName;
   }
 
   function resolveHomeUrl() {
-    return getRootPrefix() === "." ? "./index.html" : "../index.html";
+    const root = getRootPrefix();
+    return root === "." ? "./index.html" : root + "/index.html";
   }
 
   function getDashboardUrl(role) {
@@ -250,10 +254,6 @@
     const authLinks = document.querySelectorAll("[data-auth-link]");
     if (!authLinks.length) return;
 
-    document.querySelectorAll("[data-auth-logout]").forEach(function (btn) {
-      btn.remove();
-    });
-
     const session = getSession();
     const loginHref = buildLoginHrefWithNext();
 
@@ -281,20 +281,6 @@
 
         link.appendChild(avatarSpan);
         link.appendChild(nameSpan);
-
-        const logoutBtn = document.createElement("button");
-        logoutBtn.type = "button";
-        logoutBtn.setAttribute("data-auth-logout", "");
-        logoutBtn.className = isMobileDrawer
-          ? "btn btn-outline header-logout-btn--mobile"
-          : "header-logout-btn";
-        logoutBtn.textContent = "Đăng xuất";
-        logoutBtn.setAttribute("aria-label", "Đăng xuất khỏi tài khoản " + session.shortName);
-        logoutBtn.addEventListener("click", function () {
-          logout();
-        });
-
-        link.insertAdjacentElement("afterend", logoutBtn);
       } else {
         link.setAttribute("href", loginHref);
         link.classList.remove("is-authenticated");

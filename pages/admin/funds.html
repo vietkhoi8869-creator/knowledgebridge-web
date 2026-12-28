@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý quỹ &amp; Giải ngân — KnowledgeBridge Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/admin-extra.css" />
+    <link rel="icon" type="image/png" href="../../assets/images/logo-mark.png" />
+    <script defer src="../../js/auth.js"></script>
+    <script defer src="js/admin-auth.js"></script>
+  </head>
+  <body data-root="../..">
+    <header class="nav">
+      <div class="wrap nav-in">
+        <a href="funds.html" class="brand">
+          <img src="../../assets/images/logo-mark.png" alt="KnowledgeBridge" />
+          <span>Knowledge<span class="green">Bridge</span></span>
+          <span class="tag">Admin</span>
+        </a>
+        <nav class="links">
+          <a href="funds.html" class="on">Quản lý quỹ</a>
+          <a href="index.html">Quản lý công trình</a>
+          <a href="users.html">Quản lý người dùng</a>
+        </nav>
+        <!-- 00b: Dropdown Tài khoản Admin (HTML <details>, 0 JS) -->
+        <details class="menu">
+          <summary>
+            <img src="../../assets/images/founder-avatar.webp" alt="Nguyễn Quang Minh" class="av" />
+            <span>Nguyễn Quang Minh</span>
+            <img src="icons/chevron.svg" width="14" height="14" alt="" />
+          </summary>
+          <div class="drop">
+            <div class="drop-hd">
+              <b>Nguyễn Quang Minh</b>
+              <span class="mono">admin@knowledgebridge.org.vn</span>
+              <span class="pill p-ok">Quản trị viên (QTV)</span>
+            </div>
+            <a href="profile.html" class="drop-a"><img src="icons/user.svg" width="15" height="15" alt="" />Hồ sơ cá nhân</a>
+            <div class="drop-hr"></div>
+            <a href="../../index.html" class="drop-a red" data-admin-logout><img src="icons/logout.svg" width="15" height="15" alt="" />Đăng xuất</a>
+          </div>
+        </details>
+      </div>
+    </header>
+
+    <main class="wrap main">
+      <div class="row-hd">
+        <div>
+          <h1 class="h1">QUẢN LÝ QUỸ &amp; GIẢI NGÂN</h1>
+          <p class="muted">Đối soát sao kê theo mã công trình, phê duyệt lệnh chi kèm chứng từ và quản lý báo cáo kiểm toán PDF.</p>
+        </div>
+        <div class="btns">
+          <a href="#" class="btn">Xuất sao kê CSV</a>
+          <a href="#tao-phieu" class="btn btn-p">+ Tạo phiếu giải ngân</a>
+        </div>
+      </div>
+
+      <section class="kpi4">
+        <div class="kpi"><small>TỔNG THU ĐỢT 2026</small><strong class="green">+1.160.500.000 đ</strong><span class="muted sm">18 khoản thu đã khớp mã dự án</span></div>
+        <div class="kpi"><small>TỔNG CHI GIẢI NGÂN</small><strong>-730.000.000 đ</strong><span class="muted sm">6 phiếu chi đính kèm chứng từ PDF</span></div>
+        <div class="kpi hl-g"><small>SỐ DƯ QUỸ KHẢ DỤNG</small><strong>430.500.000 đ</strong><span class="muted sm">VCB 1900 8868 2026 • 0% phí</span></div>
+        <div class="kpi hl-w"><small>CHỜ ĐỐI SOÁT</small><strong class="warn">1 giao dịch</strong><span class="muted sm">+5.000.000 đ cần kiểm tra CK</span></div>
+      </section>
+
+      <div class="tabs">
+        <a href="#" class="tab on">Tất cả <i>24</i></a>
+        <a href="#modal-02b" class="tab">Chờ duyệt <i class="p-warn">1</i></a>
+        <a href="#" class="tab">Khoản thu <i>18</i></a>
+        <a href="#" class="tab">Chi giải ngân <i>6</i></a>
+      </div>
+
+      <div class="bar">
+        <input type="search" class="inp grow" placeholder="Tìm mã GD, tên đối tác, nội dung CK..." />
+        <select class="inp"><option>Công trình: Tất cả (6)</option><option>Cầu Bản Mèo</option><option>Cầu Pà Cò</option></select>
+        <select class="inp"><option>Kỳ: Tháng 12/2026</option><option>Quý 4/2026</option></select>
+        <a href="funds.html" class="muted">Đặt lại</a>
+      </div>
+
+      <div class="card tbl-card">
+        <table>
+          <thead>
+            <tr><th>Mã GD / Ngày</th><th>Công trình</th><th>Đối tác &amp; Nội dung CK</th><th>Loại</th><th class="right">Số tiền (VNĐ)</th><th>Trạng thái</th><th class="right">Thao tác</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b class="mono">KB260125</b><div class="muted sm mono">24/12/2026</div></td>
+              <td><b class="green mono">KB-2026-014</b><div class="muted sm">Cầu Bản Mèo • Sơn La</div></td>
+              <td><b>Phạm Hoàng Nam</b><div class="muted sm">VCB Ref 88421 • "KB-2026-014 ung ho cau Ban Meo"</div></td>
+              <td><span class="pill p-ok">Thu</span></td>
+              <td class="right mono green"><b>+5.000.000 đ</b></td>
+              <td><span class="pill p-warn"><span class="dot"></span>Chờ duyệt</span></td>
+              <td class="right"><a href="#modal-02b" class="btn btn-sm btn-soft">Đối soát</a></td>
+            </tr>
+            <tr>
+              <td><b class="mono">KB260124</b><div class="muted sm mono">22/12/2026</div></td>
+              <td><b class="green mono">KB-2026-014</b><div class="muted sm">Cầu Bản Mèo • Sơn La</div></td>
+              <td><b>Công ty Giải pháp Số Việt</b><div class="muted sm">Tài trợ đợt 2 vật liệu thép &amp; lan can cầu</div></td>
+              <td><span class="pill p-ok">Thu</span></td>
+              <td class="right mono green"><b>+40.000.000 đ</b></td>
+              <td><span class="pill p-ok">Đã công khai</span></td>
+              <td class="right"><a href="project-detail.html" class="btn btn-sm">Dự án</a></td>
+            </tr>
+            <tr>
+              <td><b class="mono">KB260119</b><div class="muted sm mono">18/12/2026</div></td>
+              <td><b class="green mono">KB-2026-011</b><div class="muted sm">Cầu Pà Cò • Hòa Bình</div></td>
+              <td><b>Công ty Xây dựng Hòa Bình</b><div class="muted sm">Giải ngân đợt 2: đổ dầm bê tông &amp; mặt cầu</div></td>
+              <td><span class="pill p-mut">Chi</span></td>
+              <td class="right mono"><b>-75.000.000 đ</b></td>
+              <td><span class="pill p-ok">Đã giải ngân</span></td>
+              <td class="right"><a href="../../assets/docs/bao-cao-kiem-toan-quy-1-2026.pdf" target="_blank" rel="noopener" class="btn btn-sm"><img src="icons/doc.svg" width="12" height="12" alt="" />Xem PDF</a></td>
+            </tr>
+            <tr>
+              <td><b class="mono">KB260114</b><div class="muted sm mono">12/12/2026</div></td>
+              <td><b class="green mono">KB-2026-009</b><div class="muted sm">Cầu Suối Nậm • Yên Bái</div></td>
+              <td><b>UBND Xã &amp; Ban Nghiệm thu</b><div class="muted sm">Quyết toán đợt cuối sau bàn giao công trình</div></td>
+              <td><span class="pill p-mut">Chi</span></td>
+              <td class="right mono"><b>-90.000.000 đ</b></td>
+              <td><span class="pill p-ok">Đã quyết toán</span></td>
+              <td class="right"><a href="../../assets/docs/bao-cao-kiem-toan-quy-1-2026.pdf" target="_blank" rel="noopener" class="btn btn-sm"><img src="icons/doc.svg" width="12" height="12" alt="" />Xem PDF</a></td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="tbl-ft">
+          <span>Hiển thị <b>1–4</b> trên <b>24</b> giao dịch khớp bộ lọc</span>
+          <div class="btns"><a href="#" class="btn btn-sm">← Trước</a><span>Trang <b>1</b> / 6</span><a href="#" class="btn btn-sm">Sau →</a></div>
+        </div>
+      </div>
+
+      <section id="tao-phieu" class="card">
+        <h2 class="h2">Tạo phiếu giải ngân &amp; Đính kèm chứng từ PDF</h2>
+        <form action="#modal-02c">
+          <div class="grid2">
+            <div class="f"><label>Chọn công trình giải ngân *</label><select><option>KB-2026-014 — Cầu Bản Mèo (Sơn La)</option><option>KB-2026-011 — Cầu Pà Cò (Hòa Bình)</option></select></div>
+            <div class="f"><label>Hạng mục / Đợt giải ngân *</label><input type="text" value="Đợt 1: Vật liệu móng &amp; mố cầu" /></div>
+          </div>
+          <div class="limit-bar">
+            <b>Hạn mức dự án KB-2026-014 (Cầu Bản Mèo):</b>
+            <span class="mono">Đã thu: <b>160.000.000 đ</b> • Đã chi: <b>0 đ</b> • Khả dụng tối đa: <b class="green">160.000.000 đ</b></span>
+          </div>
+          <div class="grid2">
+            <div class="f"><label>Số tiền giải ngân (VNĐ) *</label><input type="text" class="mono" value="60.000.000" /></div>
+            <div class="f"><label>Đơn vị thụ hưởng / Nhà thầu *</label><input type="text" value="Công ty TNHH Xây lắp Sơn La" /></div>
+            <div class="f"><label>Số tài khoản &amp; Ngân hàng thụ hưởng *</label><input type="text" class="mono" value="0451 0003 88219 — Vietcombank CN Sơn La" /></div>
+            <div class="f">
+              <label>Chứng từ hóa đơn / Biên bản nghiệm thu *</label>
+              <label class="upload"><b>Tải chứng từ PDF / JPG lên</b><div class="muted sm">Định dạng PDF, JPG, PNG • Tối đa 10MB • Bắt buộc để công khai</div><input type="file" hidden /></label>
+            </div>
+          </div>
+          <div class="f">
+            <label>Nội dung hiển thị công khai trên bảng sao kê *</label>
+            <textarea rows="2">Giải ngân đợt 1 dự án Cầu Bản Mèo (KB-2026-014): mua xi măng, thép và thi công 2 mố cầu theo biên bản nghiệm thu ngày 27/12/2026.</textarea>
+          </div>
+          <div class="m-act">
+            <button type="reset" class="btn">Hủy</button>
+            <a href="#modal-02c" class="btn btn-p">Xem trước &amp; Phê duyệt chi →</a>
+          </div>
+        </form>
+      </section>
+
+      <section class="card">
+        <div class="row-hd" style="margin-bottom:16px">
+          <div>
+            <h2 class="h2" style="margin-bottom:4px">Báo cáo kiểm toán định kỳ PDF</h2>
+            <p class="muted">Các tệp báo cáo này được hiển thị trực tiếp cho nhà hảo tâm tải về tại trang Tài chính công khai.</p>
+          </div>
+          <a href="#" class="btn btn-sm">+ Đăng báo cáo kỳ mới</a>
+        </div>
+        <div class="grid2">
+          <div class="rep">
+            <div class="row-hd" style="margin-bottom:0"><b>Báo cáo tài chính năm 2025</b><span class="pill p-ok">Công khai</span></div>
+            <div class="muted sm">Kỳ: 01/01/2025 – 31/12/2025 • Đã xuất bản</div>
+            <div class="rep-nums mono"><span>Thu: <b class="green">+2,48 tỷ</b></span><span>Chi: <b>-2,195 tỷ</b></span><span>Dư: <b>285 triệu</b></span></div>
+            <div class="btns"><a href="../../assets/docs/bao-cao-tai-chinh-nam-2025.pdf" target="_blank" rel="noopener" class="btn btn-sm"><img src="icons/doc.svg" width="12" height="12" alt="" />Xem PDF</a><a href="#" class="btn btn-sm">Thay tệp</a></div>
+          </div>
+          <div class="rep">
+            <div class="row-hd" style="margin-bottom:0"><b>Báo cáo kiểm toán Quý 1 / 2026</b><span class="pill p-ok">Công khai</span></div>
+            <div class="muted sm">Kỳ: 01/01/2026 – 31/03/2026 • Đã xuất bản</div>
+            <div class="rep-nums mono"><span>Thu: <b class="green">+480 triệu</b></span><span>Chi: <b>-260 triệu</b></span><span>Dư: <b>505 triệu</b></span></div>
+            <div class="btns"><a href="../../assets/docs/bao-cao-kiem-toan-quy-1-2026.pdf" target="_blank" rel="noopener" class="btn btn-sm"><img src="icons/doc.svg" width="12" height="12" alt="" />Xem PDF</a><a href="#" class="btn btn-sm">Thay tệp</a></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap foot-g">
+        <div>
+          <div class="brand"><img src="../../assets/images/logo-mark.png" class="f-logo" alt="Logo" />KnowledgeBridge <span class="tag" style="background:none;color:#c6d5cd;border:1px solid #26533e">Admin</span></div>
+          <p class="foot-p">Cổng quản trị nội bộ dành cho đội ngũ điều phối dự án xây cầu KnowledgeBridge Vietnam.</p>
+        </div>
+        <div><h3>Phân hệ</h3><ul><li><a href="funds.html">Quản lý quỹ</a></li><li><a href="index.html">Quản lý công trình</a></li><li><a href="users.html">Quản lý người dùng</a></li><li><a href="../../index.html">← Trang công khai</a></li></ul></div>
+        <div><h3>Hỗ trợ</h3><ul><li><a href="#">Hướng dẫn quản trị</a></li><li><a href="#">Hỗ trợ kỹ thuật</a></li><li>admin@knowledgebridge.org.vn</li></ul></div>
+      </div>
+    </footer>
+
+    <!-- 02b: Modal Đối soát khoản thu -->
+    <div id="modal-02b" class="modal">
+      <div class="mbox">
+        <div class="m-top"><span class="pill p-warn">Đối soát giao dịch chờ duyệt</span><a href="#" class="xbtn" aria-label="Đóng">×</a></div>
+        <h2 class="h2">Kiểm tra &amp; Duyệt khoản thu KB260125</h2>
+        <p class="muted">Đối chiếu khớp thông tin sao kê ngân hàng Vietcombank trước khi cộng vào tiến độ công trình và công khai lên trang Tài chính.</p>
+        <div class="kv">
+          <div class="kv-r"><span>Mã tham chiếu NH</span><b class="mono">VCB.241226.88421</b></div>
+          <div class="kv-r"><span>Nhà hảo tâm</span><b class="mono">Phạm Hoàng Nam</b></div>
+          <div class="kv-r"><span>Công trình nhận</span><b class="mono">KB-2026-014 • Cầu Bản Mèo</b></div>
+          <div class="kv-r"><span>Nội dung chuyển khoản</span><b class="mono">"KB-2026-014 ung ho cau Ban Meo"</b></div>
+          <div class="kv-r"><span>Số tiền ghi có</span><b class="mono green">+5.000.000 đ</b></div>
+        </div>
+        <div class="note">✓ Đã kiểm tra khớp STK thụ hưởng 1900 8868 2026. Sau khi duyệt, tiến độ Cầu Bản Mèo sẽ tăng từ 160.000.000 đ lên 165.000.000 đ.</div>
+        <div class="m-act">
+          <a href="#" class="btn btn-od">Từ chối / Gắn cờ</a>
+          <a href="#" class="btn btn-p">Xác nhận &amp; Công khai sao kê</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 02c: Modal Phê duyệt giải ngân -->
+    <div id="modal-02c" class="modal">
+      <div class="mbox">
+        <div class="m-top"><span class="pill p-ok">Bước 2/2 • Xem trước phiếu chi</span><a href="#" class="xbtn" aria-label="Đóng">×</a></div>
+        <h2 class="h2">Xác nhận lệnh giải ngân &amp; Công khai</h2>
+        <p class="muted">Kiểm tra lại thông tin giải ngân và chứng từ đính kèm trước khi ghi nhận vào bảng sao kê minh bạch công khai.</p>
+        <div class="kv">
+          <div class="kv-r"><span>Công trình</span><b class="mono">KB-2026-014 • Cầu Bản Mèo</b></div>
+          <div class="kv-r"><span>Đợt giải ngân</span><b class="mono">Đợt 1: Vật liệu móng &amp; mố cầu</b></div>
+          <div class="kv-r"><span>Số tiền chi</span><b class="mono">-60.000.000 đ</b></div>
+          <div class="kv-r"><span>Số dư dự án sau chi</span><b class="mono green">100.000.000 đ (Hợp lệ)</b></div>
+          <div class="kv-r"><span>Đơn vị nhận</span><b class="mono">Công ty TNHH Xây lắp Sơn La</b></div>
+          <div class="kv-r"><span>STK thụ hưởng</span><b class="mono">0451 0003 88219 — VCB Sơn La</b></div>
+          <div class="kv-r"><span>Chứng từ đính kèm</span><b class="mono">bien-ban-nghiem-thu-dot1.pdf (2.4 MB)</b></div>
+        </div>
+        <div class="note">Thao tác này sẽ ghi dấu vào Nhật ký quản trị (Audit Log) dưới tên Nguyễn Quang Minh và hiển thị dòng chi kèm nút tải PDF cho cộng đồng.</div>
+        <div class="m-act">
+          <a href="#" class="btn">Quay lại chỉnh sửa</a>
+          <a href="#" class="btn btn-p">Phê duyệt giải ngân</a>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

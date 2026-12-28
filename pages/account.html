@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hồ sơ Nhà hảo tâm — KnowledgeBridge</title>
+    <link rel="icon" type="image/png" href="../assets/images/logo-mark.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./admin/css/admin-extra.css" />
+    <script defer src="../js/auth.js"></script>
+    <script defer src="../js/data/projects.js"></script>
+    <script defer src="../js/data/finance.js"></script>
+  </head>
+  <body data-root="..">
+    <header class="nav">
+      <div class="wrap-lg nav-in">
+        <a href="../index.html" class="brand">
+          <img src="../assets/images/logo-mark.png" alt="KnowledgeBridge" />
+          <span>Knowledge<span class="green">Bridge</span></span>
+        </a>
+        <nav class="links">
+          <a href="./about.html">Về chúng tôi <img src="./admin/icons/caret.svg" width="12" height="12" alt="" /></a>
+          <a href="./projects.html">Công trình</a>
+          <a href="./finance.html">Tài chính</a>
+          <a href="./news.html">Tin tức</a>
+        </nav>
+        <div class="btns">
+          <a href="./projects.html?focus=search" class="icon-btn" aria-label="Tìm kiếm điểm cầu"><img src="./admin/icons/search.svg" width="16" height="16" alt="" /></a>
+          <details class="menu">
+            <summary class="btn btn-sm" style="padding:4px 12px 4px 5px">
+              <span class="av" style="width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;background:#e9f5ee;color:#0e3b26;font-size:11px;font-weight:600">VK</span>
+              <span>Việt Khôi</span>
+              <img src="./admin/icons/chevron.svg" width="13" height="13" alt="" />
+            </summary>
+            <div class="drop">
+              <div class="drop-hd">
+                <b>Nguyễn Việt Khôi</b>
+                <span class="mono">vietkhoi8869@gmail.com</span>
+                <span class="pill p-ok">Nhà hảo tâm</span>
+              </div>
+              <a href="./account.html" class="drop-a"><img src="./admin/icons/user.svg" width="15" height="15" alt="" />Hồ sơ cá nhân</a>
+              <div class="drop-hr"></div>
+              <a href="#modal-logout" class="drop-a red"><img src="./admin/icons/logout.svg" width="15" height="15" alt="" />Đăng xuất</a>
+            </div>
+          </details>
+          <a href="./donate.html" class="btn btn-p">Quyên góp ngay</a>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap main">
+      <a href="../index.html" class="muted" style="display:inline-block;margin-bottom:10px">← Quay lại trang chủ</a>
+      <div class="row-hd">
+        <h1 class="h1">HỒ SƠ NHÀ HẢO TÂM</h1>
+        <span class="pill p-ok">Tài khoản đã xác thực</span>
+      </div>
+
+      <div class="prof-grid">
+        <aside>
+          <div class="card prof-card">
+            <div class="prof-av" style="display:flex;align-items:center;justify-content:center;background:#e9f5ee;color:#0e3b26;font:600 28px 'Lora',serif">VK</div>
+            <h2 class="serif" style="font-size:18px;margin-bottom:4px">Nguyễn Việt Khôi</h2>
+            <p class="muted mono sm" style="margin-bottom:10px">vietkhoi8869@gmail.com</p>
+            <div style="margin-bottom:16px"><span class="pill p-ok"><span class="dot"></span>Nhà hảo tâm</span></div>
+            <a href="#modal-logout" class="btn btn-od btn-full">Đăng xuất tài khoản</a>
+          </div>
+          <div class="dark-box">
+            <p style="margin-top:0">Đóng góp của bạn năm 2026</p>
+            <p><span class="big" id="donor-total-amount">1.700.000 đ</span></p>
+            <p><span class="big" id="donor-project-count">3</span>cây cầu đồng hành</p>
+            <p><span class="big" id="donor-tx-count">3</span>lượt quyên góp đã khớp sao kê</p>
+            <p style="margin-top:14px">Tham gia từ: 12/03/2026</p>
+          </div>
+        </aside>
+
+        <section>
+          <h2 class="h2">Thông tin cá nhân</h2>
+          <div class="grid2">
+            <div class="line-f"><small>Họ và tên</small><div>Nguyễn Việt Khôi</div></div>
+            <div class="line-f"><small>Tên hiển thị trên sao kê</small><div>Nguyễn Việt Khôi</div></div>
+            <div class="line-f"><small>Email tài khoản</small><div class="mono">vietkhoi8869@gmail.com</div></div>
+            <div class="line-f"><small>Số điện thoại liên hệ</small><div class="mono">0986 420 886</div></div>
+          </div>
+          <div class="m-act" style="margin-bottom:32px">
+            <a href="#modal-edit" class="btn btn-p">Cập nhật hồ sơ</a>
+          </div>
+
+          <h2 class="h2" style="margin-bottom:4px">Lịch sử đóng góp gần đây</h2>
+          <p class="muted" style="margin-bottom:14px">Mọi khoản ủng hộ đều gắn mã giao dịch định danh để bạn đối chiếu trực tiếp trên bảng sao kê công khai.</p>
+
+          <div id="donor-history-list">
+            <div class="log">
+              <div><a href="./project-detail.html?id=lung-cu-ha-giang"><b>Cầu Bản Lô Lô Chải (KB-2026-01)</b></a><div class="muted">Mã GD: KB260125 • Đã khớp sao kê công khai</div></div>
+              <div class="right"><b class="mono green">+200.000 đ</b><div class="muted mono sm">27/12/2026</div></div>
+            </div>
+            <div class="log">
+              <div><a href="./project-detail.html?id=mu-cang-chai-yen-bai"><b>Cầu Dế Xu Phình (KB-2026-02)</b></a><div class="muted">Mã GD: KB260116 • Đã khớp sao kê công khai</div></div>
+              <div class="right"><b class="mono green">+1.000.000 đ</b><div class="muted mono sm">15/12/2026</div></div>
+            </div>
+            <div class="log">
+              <div><a href="./project-detail.html?id=nam-po-dien-bien"><b>Cầu Bản Huổi Thanh (KB-2026-03)</b></a><div class="muted">Mã GD: KB260108 • Đã khớp sao kê công khai</div></div>
+              <div class="right"><b class="mono green">+500.000 đ</b><div class="muted mono sm">02/12/2026</div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="foot">
+      <div class="wrap-lg">
+        <div class="foot-4">
+          <div>
+            <div class="brand"><img src="../assets/images/logo-mark.png" class="f-logo" alt="Logo" />KnowledgeBridge</div>
+            <p class="foot-p">Quỹ xây cầu dân sinh thiện nguyện kết nối cộng đồng dựng xây những cây cầu kiên cố cho trẻ em vùng cao.</p>
+            <p class="foot-p">Cam kết Mô hình 100%: toàn bộ tiền quyên góp được phân bổ trực tiếp cho công trình và công khai sao kê từng giao dịch.</p>
+          </div>
+          <div>
+            <h3>Thông tin tổ chức</h3>
+            <p class="foot-p"><b>Địa chỉ trụ sở:</b><br />Tầng 4, Tòa nhà Thiện Nguyện, Quận Cầu Giấy, Hà Nội.</p>
+            <p class="foot-p"><b>Tài khoản thụ hưởng duy nhất:</b><br />1900 8868 2026 — Vietcombank (Quỹ KnowledgeBridge), 0% phí trung gian.</p>
+          </div>
+          <div>
+            <h3>Khám phá</h3>
+            <ul>
+              <li><a href="./about.html">Về chúng tôi</a></li>
+              <li><a href="./projects.html">Danh sách công trình</a></li>
+              <li><a href="./finance.html">Tài chính minh bạch</a></li>
+              <li><a href="./news.html">Tin tức &amp; Báo chí</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Liên hệ</h3>
+            <ul>
+              <li><img src="./admin/icons/mail.svg" width="14" height="14" alt="" />lienhe@knowledgebridge.org.vn</li>
+              <li><img src="./admin/icons/phone.svg" width="14" height="14" alt="" />024 3888 9999</li>
+              <li><img src="./admin/icons/globe.svg" width="14" height="14" alt="" />Fanpage KnowledgeBridge</li>
+            </ul>
+          </div>
+        </div>
+        <div class="foot-b">© 2026 Quỹ xây cầu thiện nguyện KnowledgeBridge.</div>
+      </div>
+    </footer>
+
+    <!-- Modal 09a: Cập nhật hồ sơ nhà hảo tâm -->
+    <div id="modal-edit" class="modal">
+      <form class="mbox" action="#">
+        <div class="m-top"><span class="pill p-ok"><span class="dot"></span>Cập nhật hồ sơ</span><a href="#" class="xbtn" aria-label="Đóng">×</a></div>
+        <h2 class="h2">Cập nhật thông tin cá nhân</h2>
+        <p class="muted" style="margin-bottom:16px">Chỉnh sửa thông tin liên hệ, tên hiển thị trên sao kê và đổi mật khẩu tài khoản của bạn.</p>
+        <div class="grid2">
+          <div class="f"><label>Họ và tên *</label><input type="text" value="Nguyễn Việt Khôi" required /></div>
+          <div class="f"><label>Tên hiển thị sao kê *</label><input type="text" value="Nguyễn Việt Khôi" required /></div>
+          <div class="f"><label>Email tài khoản (Cố định)</label><input type="email" class="mono" value="vietkhoi8869@gmail.com" readonly /></div>
+          <div class="f"><label>Số điện thoại liên hệ *</label><input type="tel" class="mono" value="0986 420 886" required /></div>
+        </div>
+        <div class="demo-hd" style="text-align:left;margin:6px 0 12px;padding-top:12px">ĐỔI MẬT KHẨU (TÙY CHỌN)</div>
+        <div class="grid2">
+          <div class="f"><label>Mật khẩu hiện tại</label><input type="password" placeholder="Nhập mật khẩu hiện tại" /></div>
+          <div class="f"><label>Mật khẩu mới</label><input type="password" placeholder="Tối thiểu 8 ký tự, có chữ &amp; số" /></div>
+        </div>
+        <div class="note">✓ Bạn có thể để tên hiển thị là "Nhà hảo tâm ẩn danh" nếu muốn ẩn tên trên bảng sao kê công khai.</div>
+        <div class="m-act">
+          <a href="#" class="btn">Hủy</a>
+          <button type="submit" class="btn btn-p">Lưu thay đổi</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Modal 09b: Xác nhận đăng xuất -->
+    <div id="modal-logout" class="modal">
+      <div class="mbox">
+        <div class="m-top"><span class="pill p-warn">Xác nhận phiên đăng nhập</span><a href="#" class="xbtn" aria-label="Đóng">×</a></div>
+        <h2 class="h2">Đăng xuất khỏi tài khoản?</h2>
+        <p class="muted">Bạn sẽ đăng xuất khỏi phiên hiện tại của tài khoản Nhà hảo tâm trên trình duyệt này.</p>
+        <div class="kv">
+          <div class="sess"><div><b><span class="green">•</span> Chrome • Windows 11</b><div class="muted sm">Hà Nội • Thiết bị hiện tại</div></div><span class="pill p-ok">Đang dùng</span></div>
+          <div class="sess"><div><b>Safari • iPhone 15</b><div class="muted sm">Hà Nội • Trình duyệt di động</div></div><span class="muted mono sm">1 ngày trước</span></div>
+        </div>
+        <div class="note note-w">Lịch sử đóng góp và biên nhận sao kê của bạn vẫn được lưu an toàn trong tài khoản khi đăng nhập lại.</div>
+        <div class="m-act">
+          <a href="#" class="btn">Hủy</a>
+          <a href="../index.html" class="btn btn-d" data-donor-logout>Đăng xuất ngay</a>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var NVC = window.NVC || {};
+        if (!NVC.auth || !NVC.auth.requireRole("donor")) return;
+
+        /* Nối nút Đăng xuất thật để xóa kb_auth_session và quay về Trang chủ */
+        document.querySelectorAll("[data-donor-logout]").forEach(function (el) {
+          el.addEventListener("click", function (event) {
+            event.preventDefault();
+            NVC.auth.logout();
+          });
+        });
+
+        /* Tự gộp thêm các khoản vừa quyên góp mới từ localStorage vào lịch sử & tổng 2026 */
+        var listEl = document.getElementById("donor-history-list");
+        var localItems = typeof NVC.getAllTransactions === "function"
+          ? NVC.getAllTransactions().filter(function (tx) { return tx.isLocal; })
+          : [];
+        if (!listEl || !localItems.length) return;
+
+        var baseTotal = 1700000;
+        var baseProjects = { "KB-2026-01": true, "KB-2026-02": true, "KB-2026-03": true };
+        var fmt = function (n) { return Number(n || 0).toLocaleString("vi-VN") + " đ"; };
+
+        localItems.slice().reverse().forEach(function (tx) {
+          baseTotal += Number(tx.amount) || 0;
+          if (tx.projectCode) baseProjects[tx.projectCode] = true;
+
+          var row = document.createElement("div");
+          row.className = "log";
+          var title = (tx.projectName || "Công trình KnowledgeBridge") + (tx.projectCode ? " (" + tx.projectCode + ")" : "");
+          var detailHref = tx.projectId ? "./project-detail.html?id=" + encodeURIComponent(tx.projectId) : "./projects.html";
+
+          row.innerHTML =
+            '<div><a href="' + detailHref + '"><b></b></a><div class="muted"></div></div>' +
+            '<div class="right"><b class="mono green"></b><div class="muted mono sm"></div></div>';
+          row.querySelector("b").textContent = title;
+          row.querySelector(".muted").textContent = "Mã GD: " + (tx.code || "KB260xxx") + " • Mới ghi nhận phiên này";
+          row.querySelector(".right b").textContent = "+" + fmt(tx.amount);
+          row.querySelector(".right .muted").textContent = tx.date || "";
+          listEl.insertBefore(row, listEl.firstChild);
+        });
+
+        document.getElementById("donor-total-amount").textContent = fmt(baseTotal);
+        document.getElementById("donor-project-count").textContent = String(Object.keys(baseProjects).length);
+        document.getElementById("donor-tx-count").textContent = String(3 + localItems.length);
+      });
+    </script>
+  </body>
+</html>

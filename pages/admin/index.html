@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý công trình — KnowledgeBridge Admin</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="icon" type="image/png" href="../../assets/images/logo-mark.png" />
+    <script defer src="../../js/auth.js"></script>
+    <script defer src="js/admin-auth.js"></script>
+  </head>
+  <body data-root="../..">
+    <!-- NAVBAR -->
+    <header class="navbar">
+      <div class="container navbar-inner">
+        <a href="index.html" class="brand">
+          <img
+            src="../../assets/images/logo-mark.png"
+            alt="KnowledgeBridge Logo"
+            class="brand-logo"
+          />
+          <span class="brand-name"
+            >Knowledge<span class="green">Bridge</span></span
+          >
+          <span class="badge-admin">Admin</span>
+        </a>
+
+        <nav class="nav-links">
+          <a href="funds.html">Quản lý quỹ</a>
+          <a href="index.html" class="active">Quản lý công trình</a>
+          <a href="users.html">Quản lý người dùng</a>
+        </nav>
+
+        <a href="profile.html" class="nav-user">
+          <img
+            src="../../assets/images/founder-avatar.webp"
+            alt="Nguyễn Quang Minh"
+            class="avatar"
+          />
+          <span class="user-name">Nguyễn Quang Minh</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- NỘI DUNG CHÍNH -->
+    <main class="main container">
+      <div class="header-row">
+        <div>
+          <h1 class="page-title">DANH SÁCH CÔNG TRÌNH</h1>
+        </div>
+        <a href="#them-cong-trinh" class="btn btn-primary"
+          >+ Thêm công trình mới</a
+        >
+      </div>
+
+      <div class="toolbar-row">
+        <input
+          type="search"
+          class="input-pill search-input"
+          placeholder="Tìm tên cầu..."
+        />
+        <select class="input-pill filter-select">
+          <option>Tất cả trạng thái</option>
+          <option>Đang gây quỹ</option>
+          <option>Đang thi công</option>
+          <option>Hoàn thành</option>
+          <option>Đã ẩn</option>
+        </select>
+      </div>
+
+      <!-- BẢNG 4 DÒNG DEMO -->
+      <div class="card table-card">
+        <table>
+          <thead>
+            <tr>
+              <th style="width: 30%">Công trình</th>
+              <th style="width: 17%">Mục tiêu (VNĐ)</th>
+              <th style="width: 18%">Tiến độ gây quỹ</th>
+              <th style="width: 15%">Trạng thái</th>
+              <th style="width: 20%" class="right">Thao tác</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>
+                <div class="project-cell">
+                  <img
+                    src="../../assets/images/project-bao-lac.jpeg"
+                    alt="Cầu Bản Mèo"
+                    class="thumb"
+                  />
+                  <div>
+                    <div class="project-name">Cầu Bản Mèo</div>
+                    <div class="muted small">Sơn La</div>
+                  </div>
+                </div>
+              </td>
+              <td class="font-mono">200.000.000 đ</td>
+              <td>
+                <div class="progress">
+                  <div class="bar-bg">
+                    <div class="bar-fill" style="width: 80%"></div>
+                  </div>
+                  <span class="font-mono">80%</span>
+                </div>
+              </td>
+              <td>
+                <span class="badge bg-fund"
+                  ><span class="dot"></span>Đang gây quỹ</span
+                >
+              </td>
+              <td>
+                <div class="actions">
+                  <a href="project-detail.html" class="btn btn-sm"
+                    >Xem chi tiết</a
+                  ><button class="btn btn-ghost btn-sm">Ẩn</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="project-cell">
+                  <img
+                    src="../../assets/images/project-lung-cu.webp"
+                    alt="Cầu Pà Cò"
+                    class="thumb"
+                  />
+                  <div>
+                    <div class="project-name">Cầu Pà Cò</div>
+                    <div class="muted small">Hòa Bình</div>
+                  </div>
+                </div>
+              </td>
+              <td class="font-mono">150.000.000 đ</td>
+              <td>
+                <div class="progress">
+                  <div class="bar-bg">
+                    <div class="bar-fill" style="width: 100%"></div>
+                  </div>
+                  <span class="font-mono">100%</span>
+                </div>
+              </td>
+              <td><span class="badge bg-build">Đang thi công</span></td>
+              <td>
+                <div class="actions">
+                  <a href="project-detail.html" class="btn btn-sm"
+                    >Xem chi tiết</a
+                  ><button class="btn btn-ghost btn-sm">Ẩn</button>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <div class="project-cell">
+                  <img
+                    src="../../assets/images/project-moc-chau.jpg"
+                    alt="Cầu Suối Nậm"
+                    class="thumb"
+                  />
+                  <div>
+                    <div class="project-name">Cầu Suối Nậm</div>
+                    <div class="muted small">Yên Bái</div>
+                  </div>
+                </div>
+              </td>
+              <td class="font-mono">180.000.000 đ</td>
+              <td>
+                <div class="progress">
+                  <div class="bar-bg">
+                    <div class="bar-fill" style="width: 100%"></div>
+                  </div>
+                  <span class="font-mono">100%</span>
+                </div>
+              </td>
+              <td><span class="badge bg-done">Hoàn thành</span></td>
+              <td>
+                <div class="actions">
+                  <a href="project-detail.html" class="btn btn-sm"
+                    >Xem chi tiết</a
+                  ><button class="btn btn-ghost btn-sm">Ẩn</button>
+                </div>
+              </td>
+            </tr>
+            <tr class="row-hidden">
+              <td>
+                <div class="project-cell">
+                  <img
+                    src="../../assets/images/project-mu-cang-chai.jpg"
+                    alt="Cầu Khe Sanh"
+                    class="thumb"
+                  />
+                  <div>
+                    <div class="project-name" style="color: #526058">
+                      Cầu Khe Sanh
+                    </div>
+                    <div class="muted small">Quảng Trị</div>
+                  </div>
+                </div>
+              </td>
+              <td class="font-mono">120.000.000 đ</td>
+              <td>
+                <div class="progress">
+                  <div class="bar-bg">
+                    <div
+                      class="bar-fill"
+                      style="width: 30%; background: #526058"
+                    ></div>
+                  </div>
+                  <span class="font-mono">30%</span>
+                </div>
+              </td>
+              <td><span class="badge bg-hide">Đã ẩn</span></td>
+              <td>
+                <div class="actions">
+                  <a href="project-detail.html" class="btn btn-sm"
+                    >Xem chi tiết</a
+                  ><button class="btn btn-ghost btn-sm" style="color: #137947">
+                    Hiện lại
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- FORM THÊM MỚI -->
+      <div id="them-cong-trinh" class="card">
+        <h2 class="section-title">Thêm công trình mới cần gây quỹ</h2>
+        <form class="form-flex">
+          <div class="form-row">
+            <div class="field">
+              <label for="ten-cong-trinh">Tên công trình</label
+              ><input
+                id="ten-cong-trinh"
+                type="text"
+                placeholder="Ví dụ: Cầu Nậm Pồ"
+              />
+            </div>
+            <div class="field">
+              <label for="dia-diem">Địa điểm (Tỉnh/Huyện)</label
+              ><input
+                id="dia-diem"
+                type="text"
+                placeholder="Ví dụ: Điện Biên / Huyện Nậm Pồ"
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="muc-tieu">Mục tiêu ngân sách (VNĐ)</label
+              ><input
+                id="muc-tieu"
+                type="text"
+                placeholder="Ví dụ: 250.000.000"
+                class="font-mono"
+              />
+            </div>
+            <div class="field">
+              <label for="so-hoc-sinh">Số học sinh hưởng lợi</label
+              ><input
+                id="so-hoc-sinh"
+                type="number"
+                placeholder="Ví dụ: 180"
+                class="font-mono"
+              />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label>Trạng thái ban đầu</label
+              ><select>
+                <option>Đang gây quỹ</option>
+                <option>Đang thi công</option>
+                <option>Hoàn thành</option>
+                <option>Đã ẩn</option>
+              </select>
+            </div>
+            <div class="field">
+              <label>Ảnh hiện trạng</label
+              ><label class="upload-box"
+                >Tải ảnh lên<input type="file" hidden
+              /></label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="mo-ta">Mô tả hiện trạng</label>
+            <textarea
+              id="mo-ta"
+              rows="5"
+              placeholder="Mô tả điều kiện đến trường của học sinh"
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="reset" class="btn">Hủy</button>
+            <button type="submit" class="btn btn-primary">
+              Lưu công trình
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-about">
+            <div class="footer-brand">
+              <img src="../../assets/images/logo-mark.png" alt="Logo" class="footer-logo" />
+              <span class="brand-name">KnowledgeBridge</span>
+              <span
+                class="badge-admin"
+                style="
+                  background: transparent;
+                  color: #c6d5cd;
+                  border: 1px solid #26533e;
+                "
+                >Admin</span
+              >
+            </div>
+            <p class="dark-muted">
+              Cổng quản trị nội bộ dành cho đội ngũ điều phối dự án xây cầu
+              KnowledgeBridge Vietnam.
+            </p>
+          </div>
+
+          <div class="footer-col">
+            <h3>Phân hệ</h3>
+            <ul class="footer-links">
+              <li><a href="funds.html">Quản lý quỹ</a></li>
+              <li><a href="index.html">Quản lý công trình</a></li>
+              <li><a href="users.html">Quản lý người dùng</a></li>
+              <li><a href="../../index.html">← Trang công khai</a></li>
+              <li><a href="../../index.html" data-admin-logout>Đăng xuất</a></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3>Hỗ trợ</h3>
+            <ul class="footer-links">
+              <li><a href="#">Hướng dẫn quản trị</a></li>
+              <li><a href="#">Hỗ trợ kỹ thuật</a></li>
+              <li>admin@knowledgebridge.vn</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

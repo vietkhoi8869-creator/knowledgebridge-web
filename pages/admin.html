@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Đang chuyển tới Cổng Quản Trị — KnowledgeBridge</title>
+  <link rel="icon" type="image/png" href="../assets/images/logo-mark.png">
+</head>
+<body data-root="..">
+  <p style="font-family: system-ui, sans-serif; padding: 2rem; text-align: center;">
+    Đang chuyển tới Cổng quản trị… Nếu trình duyệt không tự chuyển,
+    <a href="./admin/index.html">bấm vào đây</a>.
+  </p>
+  <script src="../js/auth.js"></script>
+  <script>
+    if (window.NVC && window.NVC.auth && window.NVC.auth.requireRole("admin")) {
+      window.location.replace("./admin/index.html");
+    }
+  </script>
+</body>
+</html>
