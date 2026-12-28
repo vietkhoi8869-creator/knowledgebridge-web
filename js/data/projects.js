@@ -48,7 +48,7 @@
         { name: "Lan can thép mạ kẽm cao 1,1m, sơn phản quang & biển tải trọng", cost: 40000000 }
       ],
       recentDonors: [
-        { name: "Nguyễn Minh Anh", amount: 2000000, date: "20/12/2026", note: "Góp nhịp cầu an toàn cho các em Lũng Cú" },
+        { name: "Nguyễn Việt Khôi", amount: 2000000, date: "20/12/2026", note: "Góp nhịp cầu an toàn cho các em Lũng Cú" },
         { name: "Công ty TNHH Giải pháp Số Việt", amount: 15000000, date: "18/12/2026", note: "Đồng hành hạng mục lan can bảo vệ & đường dẫn" },
         { name: "Nhà hảo tâm ẩn danh", amount: 500000, date: "17/12/2026", note: "Chúc cầu sớm đổ mố khởi công trước mùa mưa" }
       ]
@@ -129,7 +129,7 @@
       ],
       recentDonors: [
         { name: "Phạm Hoàng Nam", amount: 5000000, date: "21/12/2026", note: "Mong cây cầu sớm đủ kinh phí đổ mố khởi công" },
-        { name: "Nguyễn Minh Anh", amount: 1500000, date: "14/12/2026", note: "Tiếp sức thầy trò và bà con Nậm Pồ" },
+        { name: "Nguyễn Việt Khôi", amount: 1500000, date: "14/12/2026", note: "Tiếp sức thầy trò và bà con Nậm Pồ" },
         { name: "Vũ Thanh Tùng", amount: 500000, date: "12/12/2026", note: "Góp nhịp cầu vượt suối cho các em" }
       ]
     },

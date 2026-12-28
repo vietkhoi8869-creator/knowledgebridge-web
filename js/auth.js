@@ -10,11 +10,11 @@
 
   const DEMO_ACCOUNTS = [
     {
-      email: "haotam@knowledgebridge.org.vn",
+      email: "vietkhoi8869@gmail.com",
       password: "123456",
-      name: "Nguyễn Minh Anh",
-      shortName: "Minh Anh",
-      initials: "MA",
+      name: "Nguyễn Việt Khôi",
+      shortName: "Việt Khôi",
+      initials: "VK",
       role: "donor",
       roleLabel: "Nhà hảo tâm",
       page: "account.html",

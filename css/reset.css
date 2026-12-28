@@ -1,10 +1,9 @@
 /* ==========================================================================
-   RESET & BASE ACCESSIBILITY — NẮNG VÙNG CAO
+   RESET & TRỢ NĂNG CƠ BẢN — KNOWLEDGEBRIDGE
+   Chuẩn hóa mặc định giữa các trình duyệt, giữ focus-visible & scroll-margin
    ========================================================================== */
 
-*,
-*::before,
-*::after {
+*, *::before, *::after {
   box-sizing: border-box;
 }
 
@@ -14,25 +13,13 @@ html {
   scroll-behavior: smooth;
 }
 
-body,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p,
-figure,
-blockquote,
-dl,
-dd,
-ul,
-ol {
+body, h1, h2, h3, h4, h5, h6,
+p, figure, blockquote, dl, dd, ul, ol {
   margin: 0;
 }
 
-ul[class],
-ol[class] {
+/* Bỏ dấu đầu dòng và đệm mặc định cho danh sách có gắn class */
+ul[class], ol[class] {
   list-style: none;
   padding: 0;
 }
@@ -42,54 +29,39 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-img,
-svg {
+img, svg {
   display: block;
   max-width: 100%;
   height: auto;
 }
 
-input,
-button,
-textarea,
-select {
+input, button, textarea, select {
   font: inherit;
   color: inherit;
 }
 
-button {
-  cursor: pointer;
-}
+button { cursor: pointer; }
 
 table {
-  border-collapse: collapse;
-  border-spacing: 0;
   width: 100%;
+  border-collapse: collapse;
 }
 
-/* Tránh thanh sticky header che tiêu đề khi nhảy neo (#anchor) */
-section[id],
-article[id],
-div[id] {
+/* Chừa khoảng trống khi nhảy neo (#anchor) để Sticky Header không che tiêu đề */
+section[id], article[id], div[id] {
   scroll-margin-top: var(--scroll-offset, 5.75rem);
 }
 
-/* Tiêu điểm bàn phím cho nút và liên kết */
 :focus-visible {
   outline: var(--focus-ring-width, 2px) solid var(--color-focus-ring);
   outline-offset: var(--focus-ring-offset, 2px);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms;
+    animation-iteration-count: 1;
+    transition-duration: 0.01ms;
   }
 }

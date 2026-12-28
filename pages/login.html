@@ -116,11 +116,11 @@
       </div>
     </nav>
 
-    <section class="login-section" aria-labelledby="login-heading">
+    <section class="login-section">
       <div class="container">
         <div class="login-card">
           <div class="login-card__header">
-            <h1 id="login-heading">Đăng nhập <em class="heading-accent">hệ thống</em></h1>
+            <h1>Đăng nhập <em class="heading-accent">hệ thống</em></h1>
             <p class="login-card__lead">
               Hỗ trợ phân quyền 2 vai trò: <strong>Nhà hảo tâm</strong> (theo dõi lịch sử góp nhịp cầu) và <strong>Quản trị viên</strong> (điều phối công trình cầu).
             </p>
@@ -191,12 +191,12 @@
             Phiên bản minh họa hiện mở sẵn 2 tài khoản theo từng vai trò (Nhà hảo tâm &amp; Quản trị viên) để kiểm thử phân quyền. Vui lòng chọn nhanh 1 vai trò bên dưới rồi bấm Đăng nhập.
           </div>
 
-          <div class="login-demo" aria-labelledby="demo-roles-heading">
-            <h2 class="login-demo__title" id="demo-roles-heading">Tài khoản dùng thử theo phân quyền</h2>
+          <div class="login-demo">
+            <h2 class="login-demo__title">Tài khoản dùng thử theo phân quyền</h2>
             <div class="login-demo__grid">
               <button class="demo-role-btn" type="button" data-demo-role="donor">
                 <span class="demo-role-btn__role">Nhà hảo tâm</span>
-                <span class="demo-role-btn__email">haotam@knowledgebridge.org.vn</span>
+                <span class="demo-role-btn__email">vietkhoi8869@gmail.com</span>
                 <span class="demo-role-btn__target">Quay lại trang đang xem • Bấm Avatar để mở Hồ sơ</span>
               </button>
 
@@ -395,7 +395,7 @@
             const clean = String(val || "").trim();
             if (!clean) return "Vui lòng nhập địa chỉ email đăng nhập.";
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
-              return "Địa chỉ email chưa đúng định dạng (ví dụ: haotam@knowledgebridge.org.vn).";
+              return "Địa chỉ email chưa đúng định dạng (ví dụ: vietkhoi8869@gmail.com).";
             }
             return "";
           },

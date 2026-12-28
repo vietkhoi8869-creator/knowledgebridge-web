@@ -40,7 +40,7 @@
       projectName: "Cầu Bản Lô Lô Chải",
       type: "in",
       amount: 2000000,
-      actor: "Nguyễn Minh Anh",
+      actor: "Nguyễn Việt Khôi",
       note: "Góp nhịp cầu an toàn cho học sinh xã Lũng Cú"
     },
     {
@@ -130,7 +130,7 @@
       projectName: "Cầu Bản Huổi Thanh",
       type: "in",
       amount: 1500000,
-      actor: "Nguyễn Minh Anh",
+      actor: "Nguyễn Việt Khôi",
       note: "Tiếp sức thầy trò và bà con Nậm Pồ"
     },
     {
