@@ -119,6 +119,101 @@ img {
   gap: 8px;
 }
 
+/* Dropdown tài khoản Admin đồng bộ với admin-extra.css */
+.menu {
+  position: relative;
+}
+
+.menu summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+
+.av {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid #eceae2;
+}
+
+.drop {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  width: 256px;
+  background: #fff;
+  border: 1px solid #d8d5cb;
+  border-radius: 12px;
+  padding: 8px;
+  box-shadow: 0 12px 24px rgba(22, 36, 29, 0.14);
+  z-index: 30;
+}
+
+.drop-hd {
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid #eceae2;
+}
+
+.drop-hd b {
+  display: block;
+  font-size: 13.5px;
+}
+
+.drop-hd .mono {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: #526058;
+  margin: 2px 0 6px;
+}
+
+.drop .pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 11px;
+  font-weight: 600;
+  background: #e9f5ee;
+  color: #0e3b26;
+}
+
+.drop-a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 4px;
+  color: #16241d;
+}
+
+.drop-a:hover {
+  background: #f8f6f0;
+}
+
+.drop-a.red {
+  color: #991b1b;
+}
+
+.drop-hr {
+  height: 1px;
+  background: #eceae2;
+  margin: 5px 0;
+}
+
 .avatar {
   width: 32px;
   height: 32px;

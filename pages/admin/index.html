@@ -35,14 +35,23 @@
           <a href="users.html">Quản lý người dùng</a>
         </nav>
 
-        <a href="profile.html" class="nav-user">
-          <img
-            src="../../assets/images/founder-avatar.webp"
-            alt="Nguyễn Quang Minh"
-            class="avatar"
-          />
-          <span class="user-name">Nguyễn Quang Minh</span>
-        </a>
+        <details class="menu">
+          <summary>
+            <img src="../../assets/images/founder-avatar.webp" alt="Nguyễn Quang Minh" class="av" />
+            <span>Nguyễn Quang Minh</span>
+            <img src="icons/chevron.svg" width="14" height="14" alt="" />
+          </summary>
+          <div class="drop">
+            <div class="drop-hd">
+              <b>Nguyễn Quang Minh</b>
+              <span class="mono">admin@knowledgebridge.org.vn</span>
+              <span class="pill p-ok">Quản trị viên (QTV)</span>
+            </div>
+            <a href="profile.html" class="drop-a"><img src="icons/user.svg" width="15" height="15" alt="" />Hồ sơ cá nhân</a>
+            <div class="drop-hr"></div>
+            <a href="../../index.html" class="drop-a red" data-admin-logout><img src="icons/logout.svg" width="15" height="15" alt="" />Đăng xuất</a>
+          </div>
+        </details>
       </div>
     </header>
 
