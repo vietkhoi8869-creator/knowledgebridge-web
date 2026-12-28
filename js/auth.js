@@ -250,25 +250,111 @@
     return base;
   }
 
+  const ICON_CHEVRON =
+    '<svg class="header-auth-caret" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+    '<path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const ICON_USER =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+    '<circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="1.8"/>' +
+    '<path d="M4.5 20C5.7 16.5 8.5 14.5 12 14.5C15.5 14.5 18.3 16.5 19.5 20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  const ICON_LOGOUT =
+    '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+    '<path d="M9 21H5C4.4 21 4 20.6 4 20V4C4 3.4 4.4 3 5 3H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>' +
+    '<path d="M16 17L21 12L16 7M21 12H9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  let menuDismissBound = false;
+
+  function bindAuthMenuDismiss() {
+    if (menuDismissBound) return;
+    menuDismissBound = true;
+    document.addEventListener("click", function (event) {
+      document.querySelectorAll("details[data-auth-menu][open]").forEach(function (menu) {
+        if (!menu.contains(event.target)) menu.removeAttribute("open");
+      });
+    });
+    document.addEventListener("keydown", function (event) {
+      if (event.key !== "Escape") return;
+      document.querySelectorAll("details[data-auth-menu][open]").forEach(function (menu) {
+        menu.removeAttribute("open");
+      });
+    });
+  }
+
+  function buildDesktopAuthMenu(session) {
+    const isAdmin = session.role === "admin";
+    const details = document.createElement("details");
+    details.className = "header-auth-menu";
+    details.setAttribute("data-auth-menu", "");
+
+    const summary = document.createElement("summary");
+    summary.className = "header-auth-trigger";
+    summary.setAttribute("aria-label", "Mở trình đơn tài khoản " + session.name);
+    summary.innerHTML =
+      '<span class="header-auth-avatar" aria-hidden="true"></span>' +
+      '<span class="header-auth-link__text"></span>' +
+      ICON_CHEVRON;
+    summary.querySelector(".header-auth-avatar").textContent = session.initials;
+    summary.querySelector(".header-auth-link__text").textContent = session.shortName;
+
+    const drop = document.createElement("div");
+    drop.className = "header-auth-drop";
+    drop.innerHTML =
+      '<div class="header-auth-drop__head">' +
+      '<strong class="header-auth-drop__name"></strong>' +
+      '<span class="header-auth-drop__email"></span>' +
+      '<span class="header-auth-drop__role"></span>' +
+      "</div>" +
+      '<a class="header-auth-drop__item" data-auth-profile-link></a>' +
+      '<hr class="header-auth-drop__hr">' +
+      '<button type="button" class="header-auth-drop__item header-auth-drop__logout"></button>';
+
+    drop.querySelector(".header-auth-drop__name").textContent = session.name;
+    drop.querySelector(".header-auth-drop__email").textContent = session.email;
+    drop.querySelector(".header-auth-drop__role").textContent = isAdmin
+      ? "Quản trị viên (QTV)"
+      : "Nhà hảo tâm";
+
+    const profileLink = drop.querySelector("[data-auth-profile-link]");
+    profileLink.setAttribute("href", getDashboardUrl(session.role));
+    profileLink.innerHTML = ICON_USER + "<span></span>";
+    profileLink.querySelector("span").textContent = isAdmin ? "Trang quản trị" : "Hồ sơ cá nhân";
+
+    const logoutBtn = drop.querySelector(".header-auth-drop__logout");
+    logoutBtn.innerHTML = ICON_LOGOUT + "<span>Đăng xuất</span>";
+    logoutBtn.addEventListener("click", function () {
+      logout();
+    });
+
+    details.appendChild(summary);
+    details.appendChild(drop);
+    return details;
+  }
+
   function syncHeader() {
     const authLinks = document.querySelectorAll("[data-auth-link]");
     if (!authLinks.length) return;
 
+    document.querySelectorAll("[data-auth-menu]").forEach(function (el) {
+      el.remove();
+    });
+
     const session = getSession();
     const loginHref = buildLoginHrefWithNext();
+
+    if (session) bindAuthMenuDismiss();
 
     authLinks.forEach(function (link) {
       const isMobileDrawer = Boolean(link.closest(".mobile-drawer-actions"));
 
-      if (session) {
+      if (session && !isMobileDrawer) {
+        link.hidden = true;
+        link.insertAdjacentElement("afterend", buildDesktopAuthMenu(session));
+      } else if (session && isMobileDrawer) {
+        link.hidden = false;
         link.setAttribute("href", getDashboardUrl(session.role));
         link.classList.add("is-authenticated");
-        link.setAttribute(
-          "title",
-          "Đi tới " + (session.role === "admin" ? "Trang quản trị" : "Hồ sơ nhà hảo tâm") + " (" + session.name + ")"
-        );
-
         link.textContent = "";
+
         const avatarSpan = document.createElement("span");
         avatarSpan.className = "header-auth-avatar";
         avatarSpan.setAttribute("aria-hidden", "true");
@@ -276,12 +362,22 @@
 
         const nameSpan = document.createElement("span");
         nameSpan.className = "header-auth-link__text";
-        nameSpan.setAttribute("data-auth-label", "");
         nameSpan.textContent = session.shortName;
 
         link.appendChild(avatarSpan);
         link.appendChild(nameSpan);
+
+        const mobileLogout = document.createElement("button");
+        mobileLogout.type = "button";
+        mobileLogout.className = "btn btn-outline";
+        mobileLogout.setAttribute("data-auth-menu", "");
+        mobileLogout.textContent = "Đăng xuất";
+        mobileLogout.addEventListener("click", function () {
+          logout();
+        });
+        link.insertAdjacentElement("afterend", mobileLogout);
       } else {
+        link.hidden = false;
         link.setAttribute("href", loginHref);
         link.classList.remove("is-authenticated");
         link.removeAttribute("title");

@@ -40,7 +40,7 @@
               </div>
               <a href="./account.html" class="drop-a"><img src="./admin/icons/user.svg" width="15" height="15" alt="" />Hồ sơ cá nhân</a>
               <div class="drop-hr"></div>
-              <a href="#modal-logout" class="drop-a red"><img src="./admin/icons/logout.svg" width="15" height="15" alt="" />Đăng xuất</a>
+              <a href="../index.html" class="drop-a red" data-donor-logout><img src="./admin/icons/logout.svg" width="15" height="15" alt="" />Đăng xuất</a>
             </div>
           </details>
           <a href="./donate.html" class="btn btn-p">Quyên góp ngay</a>
@@ -62,7 +62,7 @@
             <h2 class="serif" style="font-size:18px;margin-bottom:4px">Nguyễn Việt Khôi</h2>
             <p class="muted mono sm" style="margin-bottom:10px">vietkhoi8869@gmail.com</p>
             <div style="margin-bottom:16px"><span class="pill p-ok"><span class="dot"></span>Nhà hảo tâm</span></div>
-            <a href="#modal-logout" class="btn btn-od btn-full">Đăng xuất tài khoản</a>
+            <a href="#modal-logout" class="btn btn-od btn-full">Đăng xuất khỏi mọi thiết bị</a>
           </div>
           <div class="dark-box">
             <p style="margin-top:0">Đóng góp của bạn năm 2026</p>
@@ -90,7 +90,7 @@
 
           <div id="donor-history-list">
             <div class="log">
-              <div><a href="./project-detail.html?id=lung-cu-ha-giang"><b>Cầu Bản Lô Lô Chải (KB-2026-01)</b></a><div class="muted">Mã GD: KB260125 • Đã khớp sao kê công khai</div></div>
+              <div><a href="./project-detail.html?id=lung-cu-ha-giang"><b>Cầu Bản Lô Lô Chải (KB-2026-01)</b></a><div class="muted">Mã GD: KB260123 • Đã khớp sao kê công khai</div></div>
               <div class="right"><b class="mono green">+200.000 đ</b><div class="muted mono sm">27/12/2026</div></div>
             </div>
             <div class="log">
@@ -166,20 +166,20 @@
       </form>
     </div>
 
-    <!-- Modal 09b: Xác nhận đăng xuất -->
+    <!-- Modal 09b: Xác nhận đăng xuất khỏi mọi thiết bị -->
     <div id="modal-logout" class="modal">
       <div class="mbox">
-        <div class="m-top"><span class="pill p-warn">Xác nhận phiên đăng nhập</span><a href="#" class="xbtn" aria-label="Đóng">×</a></div>
-        <h2 class="h2">Đăng xuất khỏi tài khoản?</h2>
-        <p class="muted">Bạn sẽ đăng xuất khỏi phiên hiện tại của tài khoản Nhà hảo tâm trên trình duyệt này.</p>
+        <div class="m-top"><span class="pill p-warn">Bảo mật phiên đăng nhập</span><a href="#" class="xbtn" aria-label="Đóng">×</a></div>
+        <h2 class="h2">Đăng xuất khỏi mọi thiết bị?</h2>
+        <p class="muted">Hệ thống sẽ kết thúc lập tức tất cả phiên đăng nhập Nhà hảo tâm đang hoạt động trên mọi trình duyệt và thiết bị.</p>
         <div class="kv">
           <div class="sess"><div><b><span class="green">•</span> Chrome • Windows 11</b><div class="muted sm">Hà Nội • Thiết bị hiện tại</div></div><span class="pill p-ok">Đang dùng</span></div>
           <div class="sess"><div><b>Safari • iPhone 15</b><div class="muted sm">Hà Nội • Trình duyệt di động</div></div><span class="muted mono sm">1 ngày trước</span></div>
         </div>
-        <div class="note note-w">Lịch sử đóng góp và biên nhận sao kê của bạn vẫn được lưu an toàn trong tài khoản khi đăng nhập lại.</div>
+        <div class="note note-w">Lưu ý: Sau khi xác nhận, bạn sẽ bị đăng xuất khỏi thiết bị này và cần nhập lại email cùng mật khẩu để truy cập lại. Lịch sử đóng góp và biên nhận sao kê vẫn được lưu an toàn.</div>
         <div class="m-act">
           <a href="#" class="btn">Hủy</a>
-          <a href="../index.html" class="btn btn-d" data-donor-logout>Đăng xuất ngay</a>
+          <a href="../index.html" class="btn btn-d" data-donor-logout>Đăng xuất tất cả thiết bị</a>
         </div>
       </div>
     </div>
